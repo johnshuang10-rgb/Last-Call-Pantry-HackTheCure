@@ -439,3 +439,19 @@ body:has(#hungerView.open,#howFree.open,#proofView.open,#mapView.open,#moreNeeds
 @media(min-width:821px) and (max-height:760px){#portionScale{top:360px}body.builder-open #goalBar{top:490px!important}}
 #langBtn{position:relative;z-index:40;pointer-events:auto}
 body:has(#builder.crowned) #guideCaption{display:none!important}
+
+/* Dec30 Goal clear of tray: phone tray starts right of portion/Goal column */
+@media(max-width:820px){
+ #bTray{margin-left:108px!important;margin-right:10px!important}
+ #bTrayIn{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .tile b,.tile small{white-space:normal;overflow-wrap:anywhere}
+}
+@media(min-width:821px) and (max-height:720px){
+ #bTray{left:190px!important}
+}
+
+/* Dec30 white sugar cubes */
+.cubes{display:inline-flex;align-items:center;gap:1px;color:#241407}
+.sugarCube{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(36,20,7,.35))}
+#bCubes{display:inline-flex;align-items:center;gap:1px}
+#bCubes .sugarCube{width:18px;height:18px}

@@ -148,15 +148,15 @@ const ING={
  granola:{name:'Granola',sugar:5,sod:35,bad:['diabetic'],swap:'blueberries'},
  beans:{name:'Beans',sugar:2,sod:160,bad:['lowsod'],swap:'lentils'},
  'chilli-sauce':{name:'Chilli sauce',sugar:3,sod:190,bad:['lowsod'],swap:'tomato'},
- 'bun-bottom':{name:'Brioche bun (bottom)',sugar:3,sod:170,bad:['gluten','diabetic','lowsod'],swap:'greens',price:.6},
- 'beef-patty':{name:'5oz beef patty',sugar:0,sod:320,bad:['lowsod','halal'],swap:'chickpeas',price:2.5},
- 'burger-cheese':{name:'Cheddar cheese',sugar:0,sod:210,bad:['lowsod'],swap:'eggwhite',price:.8},
- 'burger-lettuce':{name:'Green leaf lettuce',sugar:0,sod:5,bad:[],swap:'greens',price:.3},
- 'burger-tomato':{name:'Tomatoes',sugar:1,sod:5,bad:[],swap:'cucumber',price:.4},
- 'burger-onion':{name:'Red onion rings',sugar:1,sod:5,bad:[],swap:'peppers',price:.2},
- 'burger-pickles':{name:'Pickle slices',sugar:1,sod:180,bad:['lowsod'],swap:'cucumber',price:.3},
- 'burger-sauce':{name:'Secret sauce',sugar:4,sod:160,bad:['diabetic','lowsod'],swap:'hummus',price:.4},
- 'bun-top':{name:'Brioche bun (top)',sugar:3,sod:170,bad:['gluten','diabetic','lowsod'],swap:'greens',price:.6}};
+ 'bun-bottom':{name:'Brioche bun (bottom)',sugar:3,sod:170,bad:['gluten','diabetic','lowsod'],swap:'greens',price:1.80},
+ 'beef-patty':{name:'5oz beef patty',sugar:0,sod:320,bad:['lowsod','halal'],swap:'chickpeas',price:3.50},
+ 'burger-cheese':{name:'Cheddar cheese',sugar:0,sod:210,bad:['lowsod'],swap:'eggwhite',price:1.90},
+ 'burger-lettuce':{name:'Green leaf lettuce',sugar:0,sod:5,bad:[],swap:'greens',price:0.90},
+ 'burger-tomato':{name:'Tomatoes',sugar:1,sod:5,bad:[],swap:'cucumber',price:1.10},
+ 'burger-onion':{name:'Red onion rings',sugar:1,sod:5,bad:[],swap:'peppers',price:0.70},
+ 'burger-pickles':{name:'Pickle slices',sugar:1,sod:180,bad:['lowsod'],swap:'cucumber',price:0.80},
+ 'burger-sauce':{name:'Secret sauce',sugar:4,sod:160,bad:['diabetic','lowsod'],swap:'hummus',price:2.12},
+ 'bun-top':{name:'Brioche bun (top)',sugar:3,sod:170,bad:['gluten','diabetic','lowsod'],swap:'greens',price:1.80}};
 const ING_GAPS={chickpeas:['fibre','iron','protein'],lentils:['fibre','iron','protein'],quinoa:['fibre','protein'],beans:['fibre','iron','protein'],hummus:['fibre','protein'],'chickpea-mash':['fibre','iron','protein'],feta:['calcium','protein'],eggwhite:['protein'],'yogurt-sauce':['calcium','protein'],spinach:['iron','calcium'],greens:['fibre'],lettuce:['fibre'],carrot:['fibre'],peppers:['fibre'],cucumber:['fibre'],tomato:['fibre'],blueberries:['fibre'],strawberries:['fibre'],melon:['fibre'],granola:['fibre','protein'],grapes:['fibre'],'beef-patty':['protein','iron'],chicken:['protein'],cheese:['calcium','protein'],'burger-cheese':['calcium','protein']};
 Object.entries(ING).forEach(([id,g])=>{g.id=id;g.gaps=ING_GAPS[id]||[];g.img=g.img||'assets/ingredients/'+id+'.webp'+(['blueberries','strawberries','melon','granola','grapes'].includes(id)?'?v=fruit-slices1':id==='burger-sauce'?'?v=sauce-hq1':id==='burger-cheese'?'?v=thin-slice-2':id==='tortilla'||id==='chickpeas'||id==='greens'||id==='tomato'||id==='flatbread'||id==='spinach'||id==='eggwhite'||id==='feta'||id==='lettuce'?'?v=supplied-wrap1':'');});
 const RECIPES={
