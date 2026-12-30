@@ -577,9 +577,9 @@ function openClaim(it){cur=it;$('sheet').classList.add('open');$('sImg').src=it.
  $('spoons').textContent='That is about '+(it.sod/2300*100).toFixed(0)+'% of a full day sodium limit.';
  $('sMeta').innerHTML=it.km+' km · '+travelText(it)+' · '+pickupText(it)+'<br>'+priceStrip(it)+'<br>'+proofStrip(it);
  {const ids=RECIPES[it.name]||[],names=ids.map(id=>ING[id]?ING[id].name:id),needs=FILTERS.filter(([id])=>active.has(id)).map(([,l])=>l);
-  $('sInside').innerHTML='<b>What is inside this box</b><br>'+(names.length?names.join(' · '):'Ingredients on the shop label photo')+'<br><b>Why safe:</b> '+(s?('passes '+(needs.join(', ')||'no needs picked yet')+', unknown ingredients are blocked, not guessed'):'blocked for '+(missing(it).join(', ')||'your needs'))+' · '+it.sugar+'g sugar, about '+(it.sugar/4).toFixed(1)+' sugar cubes · '+it.sod+'mg sodium, about '+(it.sod/2300).toFixed(2)+' teaspoons salt. Not a medical guarantee, check the label.';}
+  $('sInside').innerHTML='<b>What is inside this box</b><br>'+(names.length?names.join(' · '):'Ingredients on the shop label photo')+'<br><b>Why safe:</b> '+(s?('passes '+(needs.join(', ')||'no needs picked yet')+', unknown ingredients are blocked, not guessed'):'blocked for '+(missing(it).join(', ')||'your needs'))+' · '+it.sugar+'g sugar, about '+(it.sugar/4).toFixed(1)+' sugar cubes · '+it.sod+'mg sodium, about '+(it.sod/2300).toFixed(2)+' teaspoons salt. Sugar and sodium are sample estimates, the shop label wins at pickup. Not a medical guarantee.';}
  $('claim').disabled=!s||!claimAllowed();$('claim').textContent=!s?'Blocked, cannot claim':claimAllowed()?'Claim this box · you pay $0.00':'Daily limit reached ('+CLAIM_LIMIT+'/day)';$('pass').style.display='none';
- guide(s?'Safe match. Tap Claim to reserve it as-is for $0. Customize is optional.':'Blocked. This dish does not pass your needs.');}
+ guide(s?'Safe match. Tap Claim to reserve it as-is for $0. Remove or swap is optional.':'Blocked. This dish does not pass your needs.');}
 function openSheet(it){openClaim(it);return;cur=it;$('sheet').classList.add('open');$('sImg').src=it.img;$('sShop').textContent=it.shop+' · example tray photo';
  $('sName').textContent=it.name;const s=safe(it);$('sTag').textContent=s?'SAFE FOR YOU':'BLOCKED FOR YOU';$('sTag').className='tag '+(s?'safe':'blocked');
  $('sWhy').textContent=s?'Passes every need you picked. Contents are known before you claim, not a mystery bag.':'Does not pass your needs. It stays out of your bag, with the reason shown.';
@@ -998,7 +998,7 @@ $('crown').onclick=()=>{const live=pieces.filter(x=>!x.leaving);const sg=live.re
 $('bPay').onclick=()=>{if(!lastOrder||demoPaid)return;demoPaid=true;lastOrder.paid=true;sfx('pay');guide('Confirmed. You pay $0.00. No card, no money moved. Show QR and PIN at pickup.');
  $('bPay').disabled=true;$('bPay').textContent='Confirmed $0.00 pickup';
  const st=$('payStatus');if(st)st.textContent='confirmed $0.00, show PIN at counter';
- $('bPayNote').textContent='Demo paid. No card was used, no money moved, and no real shop received anything. The shop ticket now shows confirmed $0.00.';};
+ $('bPayNote').textContent='Confirmed $0.00 pickup. No card was used, no money moved, and no real shop received anything.';};
 $('shopBtn').onclick=()=>{sfx('click');guide('This is the shop ticket. It is already built and checked, so the shop only packs it.');const live=lastOrder?lastOrder.items:pieces.filter(x=>!x.leaving).map(x=>x.it);
  $('shopTitle').textContent=live.length?(lastOrder?'Demo ticket ready':'Demo preview, still building'):'No order yet';
  $('shopBody').innerHTML='<p><b>Honest demo:</b> this is not connected to a real restaurant yet, and nothing has been sent. In the real version, finishing sends this exact ticket to the shop screen, already built and checked, so the shop just packs and hands it over.</p>'+
