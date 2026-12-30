@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171008">
 <title>Last Call Pantry</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/app.css?v=map3d2"><link rel="stylesheet" href="assets/app2.css?v=boardwalkclassic2"><link rel="stylesheet" href="assets/goal.css?v=goal-lang2"><link rel="stylesheet" href="assets/impact.css?v=sugarcubes1"></head><body>
+<link rel="stylesheet" href="assets/app.css?v=map3d2"><link rel="stylesheet" href="assets/app2.css?v=boardwalkclassic2"><link rel="stylesheet" href="assets/goal.css?v=goal-lang2"><link rel="stylesheet" href="assets/impact.css?v=helpuseful1"></head><body>
 <div id="gl"></div><div id="galleryFallback" hidden aria-label="Dish cards"></div><div id="vig"></div><div id="grain"></div>
 <header class="ui"><h1>Last Call Pantry <small>FREE FOOD, CHECKED</small></h1>
 <div><button id="listBtn">List</button> <button id="bagBtn">Claimed <span id="bagN">0</span></button></div></header>
@@ -121,11 +121,12 @@
 <section id="helpView" role="dialog" aria-label="Help"><div class="sheetCard helpCard">
 <button class="sheetClose" data-close="helpView" type="button">Back</button>
 <h2 id="helpTitle">Help, I am stuck</h2>
-<p id="helpIntro">Tap a question. Simple answers, no medical advice.</p>
+<p id="helpIntro">Tap a picture. It opens the thing for you. No medical advice.</p>
+<div id="helpActions"><button type="button" class="helpAction" data-help-action="guide"><img src="assets/salad.webp" alt=""><span><b>I'm stuck</b><small>Show me step by step</small></span></button><button type="button" class="helpAction" data-help-action="why"><img src="assets/quinoa-bowl.webp" alt=""><span><b>Why safe?</b><small>Sugar, sodium, your needs</small></span></button><button type="button" class="helpAction" data-help-action="free"><img src="assets/groceries.webp" alt=""><span><b>How is this free?</b><small>Closing surplus, no card</small></span></button><button type="button" class="helpAction" data-help-action="closest"><img src="assets/lentil-bowl.webp" alt=""><span><b>Find closest</b><small>Map + route to safe pickup</small></span></button><button type="button" class="helpAction" data-help-action="language"><img src="assets/parfait.webp" alt=""><span><b>Language</b><small>28 languages</small></span></button><button type="button" class="helpAction" data-help-action="senior"><img src="assets/age-male-poster.webp" alt=""><span><b>Senior big text</b><small>Bigger buttons, no sliders</small></span></button><button type="button" class="helpAction" data-help-action="claim"><img src="assets/burger.webp" alt=""><span><b>Claim + QR help</b><small>Reserve, show QR/PIN</small></span></button><button type="button" class="helpAction" data-help-action="restart"><img src="assets/wrap.webp" alt=""><span><b>Restart guide</b><small>Start the tour again</small></span></button></div>
 <div id="helpChips"></div>
 <div id="helpAnswer" aria-live="polite"></div>
-<form id="helpForm"><input id="helpInput" type="text" autocomplete="off" placeholder="Type a question"><button id="helpSend" type="submit">Send</button></form>
-<button id="restartGuide" type="button">Restart guide</button>
+<form id="helpForm"><input id="helpInput" type="text" autocomplete="off" placeholder="Type a question, like: where is closest?"><button id="helpSend" type="submit">Send</button></form>
+<button id="restartGuide" type="button" hidden>Restart guide</button>
 </div></section>
 <div id="coach" role="dialog" aria-label="Guide"><img id="coachImg" src="assets/burger.webp" alt="">
 <div><b id="coachStep"></b><h3 id="coachTitle"></h3><p id="coachText"></p>
