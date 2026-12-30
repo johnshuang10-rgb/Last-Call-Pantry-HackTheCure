@@ -519,3 +519,38 @@ body.senior .helpAction b{font-size:18px}body.senior .helpAction{min-height:140p
 #impactCounter .pilotOut span{color:#241407;background:#fff8ea}
 #impactCounter .pilotOut b{color:#145c31;font:900 21px system-ui;letter-spacing:0;text-transform:none}
 #impactCounter small{display:block;color:#f6efdf;opacity:.85;font:600 12.5px/1.45 system-ui}
+
+/* Dec30 motion design: squash, glide, menu-from-button, skeleton, unroll, elastic, liquid, hold-delete */
+button{transition:transform .18s cubic-bezier(.22,1.6,.36,1)}
+button:active{transform:scale(.94,.88)}
+#filters button.on,#bFilters button.on,.needTile.on,.helpAction.on{animation:togglePop .34s cubic-bezier(.22,1.6,.36,1)}
+@keyframes togglePop{0%{transform:scale(.9,.84)}55%{transform:scale(1.06,1.1)}100%{transform:scale(1)}}
+#filters,#bFilters{position:relative}
+.tabGlider{position:absolute;left:0;bottom:-3px;height:4px;width:0;border-radius:999px;background:#f5b82e;opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.22,1.3,.36,1),width .38s cubic-bezier(.22,1.3,.36,1),opacity .2s}
+.tabGlider.show{opacity:1}
+#howFree.open .sheetCard,#hungerView.open .sheetCard,#moreNeeds.open .sheetCard,#community.open #communityCard,#helpView.open .sheetCard{animation:menuFromButton .42s cubic-bezier(.22,1.35,.36,1);transform-origin:50% 100%}
+@keyframes menuFromButton{from{transform:translateY(46px) scale(.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.hungerRow{animation:rowIn .5s cubic-bezier(.22,1.2,.36,1) both}
+.hungerRow:nth-child(2){animation-delay:.06s}.hungerRow:nth-child(3){animation-delay:.12s}.hungerRow:nth-child(4){animation-delay:.18s}.hungerRow:nth-child(5){animation-delay:.24s}
+@keyframes rowIn{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.hungerRow img{background:linear-gradient(100deg,#e8dfc8 40%,#fff8ea 50%,#e8dfc8 60%);background-size:200% 100%;animation:skeletonWave 1.2s linear infinite}
+@keyframes skeletonWave{to{background-position:-200% 0}}
+#helpInput,#locSearch,input[type=search]{transition:flex .4s cubic-bezier(.22,1.3,.36,1),box-shadow .3s;transform-origin:left center}
+#helpInput:focus,#locSearch:focus,input[type=search]:focus{animation:searchUnroll .45s cubic-bezier(.22,1.3,.36,1);box-shadow:0 0 0 3px rgba(245,184,46,.65)}
+@keyframes searchUnroll{from{transform:scaleX(.86);opacity:.6}to{transform:scaleX(1);opacity:1}}
+.meter i,#goalBar .bar i{background-image:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 70%);background-size:200% 100%;animation:liquidFlow 1.8s linear infinite;transition:width .6s cubic-bezier(.22,1.2,.36,1)}
+@keyframes liquidFlow{to{background-position:-200% 0}}
+.pilotSlider input{-webkit-appearance:none;appearance:none;height:14px!important;border-radius:999px;outline:none}
+.pilotSlider input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff8ea;border:3px solid #16713d;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer;transition:transform .18s cubic-bezier(.22,1.6,.36,1)}
+.pilotSlider input::-webkit-slider-thumb:active{transform:scale(1.25,.9)}
+#bStack .piece{position:relative}
+#bStack .piece.holding{animation:holdShake .56s ease-in both}
+#bStack .piece.holding::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(#c9341d var(--hold,0%),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:holdRing .56s linear both;pointer-events:none}
+@keyframes holdRing{from{--hold:0%}to{--hold:100%}}
+@property --hold{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes holdShake{0%,70%{transform:translateX(0)}80%{transform:translateX(-3px) scale(.97)}90%{transform:translateX(3px) scale(.97)}100%{transform:scale(.92)}}
+.sheetCard,#communityCard{overscroll-behavior:contain;will-change:transform}
+@media(prefers-reduced-motion:reduce){
+ button:active{transform:none}.tabGlider{display:none}
+ #howFree.open .sheetCard,#hungerView.open .sheetCard,#moreNeeds.open .sheetCard,#community.open #communityCard,#helpView.open .sheetCard,.hungerRow,.hungerRow img,#helpInput:focus,.meter i,#bStack .piece.holding,#bStack .piece.holding::after{animation:none!important}
+}
