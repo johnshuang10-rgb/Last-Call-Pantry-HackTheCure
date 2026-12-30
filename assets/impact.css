@@ -487,3 +487,35 @@ body.senior .helpAction b{font-size:18px}body.senior .helpAction{min-height:140p
  #startBtn{min-height:52px;margin-top:6px}
  .startFine{margin:6px 0 0;font-size:11px}
 }
+
+/* Dec30 evidence/feasibility: shop post demo + pilot dashboard */
+.shopDemo{margin:14px 0;padding:16px;border:2px solid #241407;border-radius:18px;background:#fff8ea;color:#241407;text-align:left}
+.shopDemo h3{margin:0 0 6px;font:800 20px system-ui}.shopDemo p{font:600 13.5px/1.45 system-ui;margin:0 0 12px}
+.shopGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.shopLab{display:block;font:800 12px system-ui;letter-spacing:.04em;text-transform:uppercase;margin:8px 0 7px}
+#shopPhoto{width:100%;height:92px;object-fit:cover;border-radius:13px;filter:grayscale(.85);opacity:.55}
+#shopPhoto.on{filter:none;opacity:1;outline:3px solid #16713d}
+#shopPhotoBtn{width:100%;min-height:46px;margin-top:8px;border:0;border-radius:12px;background:#16713d;color:#fff;font:800 14px system-ui;cursor:pointer}
+.shopStep{display:flex;align-items:center;gap:12px}.shopStep button{width:48px;height:48px;border-radius:50%;border:2px solid #241407;background:#fff;font:800 22px system-ui;cursor:pointer}.shopStep b{font:900 28px system-ui;min-width:44px;text-align:center}
+.shopDemo select{width:100%;min-height:48px;border:2px solid rgba(36,20,7,.4);border-radius:12px;background:#fff;padding:8px;font:700 14px system-ui;color:#241407}
+.shopCheck{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font:700 13.5px/1.35 system-ui;cursor:pointer}.shopCheck input{width:22px;height:22px;flex:0 0 auto;accent-color:#16713d}
+#shopVerdict{margin-top:14px;padding:13px 15px;border-radius:14px;font:800 15px/1.4 system-ui}
+#shopVerdict.blocked{background:#ffe1d6;border:2px solid #c9341d;color:#7c1d0e}
+#shopVerdict.ready{background:#dff3e4;border:2px solid #16713d;color:#145c31}
+.shopFine{margin:12px 0 0!important;opacity:.82}
+.proofBanner.sop{background:#fff3d6;border-color:#b97d10;color:#4a3205}
+.pilotSlider{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font:700 14px system-ui;margin-top:10px;text-align:left}
+.pilotSlider input{grid-column:1/-1;width:100%;height:34px;accent-color:#16713d}
+.pilotOut{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 8px}
+.pilotOut span{background:#fff8ea;border:2px solid rgba(36,20,7,.25);border-radius:14px;padding:11px 8px;font:700 12.5px/1.3 system-ui;text-align:center}
+.pilotOut b{display:block;font:900 21px system-ui;color:#145c31}
+.pilotPlan{display:grid;gap:8px;margin-top:14px;padding:15px;border:2px solid #16713d;border-radius:16px;background:#e7f5ea;color:#17351f;font:600 14px/1.45 system-ui;text-align:left}
+.pilotPlan>b{font-size:16px}
+@media(max-width:700px){.shopGrid{grid-template-columns:1fr}.pilotOut{grid-template-columns:1fr 1fr}#shopPhoto{height:120px}}
+#impactCounter{display:block;text-align:left}
+#impactCounter>b{display:block;color:#f5b82e;font:800 13px system-ui;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+#impactCounter .pilotSlider{color:#f6efdf}
+#impactCounter .pilotSlider b{color:#f5b82e;font:900 18px system-ui;letter-spacing:0}
+#impactCounter .pilotOut span{color:#241407;background:#fff8ea}
+#impactCounter .pilotOut b{color:#145c31;font:900 21px system-ui;letter-spacing:0;text-transform:none}
+#impactCounter small{display:block;color:#f6efdf;opacity:.85;font:600 12.5px/1.45 system-ui}
