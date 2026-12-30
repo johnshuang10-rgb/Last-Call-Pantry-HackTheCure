@@ -281,6 +281,7 @@ header.ui>div{display:flex;gap:10px;align-items:center}
 /* Final Dec29 QA: no wrapped filters, visible rulers, contained fruit, clear Goal */
 #bFilters{flex-wrap:nowrap}
 #builder.fruit-bowl .bowlPiece img{transform:scale(.82)}
+#builder.fruit-bowl .bowlPiece.mixedFruit img{transform:scale(.96)}
 #bRuler{border-right-width:3px;border-top:3px solid #f6efdf;background:repeating-linear-gradient(to top,#f6efdf 0 2px,transparent 2px 24px) right bottom/9px 100% no-repeat;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
 #bRulerW{border-bottom-width:3px;background:repeating-linear-gradient(to right,#f6efdf 0 2px,transparent 2px 24px) left bottom/100% 9px no-repeat;filter:drop-shadow(0 2px 5px rgba(0,0,0,.55))}
 @media(min-width:821px){
