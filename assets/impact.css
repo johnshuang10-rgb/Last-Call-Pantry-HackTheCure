@@ -883,3 +883,32 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
 .blockedReceipt{margin:10px 0;padding:12px 14px;border:2px dashed #8a3324;border-radius:14px;background:#fdf0ec;color:#4a1f16;font:600 14px/1.5 system-ui}
 .evidenceTable span{border-top:1px solid #d8c9a3;padding-top:8px}
 @media(max-width:820px){.matchPassport i{font-size:11px;padding:4px 7px}}
+
+/* eighty1 mentor flaw fixes */
+.compareBox,.shopReport,.weekGap{background:rgba(246,239,223,.08);border:1px solid rgba(246,239,223,.35);border-radius:14px;padding:14px 16px;margin:14px 0}
+.compareBox>b,.shopReport>b,.weekGap>b{display:block;font-size:1.05rem;margin-bottom:8px}
+.compareTable{width:100%;border-collapse:collapse;font-size:.92rem}
+.compareTable th,.compareTable td{padding:8px 6px;text-align:left;border-bottom:1px solid rgba(246,239,223,.22)}
+.compareTable .compareWin th,.compareTable .compareWin td{background:rgba(46,158,91,.22);font-weight:700}
+.compareBox small,.shopReport small{display:block;margin-top:8px;opacity:.85;line-height:1.45}
+.reportGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.reportGrid span{background:rgba(0,0,0,.25);border-radius:10px;padding:10px;text-align:center}
+.reportGrid b{display:block;font-size:1.35rem}
+.weekGap span{line-height:1.5}
+.nearFilter{display:flex;gap:12px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.nearFilter button{min-height:48px;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.nearFilter button[aria-pressed="true"]{outline:3px solid #2e9e5b}
+.nearFilter span{flex:1;min-width:220px;line-height:1.45;opacity:.9}
+.estimateState{background:rgba(0,0,0,.25);border-radius:12px;padding:12px;margin:12px 0}
+.estimateBtns{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.estimateBtns button{min-height:48px;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.estimateBtns button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:640px){.reportGrid{grid-template-columns:repeat(2,1fr)}.compareTable{font-size:.82rem}.compareTable th,.compareTable td{padding:6px 4px}}
+
+#skipFree{display:block;width:100%;min-height:52px;margin-top:10px;border-radius:999px;font-weight:800;cursor:pointer;background:#1e7a46;color:#fff;border:0;font-size:1rem}
+
+.startAccess{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.startAccess button{flex:1;min-width:200px;min-height:52px;border-radius:999px;font-weight:700;cursor:pointer;padding:10px 14px}
+.startAccess button[aria-pressed="true"]{outline:3px solid #1e7a46}
+#skipFree:focus-visible,.startAccess button:focus-visible{outline:4px solid #f2c14e;outline-offset:3px}
+body.easy-view #skipFree,body.easy-view .startAccess button{min-height:60px;font-size:1.1rem}
