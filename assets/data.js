@@ -1,12 +1,12 @@
 const ITEMS=[
 {name:'Boardwalk Classic Burger',gaps:['protein','iron'],km:8.3,storeAddress:'7355 Woodbine Ave, Markham',storeLat:43.823,storeLng:-79.350,shop:'Boardwalk Markham · sample demo',img:'assets/burger.webp?v=boardwalkwhite1',sugar:13,sod:1065,tags:['nokitchen'],dist:'demo counter · pickup by 8:30 PM',demo:true,regularPrice:13.12,priceNote:'Uber price checked Dec 29, 2026 · prices change',menuDesc:'Gourmet brioche bun, fresh-made 5oz seasoned beef patty, green leaf lettuce, tomatoes, real cheddar cheese, and secret sauce. Patty Single, or Double +$3.50.'},
-{name:'Chickpea wrap',gaps:['fibre','iron','protein'],km:0.8,shop:'Unionville bakery',img:'assets/wrap.webp',sugar:8,sod:310,tags:['diabetic','lowsod','halal','nokitchen'],dist:'0.8 km · pickup by 8:30 PM'},
-{name:'Lentil salad bowl',gaps:['fibre','iron','protein'],km:1.2,shop:'Markham Centre cafe',img:'assets/lentil-bowl.webp',sugar:6,sod:280,tags:['diabetic','lowsod','gluten','halal','nokitchen'],dist:'1.2 km · pickup by 8:45 PM'},
-{name:'Mediterranean quinoa bowl',gaps:['fibre','protein','iron'],km:1.6,shop:'Kennedy cafe',img:'assets/quinoa-bowl.webp',sugar:4,sod:130,tags:['diabetic','lowsod','gluten','halal','nokitchen'],dist:'1.6 km · pickup by 9:00 PM'},
-{name:'Spinach flatbread',gaps:['calcium','protein','iron'],km:0.5,shop:'Main Street bakehouse',img:'assets/flatbread-soup.webp',sugar:5,sod:390,tags:['diabetic','lowsod','nokitchen'],dist:'0.5 km · pickup by 8:15 PM'},
-{name:'Berry yogurt parfait',gaps:['calcium','protein','fibre'],km:0.8,shop:'Unionville bakery',img:'assets/parfait.webp',sugar:24,sod:85,tags:['lowsod','gluten','halal','nokitchen'],dist:'0.8 km · pickup by 8:30 PM'},
-{name:'Fruit bowl',gaps:['fibre'],km:1.2,shop:'Markham Centre cafe',img:'assets/grapes.webp',sugar:14,sod:20,tags:['lowsod','gluten','halal','nokitchen'],dist:'1.2 km · pickup by 8:45 PM'},
-{name:'Garden veggie bowl',gaps:['fibre','iron','protein'],km:0.5,shop:'Main Street bakehouse',img:'assets/salad.webp',sugar:7,sod:215,tags:['diabetic','lowsod','gluten','halal','nokitchen'],dist:'0.5 km · pickup by 8:15 PM'}];
+{name:'Smashed Chickpea Salad Wrap',gaps:['fibre','iron','protein'],km:7.9,storeAddress:'8555 Woodbine Ave, Markham',storeLat:43.85133,storeLng:-79.35707,shop:'Healthy Planet Kitchen Markham · sample demo',img:'assets/wrap.webp',sugar:8,sod:310,tags:['diabetic','lowsod','halal','nokitchen'],dist:'public store pin · pickup by 8:30 PM',demo:true,regularPrice:9.99,priceNote:'Uber price checked Dec 30, 2026 · prices change',menuDesc:'Vegan. Smashed chickpeas, peppers, green onions, olives, tahini, herbs and spices in a tortilla wrap. Gluten-free version $10.99 on Uber.'},
+{name:'Red Split Lentil Dahl Bowl',gaps:['fibre','iron','protein'],km:7.9,storeAddress:'8555 Woodbine Ave, Markham',storeLat:43.85133,storeLng:-79.35707,shop:'Healthy Planet Kitchen Markham · sample demo',img:'assets/lentil-bowl.webp',sugar:8,sod:450,tags:['gluten','halal','nokitchen'],dist:'public store pin · pickup by 8:45 PM',demo:true,regularPrice:12.99,priceNote:'Uber price checked Dec 30, 2026 · prices change',menuDesc:'Organic red lentils slow cooked in coconut milk and vegetable stock with warming spices, over basmati rice, topped with soft boiled egg, chili and lime. Gluten free. Omit egg for vegan.'},
+{name:'Mediterranean-Spiced Chicken Bowl',gaps:['fibre','protein','iron'],km:5.2,storeAddress:'179 Enterprise Blvd, Markham',storeLat:43.84928,storeLng:-79.32297,shop:'Aroma Espresso Bar Markham · sample demo',img:'assets/quinoa-bowl.webp',sugar:6,sod:650,tags:['nokitchen'],dist:'public store pin · pickup by 9:00 PM',demo:true,regularPrice:24.15,priceNote:'Uber price checked Dec 30, 2026 · prices change',menuDesc:'540 Cal. Grilled chicken with zaatar and garlic, roasted red pepper and red onion, brown rice and quinoa blend, lentils, tomato, cucumber, pickle, parsley, tzatziki and lemon wedge.'},
+{name:'Spinach, Feta and Cage Free Egg White Wrap',gaps:['calcium','protein','iron'],km:4.3,storeAddress:'201 Main Street, Markham',storeLat:43.86833,storeLng:-79.31206,shop:'Starbucks Unionville · sample demo',img:'assets/flatbread-soup.webp',sugar:4,sod:700,tags:['nokitchen'],dist:'public store pin · pickup by 8:15 PM',demo:true,regularPrice:7.15,priceNote:'Uber price checked Dec 30, 2026 · prices change',menuDesc:'290 Cal. Cage-free egg whites with spinach, feta cheese and sun-dried tomato cream cheese in a whole-wheat wrap. Vegetarian, high protein.'},
+{name:'Parfait Rise & Shine Dairy',gaps:['calcium','protein','fibre'],km:7.9,storeAddress:'8555 Woodbine Ave, Markham',storeLat:43.85133,storeLng:-79.35707,shop:'Healthy Planet Kitchen Markham · sample demo',img:'assets/parfait.webp',sugar:18,sod:90,tags:['lowsod','gluten','halal','nokitchen'],dist:'public store pin · pickup by 8:30 PM',demo:true,regularPrice:7.99,priceNote:'Uber price checked Dec 30, 2026 · prices change',menuDesc:'Gluten free, contains nuts. Organic yoghurt, in-house granola, strawberries, blueberries and raspberries.'},
+{name:'Fruit Bowl',gaps:['fibre'],km:1.5,storeAddress:'5762 Hwy 7, Markham',storeLat:43.87222,storeLng:-79.26671,shop:'Starving Artist Markham · sample demo',img:'assets/grapes.webp',sugar:14,sod:20,tags:['lowsod','gluten','halal','nokitchen'],dist:'public store pin · pickup by 8:45 PM',demo:true,regularPrice:6.00,priceNote:'Uber price checked Dec 30, 2026 · prices change',menuDesc:'Fresh seasonal fruits served in a bowl.'},
+{name:'Garden Salad (Mixed Green Salad)',gaps:['fibre','iron','protein'],km:8.8,storeAddress:'7030 Woodbine Ave, Markham',storeLat:43.81489,storeLng:-79.35045,shop:'MU Deli Cafe Markham · sample demo',img:'assets/salad.webp',sugar:5,sod:180,tags:['diabetic','lowsod','gluten','halal','nokitchen'],dist:'public store pin · pickup by 8:15 PM',demo:true,regularPrice:10.00,priceNote:'Uber price checked Dec 30, 2026 · prices change',menuDesc:'Fresh mix leaves with radicchio, julienne peppers, onion, tomato and cucumber, served with balsamic dressing.'}];
 const FILTERS=[['diabetic','Diabetic safe'],['lowsod','Low sodium'],['gluten','Gluten free'],['halal','Halal'],['nokitchen','No kitchen'],['allergy','Allergy check'],['vegetarian','Vegetarian'],['vegan','Vegan'],['kosher','Kosher check'],['soft','Soft food'],['lowpot','Low potassium'],['pregnancy','Pregnancy check'],['nopork','No pork'],['nospicy','No spicy']];
 const MORE_FILTERS=FILTERS.slice(5);
 const FILTER_ICONS={
@@ -36,25 +36,25 @@ ta:{name:'Tamil',native:'தமிழ்',code:'ta-IN',dir:'ltr',v:['யார�
 
 const REGIONS={
  markham:{label:'Markham / York',area:'York sample area',dishes:{
-  'Boardwalk Classic Burger':['Boardwalk Markham · sample demo',8.3,'public store pin · pickup by 8:30 PM',1],'Chickpea wrap':['Unionville bakery',.8,'pickup by 8:30 PM',1],
-  'Lentil salad bowl':['Markham Centre cafe',1.2,'pickup by 8:45 PM',1],'Mediterranean quinoa bowl':['Kennedy cafe',1.6,'pickup by 9:00 PM',1],
-  'Spinach flatbread':['Main Street bakehouse',.5,'pickup by 8:15 PM',1],'Berry yogurt parfait':['Unionville bakery',.8,'pickup by 8:30 PM',1],
-  'Fruit bowl':['Markham Centre cafe',1.2,'pickup by 8:45 PM',1],'Garden veggie bowl':['Main Street bakehouse',.5,'pickup by 8:15 PM',1]}},
+  'Boardwalk Classic Burger':['Boardwalk Markham · sample demo',8.3,'public store pin · pickup by 8:30 PM',1],'Smashed Chickpea Salad Wrap':['Healthy Planet Kitchen Markham · sample demo',7.9,'public store pin · pickup by 8:30 PM',1],
+  'Red Split Lentil Dahl Bowl':['Healthy Planet Kitchen Markham · sample demo',7.9,'public store pin · pickup by 8:45 PM',1],'Mediterranean-Spiced Chicken Bowl':['Aroma Espresso Bar Markham · sample demo',5.2,'public store pin · pickup by 9:00 PM',1],
+  'Spinach, Feta and Cage Free Egg White Wrap':['Starbucks Unionville · sample demo',4.3,'public store pin · pickup by 8:15 PM',1],'Parfait Rise & Shine Dairy':['Healthy Planet Kitchen Markham · sample demo',7.9,'public store pin · pickup by 8:30 PM',1],
+  'Fruit Bowl':['Starving Artist Markham · sample demo',1.5,'public store pin · pickup by 8:45 PM',1],'Garden Salad (Mixed Green Salad)':['MU Deli Cafe Markham · sample demo',8.8,'public store pin · pickup by 8:15 PM',1]}},
  scarborough:{label:'Scarborough',area:'Scarborough Town Centre area',dishes:{
-  'Boardwalk Classic Burger':['Burger shop sample',.6,'pickup in 12 min',1],'Chickpea wrap':['Kennedy Commons cafe',.9,'pickup by 8:20 PM',1],
-  'Lentil salad bowl':['Warden grocer',1.4,'pickup by 8:40 PM',1],'Mediterranean quinoa bowl':['',0,'',0],
-  'Spinach flatbread':['Birchmount bakehouse',.7,'pickup by 8:10 PM',1],'Berry yogurt parfait':['',0,'',0],
-  'Fruit bowl':['Scarborough Town bakery',1.1,'pickup by 8:35 PM',1],'Garden veggie bowl':['Birchmount bakehouse',.7,'pickup by 8:10 PM',1]}},
+  'Boardwalk Classic Burger':['Burger shop sample',.6,'pickup in 12 min',1],'Smashed Chickpea Salad Wrap':['Kennedy Commons cafe',.9,'pickup by 8:20 PM',1],
+  'Red Split Lentil Dahl Bowl':['Warden grocer',1.4,'pickup by 8:40 PM',1],'Mediterranean-Spiced Chicken Bowl':['',0,'',0],
+  'Spinach, Feta and Cage Free Egg White Wrap':['Birchmount bakehouse',.7,'pickup by 8:10 PM',1],'Parfait Rise & Shine Dairy':['',0,'',0],
+  'Fruit Bowl':['Scarborough Town bakery',1.1,'pickup by 8:35 PM',1],'Garden Salad (Mixed Green Salad)':['Birchmount bakehouse',.7,'pickup by 8:10 PM',1]}},
  toronto:{label:'Toronto',area:'downtown Toronto area',dishes:{
-  'Boardwalk Classic Burger':['Burger shop sample',.4,'pickup by 8:30 PM',1],'Chickpea wrap':['Queen West bakery',.6,'pickup by 8:30 PM',1],
-  'Lentil salad bowl':['St Lawrence cafe',1.0,'pickup by 8:45 PM',1],'Mediterranean quinoa bowl':['Kensington grocer',1.3,'pickup by 9:00 PM',1],
-  'Spinach flatbread':['Liberty Village bakehouse',1.8,'pickup by 8:15 PM',1],'Berry yogurt parfait':['Queen West bakery',.6,'pickup by 8:30 PM',1],
-  'Fruit bowl':['St Lawrence cafe',1.0,'pickup by 8:45 PM',0],'Garden veggie bowl':['Kensington grocer',1.3,'pickup by 8:15 PM',1]}},
+  'Boardwalk Classic Burger':['Burger shop sample',.4,'pickup by 8:30 PM',1],'Smashed Chickpea Salad Wrap':['Queen West bakery',.6,'pickup by 8:30 PM',1],
+  'Red Split Lentil Dahl Bowl':['St Lawrence cafe',1.0,'pickup by 8:45 PM',1],'Mediterranean-Spiced Chicken Bowl':['Kensington grocer',1.3,'pickup by 9:00 PM',1],
+  'Spinach, Feta and Cage Free Egg White Wrap':['Liberty Village bakehouse',1.8,'pickup by 8:15 PM',1],'Parfait Rise & Shine Dairy':['Queen West bakery',.6,'pickup by 8:30 PM',1],
+  'Fruit Bowl':['St Lawrence cafe',1.0,'pickup by 8:45 PM',0],'Garden Salad (Mixed Green Salad)':['Kensington grocer',1.3,'pickup by 8:15 PM',1]}},
  america:{label:'America example',area:'Main Street, sample city USA',dishes:{
-  'Boardwalk Classic Burger':['Burger shop sample',.2,'pickup by 8:30 PM',1],'Chickpea wrap':['Main Street Bakery',.5,'pickup by 8:30 PM',1],
-  'Lentil salad bowl':['Sample City Cafe',.8,'pickup by 8:45 PM',1],'Mediterranean quinoa bowl':['',0,'',0],
-  'Spinach flatbread':['Main Street Bakery',.5,'pickup by 8:15 PM',1],'Berry yogurt parfait':['Sample City Cafe',.8,'pickup by 8:30 PM',1],
-  'Fruit bowl':['Sample City Market',1.1,'pickup by 8:45 PM',1],'Garden veggie bowl':['',0,'',0]}}};
+  'Boardwalk Classic Burger':['Burger shop sample',.2,'pickup by 8:30 PM',1],'Smashed Chickpea Salad Wrap':['Main Street Bakery',.5,'pickup by 8:30 PM',1],
+  'Red Split Lentil Dahl Bowl':['Sample City Cafe',.8,'pickup by 8:45 PM',1],'Mediterranean-Spiced Chicken Bowl':['',0,'',0],
+  'Spinach, Feta and Cage Free Egg White Wrap':['Main Street Bakery',.5,'pickup by 8:15 PM',1],'Parfait Rise & Shine Dairy':['Sample City Cafe',.8,'pickup by 8:30 PM',1],
+  'Fruit Bowl':['Sample City Market',1.1,'pickup by 8:45 PM',1],'Garden Salad (Mixed Green Salad)':['',0,'',0]}}};
 
 // ---- worldwide sample areas: local shops post equivalent surplus templates ----
 Object.assign(REGIONS.markham,{short:'York',lat:43.86,lon:-79.26,continent:'North America',country:'Canada'});
@@ -68,34 +68,34 @@ function sampleRegion(label,area,short,lat,lon,continent,country,hood,missing){
  return {label,area,short,lat,lon,continent,country,dishes};
 }
 Object.assign(REGIONS,{
- vancouver:sampleRegion('Vancouver, Canada','downtown Vancouver sample area','Van',49.28,-123.12,'North America','Canada','Granville',['Berry yogurt parfait']),
- newyork:sampleRegion('New York, USA','Manhattan sample area','NYC',40.71,-74.01,'North America','United States','Manhattan',['Mediterranean quinoa bowl']),
- mexicocity:sampleRegion('Mexico City, Mexico','Centro sample area','CDMX',19.43,-99.13,'North America','Mexico','Centro',['Fruit bowl']),
- bogota:sampleRegion('Bogota, Colombia','Chapinero sample area','Bogota',4.71,-74.07,'South America','Colombia','Chapinero',['Berry yogurt parfait']),
- saopaulo:sampleRegion('Sao Paulo, Brazil','Paulista sample area','Sao Paulo',-23.55,-46.63,'South America','Brazil','Paulista',['Mediterranean quinoa bowl']),
- buenosaires:sampleRegion('Buenos Aires, Argentina','Palermo sample area','BsAs',-34.60,-58.38,'South America','Argentina','Palermo',['Garden veggie bowl']),
- london:sampleRegion('London, UK','central London sample area','London',51.51,-0.13,'Europe','United Kingdom','Borough',['Fruit bowl']),
- paris:sampleRegion('Paris, France','central Paris sample area','Paris',48.85,2.35,'Europe','France','Marais',['Berry yogurt parfait']),
- berlin:sampleRegion('Berlin, Germany','Mitte sample area','Berlin',52.52,13.40,'Europe','Germany','Mitte',['Mediterranean quinoa bowl']),
- madrid:sampleRegion('Madrid, Spain','Centro sample area','Madrid',40.42,-3.70,'Europe','Spain','Centro',['Garden veggie bowl']),
- rome:sampleRegion('Rome, Italy','central Rome sample area','Rome',41.90,12.50,'Europe','Italy','Trastevere',['Berry yogurt parfait']),
- lagos:sampleRegion('Lagos, Nigeria','Ikeja sample area','Lagos',6.52,3.37,'Africa','Nigeria','Ikeja',['Mediterranean quinoa bowl']),
- cairo:sampleRegion('Cairo, Egypt','central Cairo sample area','Cairo',30.04,31.24,'Africa','Egypt','Downtown',['Fruit bowl']),
- nairobi:sampleRegion('Nairobi, Kenya','central Nairobi sample area','Nairobi',-1.29,36.82,'Africa','Kenya','CBD',['Berry yogurt parfait']),
- johannesburg:sampleRegion('Johannesburg, South Africa','Braamfontein sample area','Joburg',-26.20,28.05,'Africa','South Africa','Braamfontein',['Garden veggie bowl']),
- dubai:sampleRegion('Dubai, UAE','Deira sample area','Dubai',25.20,55.27,'Asia','United Arab Emirates','Deira',['Fruit bowl']),
- delhi:sampleRegion('Delhi, India','Connaught Place sample area','Delhi',28.61,77.21,'Asia','India','Connaught',['Berry yogurt parfait']),
- mumbai:sampleRegion('Mumbai, India','Bandra sample area','Mumbai',19.08,72.88,'Asia','India','Bandra',['Mediterranean quinoa bowl']),
- bangkok:sampleRegion('Bangkok, Thailand','Sukhumvit sample area','Bangkok',13.76,100.50,'Asia','Thailand','Sukhumvit',['Garden veggie bowl']),
- singapore:sampleRegion('Singapore','central Singapore sample area','Singapore',1.35,103.82,'Asia','Singapore','Tiong Bahru',['Fruit bowl']),
- jakarta:sampleRegion('Jakarta, Indonesia','central Jakarta sample area','Jakarta',-6.20,106.85,'Asia','Indonesia','Menteng',['Berry yogurt parfait']),
- hongkong:sampleRegion('Hong Kong','Kowloon sample area','Hong Kong',22.32,114.17,'Asia','Hong Kong','Kowloon',['Mediterranean quinoa bowl']),
- shanghai:sampleRegion('Shanghai, China','central Shanghai sample area','Shanghai',31.23,121.47,'Asia','China','Jing an',['Fruit bowl']),
- beijing:sampleRegion('Beijing, China','central Beijing sample area','Beijing',39.90,116.40,'Asia','China','Dongcheng',['Garden veggie bowl']),
- seoul:sampleRegion('Seoul, South Korea','Mapo sample area','Seoul',37.57,126.98,'Asia','South Korea','Mapo',['Berry yogurt parfait']),
- tokyo:sampleRegion('Tokyo, Japan','Shibuya sample area','Tokyo',35.68,139.69,'Asia','Japan','Shibuya',['Mediterranean quinoa bowl']),
- sydney:sampleRegion('Sydney, Australia','inner Sydney sample area','Sydney',-33.87,151.21,'Oceania','Australia','Surry Hills',['Fruit bowl']),
- auckland:sampleRegion('Auckland, New Zealand','central Auckland sample area','Auckland',-36.85,174.76,'Oceania','New Zealand','Ponsonby',['Berry yogurt parfait'])
+ vancouver:sampleRegion('Vancouver, Canada','downtown Vancouver sample area','Van',49.28,-123.12,'North America','Canada','Granville',['Parfait Rise & Shine Dairy']),
+ newyork:sampleRegion('New York, USA','Manhattan sample area','NYC',40.71,-74.01,'North America','United States','Manhattan',['Mediterranean-Spiced Chicken Bowl']),
+ mexicocity:sampleRegion('Mexico City, Mexico','Centro sample area','CDMX',19.43,-99.13,'North America','Mexico','Centro',['Fruit Bowl']),
+ bogota:sampleRegion('Bogota, Colombia','Chapinero sample area','Bogota',4.71,-74.07,'South America','Colombia','Chapinero',['Parfait Rise & Shine Dairy']),
+ saopaulo:sampleRegion('Sao Paulo, Brazil','Paulista sample area','Sao Paulo',-23.55,-46.63,'South America','Brazil','Paulista',['Mediterranean-Spiced Chicken Bowl']),
+ buenosaires:sampleRegion('Buenos Aires, Argentina','Palermo sample area','BsAs',-34.60,-58.38,'South America','Argentina','Palermo',['Garden Salad (Mixed Green Salad)']),
+ london:sampleRegion('London, UK','central London sample area','London',51.51,-0.13,'Europe','United Kingdom','Borough',['Fruit Bowl']),
+ paris:sampleRegion('Paris, France','central Paris sample area','Paris',48.85,2.35,'Europe','France','Marais',['Parfait Rise & Shine Dairy']),
+ berlin:sampleRegion('Berlin, Germany','Mitte sample area','Berlin',52.52,13.40,'Europe','Germany','Mitte',['Mediterranean-Spiced Chicken Bowl']),
+ madrid:sampleRegion('Madrid, Spain','Centro sample area','Madrid',40.42,-3.70,'Europe','Spain','Centro',['Garden Salad (Mixed Green Salad)']),
+ rome:sampleRegion('Rome, Italy','central Rome sample area','Rome',41.90,12.50,'Europe','Italy','Trastevere',['Parfait Rise & Shine Dairy']),
+ lagos:sampleRegion('Lagos, Nigeria','Ikeja sample area','Lagos',6.52,3.37,'Africa','Nigeria','Ikeja',['Mediterranean-Spiced Chicken Bowl']),
+ cairo:sampleRegion('Cairo, Egypt','central Cairo sample area','Cairo',30.04,31.24,'Africa','Egypt','Downtown',['Fruit Bowl']),
+ nairobi:sampleRegion('Nairobi, Kenya','central Nairobi sample area','Nairobi',-1.29,36.82,'Africa','Kenya','CBD',['Parfait Rise & Shine Dairy']),
+ johannesburg:sampleRegion('Johannesburg, South Africa','Braamfontein sample area','Joburg',-26.20,28.05,'Africa','South Africa','Braamfontein',['Garden Salad (Mixed Green Salad)']),
+ dubai:sampleRegion('Dubai, UAE','Deira sample area','Dubai',25.20,55.27,'Asia','United Arab Emirates','Deira',['Fruit Bowl']),
+ delhi:sampleRegion('Delhi, India','Connaught Place sample area','Delhi',28.61,77.21,'Asia','India','Connaught',['Parfait Rise & Shine Dairy']),
+ mumbai:sampleRegion('Mumbai, India','Bandra sample area','Mumbai',19.08,72.88,'Asia','India','Bandra',['Mediterranean-Spiced Chicken Bowl']),
+ bangkok:sampleRegion('Bangkok, Thailand','Sukhumvit sample area','Bangkok',13.76,100.50,'Asia','Thailand','Sukhumvit',['Garden Salad (Mixed Green Salad)']),
+ singapore:sampleRegion('Singapore','central Singapore sample area','Singapore',1.35,103.82,'Asia','Singapore','Tiong Bahru',['Fruit Bowl']),
+ jakarta:sampleRegion('Jakarta, Indonesia','central Jakarta sample area','Jakarta',-6.20,106.85,'Asia','Indonesia','Menteng',['Parfait Rise & Shine Dairy']),
+ hongkong:sampleRegion('Hong Kong','Kowloon sample area','Hong Kong',22.32,114.17,'Asia','Hong Kong','Kowloon',['Mediterranean-Spiced Chicken Bowl']),
+ shanghai:sampleRegion('Shanghai, China','central Shanghai sample area','Shanghai',31.23,121.47,'Asia','China','Jing an',['Fruit Bowl']),
+ beijing:sampleRegion('Beijing, China','central Beijing sample area','Beijing',39.90,116.40,'Asia','China','Dongcheng',['Garden Salad (Mixed Green Salad)']),
+ seoul:sampleRegion('Seoul, South Korea','Mapo sample area','Seoul',37.57,126.98,'Asia','South Korea','Mapo',['Parfait Rise & Shine Dairy']),
+ tokyo:sampleRegion('Tokyo, Japan','Shibuya sample area','Tokyo',35.68,139.69,'Asia','Japan','Shibuya',['Mediterranean-Spiced Chicken Bowl']),
+ sydney:sampleRegion('Sydney, Australia','inner Sydney sample area','Sydney',-33.87,151.21,'Oceania','Australia','Surry Hills',['Fruit Bowl']),
+ auckland:sampleRegion('Auckland, New Zealand','central Auckland sample area','Auckland',-36.85,174.76,'Oceania','New Zealand','Ponsonby',['Parfait Rise & Shine Dairy'])
 });
 
 const PX={
@@ -141,13 +141,18 @@ const ING={
  'carrot-slices':{name:'Carrot',sugar:3,sod:35,bad:[],swap:'blueberries'},
  'whipped-cream':{name:'Fat-free whipped cream',sugar:3,sod:25,bad:[],swap:'blueberries',price:.6},
  'dark-chocolate':{name:'Dark chocolate',sugar:7,sod:10,bad:['diabetic'],swap:'cranberries',price:.8},
- blueberries:{name:'Blueberries',sugar:5,sod:5,bad:[],swap:'strawberries'},
- grapes:{name:'Grapes',sugar:8,sod:5,bad:['diabetic'],swap:'cucumber'},
- melon:{name:'Melon',sugar:6,sod:10,bad:['diabetic'],swap:'strawberries'},
- strawberries:{name:'Strawberries',sugar:3,sod:5,bad:[],swap:'blueberries'},
+ blueberries:{name:'Blueberries',sugar:5,sod:5,bad:[],swap:'strawberries',price:1.50},
+ grapes:{name:'Grapes',sugar:8,sod:5,bad:['diabetic'],swap:'cucumber',price:1.50},
+ melon:{name:'Melon',sugar:6,sod:10,bad:['diabetic'],swap:'strawberries',price:1.50},
+ strawberries:{name:'Strawberries',sugar:3,sod:5,bad:[],swap:'blueberries',price:1.50},
  granola:{name:'Granola',sugar:5,sod:35,bad:['diabetic'],swap:'blueberries'},
  beans:{name:'Beans',sugar:2,sod:160,bad:['lowsod'],swap:'lentils'},
  'chilli-sauce':{name:'Chilli sauce',sugar:3,sod:190,bad:['lowsod'],swap:'tomato'},
+ tahini:{name:'Tahini',sugar:0,sod:30,bad:[],swap:'hummus',img:'assets/ingredients/hummus.webp'},
+ olives:{name:'Olives',sugar:0,sod:180,bad:['lowsod'],swap:'peppers',img:'assets/ingredients/peppers.webp'},
+ tzatziki:{name:'Tzatziki',sugar:2,sod:90,bad:[],swap:'yogurt-sauce',img:'assets/ingredients/yogurt-sauce.webp'},
+ balsamic:{name:'Balsamic dressing',sugar:3,sod:120,bad:[],swap:'lemon-dressing',img:'assets/ingredients/lemon-dressing.webp'},
+ raspberries:{name:'Raspberries',sugar:3,sod:5,bad:[],swap:'strawberries',img:'assets/ingredients/strawberries.webp'},
  'bun-bottom':{name:'Brioche bun (bottom)',sugar:3,sod:170,bad:['gluten','diabetic','lowsod'],swap:'greens',price:1.80},
  'beef-patty':{name:'5oz beef patty',sugar:0,sod:320,bad:['lowsod','halal'],swap:'chickpeas',price:3.50},
  'burger-cheese':{name:'Cheddar cheese',sugar:0,sod:210,bad:['lowsod'],swap:'eggwhite',price:1.90},
@@ -161,15 +166,15 @@ const ING_GAPS={chickpeas:['fibre','iron','protein'],lentils:['fibre','iron','pr
 Object.entries(ING).forEach(([id,g])=>{g.id=id;g.gaps=ING_GAPS[id]||[];g.img=g.img||'assets/ingredients/'+id+'.webp'+(['blueberries','strawberries','melon','granola','grapes'].includes(id)?'?v=fruit-slices1':id==='burger-sauce'?'?v=sauce-hq1':id==='burger-cheese'?'?v=thin-slice-2':id==='tortilla'||id==='chickpeas'||id==='greens'||id==='tomato'||id==='flatbread'||id==='spinach'||id==='eggwhite'||id==='feta'||id==='lettuce'?'?v=supplied-wrap1':'');});
 const RECIPES={
  'Boardwalk Classic Burger':['bun-bottom','beef-patty','burger-cheese','burger-lettuce','burger-tomato','burger-sauce','bun-top'],'Cheeseburger':['bun-bottom','beef-patty','burger-cheese','burger-lettuce','burger-tomato','burger-sauce','bun-top'],
- 'Chickpea wrap':['tortilla','chickpeas','greens','tomato','yogurt-sauce'],
- 'Lentil salad bowl':['quinoa','lentils','cucumber','tomato','carrot','greens','lemon-dressing'],
- 'Mediterranean quinoa bowl':['quinoa','chickpeas','cucumber','tomato','greens','lemon-dressing'],
- 'Spinach flatbread':['flatbread','spinach','eggwhite','feta','tomato','lettuce'],
- 'Berry yogurt parfait':['yogurt-sauce','granola','melon','strawberries','blueberries'],
- 'Fruit bowl':['melon','grapes','strawberries','blueberries'],
- 'Garden veggie bowl':['rice','peppers','carrot','spinach','chickpeas','hummus']};
+ 'Smashed Chickpea Salad Wrap':['tortilla','chickpeas','peppers','burger-onion','olives','tahini','herbs'],
+ 'Red Split Lentil Dahl Bowl':['lentils','rice','eggwhite','lemon-dressing'],
+ 'Mediterranean-Spiced Chicken Bowl':['chicken','rice','quinoa','lentils','tomato','cucumber','peppers','tzatziki'],
+ 'Spinach, Feta and Cage Free Egg White Wrap':['flatbread','spinach','eggwhite','feta','tomato'],
+ 'Parfait Rise & Shine Dairy':['yogurt-sauce','granola','strawberries','blueberries','raspberries'],
+ 'Fruit Bowl':['melon','grapes','strawberries','blueberries'],
+ 'Garden Salad (Mixed Green Salad)':['greens','peppers','tomato','cucumber','burger-onion','balsamic']};
 
-const EQUIV={'Mediterranean quinoa bowl':'Lentil salad bowl','Berry yogurt parfait':'Fruit bowl','Fruit bowl':'Berry yogurt parfait','Garden veggie bowl':'Lentil salad bowl'};
+const EQUIV={'Mediterranean-Spiced Chicken Bowl':'Red Split Lentil Dahl Bowl','Parfait Rise & Shine Dairy':'Fruit Bowl','Fruit Bowl':'Parfait Rise & Shine Dairy','Garden Salad (Mixed Green Salad)':'Red Split Lentil Dahl Bowl'};
 
 // ---- regional menus: food changes with the globe, local sample shops post local dishes ----
 Object.assign(ING,{

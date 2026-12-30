@@ -17,7 +17,7 @@ Then open http://localhost:8000/. The live demo above needs no setup. Map tiles 
 
 ## Honest sample data
 
-All drops, portions, prices, shops and pickup times in the demo are sample data, labelled in the app. This is not real inventory, there is no live pantry or shop partnership, and no order or payment is placed. The Boardwalk Classic Burger price ($13.12) and menu link were checked on the public Uber Eats menu on Dec 29, 2026; prices change, Uber cannot preset cart or customization from a link, so the app copies a customization checklist and opens the exact menu item for manual apply. No partnership with Boardwalk or Uber is claimed.
+All drops, portions, prices, shops and pickup times in the demo are sample data, labelled in the app. This is not real inventory, there is no live pantry or shop partnership, and no order or payment is placed. All eight Markham dishes match actual public Uber Eats Markham menu items checked Dec 29-30, 2026: Boardwalk Classic Burger $13.12, Smashed Chickpea Salad Wrap $9.99, Red Split Lentil Dahl Bowl $12.99, Mediterranean-Spiced Chicken Bowl $24.15, Spinach Feta and Cage Free Egg White Wrap $7.15, Parfait Rise & Shine Dairy $7.99, Fruit Bowl $6.00, Garden Salad (Mixed Green Salad) $10.00. Prices change, Uber cannot preset cart or customization from a link, so the app copies a customization checklist and opens the exact store/item page for manual apply. No partnership with any shop or Uber is claimed.
 
 ## Safety
 
