@@ -554,3 +554,15 @@ button:active{transform:scale(.94,.88)}
  button:active{transform:none}.tabGlider{display:none}
  #howFree.open .sheetCard,#hungerView.open .sheetCard,#moreNeeds.open .sheetCard,#community.open #communityCard,#helpView.open .sheetCard,.hungerRow,.hungerRow img,#helpInput:focus,.meter i,#bStack .piece.holding,#bStack .piece.holding::after{animation:none!important}
 }
+
+/* Dec30 burger stack readable: layers vertically eased, spaced, patty clear of bun */
+#builder.burger .piece img{scale:1 .78;transform-origin:50% 100%}
+#builder.burger #bLid img{scale:1 .82;transform-origin:50% 100%}
+
+#builder.burger #bStack{bottom:118px}
+#builder.burger #bRulerW{bottom:70px}
+#builder.burger #bRuler{bottom:118px}
+@media(max-width:820px){#builder.burger #bStack{bottom:78px}#builder.burger #bRulerW{bottom:50px}#builder.burger #bRuler{bottom:78px}}
+#bStack .piece{position:absolute}
+
+@media(max-width:820px){#builder.burger #bStack{left:calc(50% + 20px)}#builder.burger #bLid{left:calc(50% + 20px)}}

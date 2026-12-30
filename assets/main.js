@@ -1,7 +1,7 @@
 const THREE=await (async()=>{const parts=await Promise.all(Array.from({length:24},(_,i)=>fetch('assets/three/'+String(i).padStart(2,'0')+'.txt').then(r=>r.text())));
 const bin=atob(parts.join(''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
 return import(URL.createObjectURL(new Blob([bytes],{type:'text/javascript'})));})();
-import {ITEMS,FILTERS,MORE_FILTERS,FILTER_ICONS,WHO,LKEYS,LANGS,REGIONS,EQUIV,PX,ING,ING_GAPS,RECIPES,MENUS} from '__ORIGIN__/assets/data.js?v=burgerprice1';
+import {ITEMS,FILTERS,MORE_FILTERS,FILTER_ICONS,WHO,LKEYS,LANGS,REGIONS,EQUIV,PX,ING,ING_GAPS,RECIPES,MENUS} from '__ORIGIN__/assets/data.js?v=rubric1';
 import {initAudio} from '__ORIGIN__/assets/audio.js?v=finalaudit1';
 import {EXTRA_LANGS,EXTRA_PX,EXTRA_NAMES,PHRASES} from '__ORIGIN__/assets/i18n.js?v=finalaudit1';
 Object.assign(LANGS,EXTRA_LANGS);Object.assign(PX,EXTRA_PX);
@@ -66,11 +66,11 @@ function applyLang(){if(typeof restoreOriginals==='function')restoreOriginals();
 }
 
 const NAME_I18N={
-zhHans:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Chickpea wrap':'鹰嘴豆卷','Lentil salad bowl':'扁豆沙拉碗','Mediterranean quinoa bowl':'地中海藜麦碗','Spinach flatbread':'菠菜扁面包','Berry yogurt parfait':'浆果酸奶杯','Fruit bowl':'水果碗','Garden veggie bowl':'花园蔬菜碗',Bakery:'面包房',Cafe:'咖啡馆',Burger:'汉堡',Wrap:'卷饼',Bowl:'碗',sample:'示例','pickup by':'取餐截止',Quinoa:'藜麦',Lentils:'扁豆',Cucumber:'黄瓜',Tomato:'番茄',Carrot:'胡萝卜','Salad greens':'沙拉菜','Lemon dressing':'柠檬酱',Strawberries:'草莓',Blueberries:'蓝莓',Grapes:'葡萄',Melon:'甜瓜','Yogurt sauce':'酸奶酱',Chickpeas:'鹰嘴豆',Spinach:'菠菜',Feta:'菲达奶酪','Egg white':'蛋白',Cheese:'奶酪',Lettuce:'生菜',Hummus:'鹰嘴豆泥',Rice:'米饭',Chicken:'鸡肉',Beans:'豆子',FREE:'免费','Portion weight':'份量重量','Portion size':'份量大小',Soup:'汤',Salad:'沙拉',Chicken:'鸡肉',Tofu:'豆腐',Egg:'鸡蛋',Fruit:'水果',Curry:'咖喱',Noodles:'面条',Vegetable:'蔬菜',Veggie:'蔬菜',Bean:'豆',Yogurt:'酸奶',Salmon:'三文鱼',Mango:'芒果',Pumpkin:'南瓜',Mushroom:'蘑菇'},
-zhHant:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Chickpea wrap':'鷹嘴豆卷','Lentil salad bowl':'扁豆沙拉碗','Mediterranean quinoa bowl':'地中海藜麥碗','Spinach flatbread':'菠菜扁麵包','Berry yogurt parfait':'漿果酸奶杯','Fruit bowl':'水果碗','Garden veggie bowl':'花園蔬菜碗',Bakery:'麵包房',Cafe:'咖啡館',Burger:'漢堡',Wrap:'捲餅',Bowl:'碗',sample:'示例',Quinoa:'藜麥',Lentils:'扁豆',Cucumber:'黃瓜',Tomato:'番茄',Carrot:'胡蘿蔔',Strawberries:'草莓',Blueberries:'藍莓',Grapes:'葡萄',Melon:'甜瓜',FREE:'免費'},
-ko:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Chickpea wrap':'병아리콩 랩','Lentil salad bowl':'렌틸 샐러드 볼','Mediterranean quinoa bowl':'지중해 퀴노아 볼','Spinach flatbread':'시금치 플랫브레드','Berry yogurt parfait':'베리 요거트 파르페','Fruit bowl':'과일 볼','Garden veggie bowl':'채소 볼',Bakery:'베이커리',Cafe:'카페',Burger:'버거',Wrap:'랩',Bowl:'볼',sample:'샘플',Quinoa:'퀴노아',Lentils:'렌틸',Cucumber:'오이',Tomato:'토마토',Carrot:'당근',Strawberries:'딸기',Blueberries:'블루베리',Grapes:'포도',Melon:'멜론',FREE:'무료'},
-hi:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Chickpea wrap':'छोले रैप','Lentil salad bowl':'दाल सलाद कटोरा','Mediterranean quinoa bowl':'क्विनोआ कटोरा','Spinach flatbread':'पालक फ्लैटब्रेड','Berry yogurt parfait':'बेरी दही','Fruit bowl':'फल कटोरा','Garden veggie bowl':'सब्ज़ी कटोरा',Bakery:'बेकरी',Cafe:'कैफ़े',Burger:'बर्गर',Wrap:'रैप',Bowl:'कटोरा',sample:'नमूना',Quinoa:'क्विनोआ',Lentils:'दाल',Cucumber:'खीरा',Tomato:'टमाटर',Carrot:'गाजर',FREE:'मुफ़्त'},
-ar:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Chickpea wrap':'لفافة حمص','Lentil salad bowl':'وعاء سلطة عدس','Mediterranean quinoa bowl':'وعاء كينوا','Spinach flatbread':'خبز سبانخ','Berry yogurt parfait':'زبادي بالتوت','Fruit bowl':'وعاء فواكه','Garden veggie bowl':'وعاء خضار',Bakery:'مخبز',Cafe:'مقهى',Burger:'برجر',Wrap:'لفافة',Bowl:'وعاء',sample:'تجريبي',FREE:'مجاني'}};
+zhHans:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Smashed Chickpea Salad Wrap':'鹰嘴豆卷','Red Split Lentil Dahl Bowl':'扁豆沙拉碗','Mediterranean-Spiced Chicken Bowl':'地中海藜麦碗','Spinach, Feta and Cage Free Egg White Wrap':'菠菜扁面包','Parfait Rise & Shine Dairy':'浆果酸奶杯','Fruit Bowl':'水果碗','Garden Salad (Mixed Green Salad)':'花园蔬菜碗',Bakery:'面包房',Cafe:'咖啡馆',Burger:'汉堡',Wrap:'卷饼',Bowl:'碗',sample:'示例','pickup by':'取餐截止',Quinoa:'藜麦',Lentils:'扁豆',Cucumber:'黄瓜',Tomato:'番茄',Carrot:'胡萝卜','Salad greens':'沙拉菜','Lemon dressing':'柠檬酱',Strawberries:'草莓',Blueberries:'蓝莓',Grapes:'葡萄',Melon:'甜瓜','Yogurt sauce':'酸奶酱',Chickpeas:'鹰嘴豆',Spinach:'菠菜',Feta:'菲达奶酪','Egg white':'蛋白',Cheese:'奶酪',Lettuce:'生菜',Hummus:'鹰嘴豆泥',Rice:'米饭',Chicken:'鸡肉',Beans:'豆子',FREE:'免费','Portion weight':'份量重量','Portion size':'份量大小',Soup:'汤',Salad:'沙拉',Chicken:'鸡肉',Tofu:'豆腐',Egg:'鸡蛋',Fruit:'水果',Curry:'咖喱',Noodles:'面条',Vegetable:'蔬菜',Veggie:'蔬菜',Bean:'豆',Yogurt:'酸奶',Salmon:'三文鱼',Mango:'芒果',Pumpkin:'南瓜',Mushroom:'蘑菇'},
+zhHant:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Smashed Chickpea Salad Wrap':'鷹嘴豆卷','Red Split Lentil Dahl Bowl':'扁豆沙拉碗','Mediterranean-Spiced Chicken Bowl':'地中海藜麥碗','Spinach, Feta and Cage Free Egg White Wrap':'菠菜扁麵包','Parfait Rise & Shine Dairy':'漿果酸奶杯','Fruit Bowl':'水果碗','Garden Salad (Mixed Green Salad)':'花園蔬菜碗',Bakery:'麵包房',Cafe:'咖啡館',Burger:'漢堡',Wrap:'捲餅',Bowl:'碗',sample:'示例',Quinoa:'藜麥',Lentils:'扁豆',Cucumber:'黃瓜',Tomato:'番茄',Carrot:'胡蘿蔔',Strawberries:'草莓',Blueberries:'藍莓',Grapes:'葡萄',Melon:'甜瓜',FREE:'免費'},
+ko:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Smashed Chickpea Salad Wrap':'병아리콩 랩','Red Split Lentil Dahl Bowl':'렌틸 샐러드 볼','Mediterranean-Spiced Chicken Bowl':'지중해 퀴노아 볼','Spinach, Feta and Cage Free Egg White Wrap':'시금치 플랫브레드','Parfait Rise & Shine Dairy':'베리 요거트 파르페','Fruit Bowl':'과일 볼','Garden Salad (Mixed Green Salad)':'채소 볼',Bakery:'베이커리',Cafe:'카페',Burger:'버거',Wrap:'랩',Bowl:'볼',sample:'샘플',Quinoa:'퀴노아',Lentils:'렌틸',Cucumber:'오이',Tomato:'토마토',Carrot:'당근',Strawberries:'딸기',Blueberries:'블루베리',Grapes:'포도',Melon:'멜론',FREE:'무료'},
+hi:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Smashed Chickpea Salad Wrap':'छोले रैप','Red Split Lentil Dahl Bowl':'दाल सलाद कटोरा','Mediterranean-Spiced Chicken Bowl':'क्विनोआ कटोरा','Spinach, Feta and Cage Free Egg White Wrap':'पालक फ्लैटब्रेड','Parfait Rise & Shine Dairy':'बेरी दही','Fruit Bowl':'फल कटोरा','Garden Salad (Mixed Green Salad)':'सब्ज़ी कटोरा',Bakery:'बेकरी',Cafe:'कैफ़े',Burger:'बर्गर',Wrap:'रैप',Bowl:'कटोरा',sample:'नमूना',Quinoa:'क्विनोआ',Lentils:'दाल',Cucumber:'खीरा',Tomato:'टमाटर',Carrot:'गाजर',FREE:'मुफ़्त'},
+ar:{'Boardwalk Classic Burger':'Boardwalk Classic Burger','Smashed Chickpea Salad Wrap':'لفافة حمص','Red Split Lentil Dahl Bowl':'وعاء سلطة عدس','Mediterranean-Spiced Chicken Bowl':'وعاء كينوا','Spinach, Feta and Cage Free Egg White Wrap':'خبز سبانخ','Parfait Rise & Shine Dairy':'زبادي بالتوت','Fruit Bowl':'وعاء فواكه','Garden Salad (Mixed Green Salad)':'وعاء خضار',Bakery:'مخبز',Cafe:'مقهى',Burger:'برجر',Wrap:'لفافة',Bowl:'وعاء',sample:'تجريبي',FREE:'مجاني'}};
 Object.entries(EXTRA_NAMES).forEach(([k,v])=>{NAME_I18N[k]={...(NAME_I18N[k]||{}),...v};});
 function ph(key){return (PHRASES[langKey]||{})[key]||key;}
 window.__lcpPhrase=ph;
@@ -145,7 +145,7 @@ $id('helpForm').onsubmit=e=>{e.preventDefault();const q=$id('helpInput').value.t
  const i=/dark|block|grey|gray/.test(q)?2:/drag|ingredient|plop/.test(q)?3:/doctor|medical|advice|health/.test(q)?6:1;
  answerHelp(i);};
 // Map: real streets, coarse sample pins, click-to-place route. No GPS stored.
-const PIN_POS={'Boardwalk Classic Burger':[56,44],'Cheeseburger':[56,44],'Chickpea wrap':[70,30],'Lentil salad bowl':[26,30],'Mediterranean quinoa bowl':[82,66],'Spinach flatbread':[38,58],'Berry yogurt parfait':[64,72],'Fruit bowl':[20,66],'Garden veggie bowl':[86,38]};
+const PIN_POS={'Boardwalk Classic Burger':[56,44],'Cheeseburger':[56,44],'Smashed Chickpea Salad Wrap':[70,30],'Red Split Lentil Dahl Bowl':[26,30],'Mediterranean-Spiced Chicken Bowl':[82,66],'Spinach, Feta and Cage Free Egg White Wrap':[38,58],'Parfait Rise & Shine Dairy':[64,72],'Fruit Bowl':[20,66],'Garden Salad (Mixed Green Salad)':[86,38]};
 let mapOrigin=null,mapDest=null,mapPlaces=[],mapAvail=[],mapCenter=null,mapZoom=14,mapSatellite=false,mapTileErrors=0;
 const escHtml=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pickupText=it=>{const m=String(it.dist||'').match(/pickup[^·]*/i);return m?m[0]:String(it.dist||'');};
@@ -237,7 +237,7 @@ $id('mapZoomIn').onclick=()=>{mapZoom=Math.min(17,mapZoom+1);renderMapCanvas();}
 $id('mapZoomOut').onclick=()=>{mapZoom=Math.max(11,mapZoom-1);renderMapCanvas();};
 $id('mapReset').onclick=()=>{const R=REGIONS[regionKey],store=mapAvail.find(it=>it.storeLat);mapOrigin={lat:R.lat,lng:R.lon};mapCenter=regionKey==='markham'&&store?{lat:(R.lat+store.storeLat)/2,lng:(R.lon+store.storeLng)/2}:{lat:R.lat,lng:R.lon};mapZoom=regionKey==='markham'?12.3:14;mapDest=closestSafeFrom(mapOrigin);renderMapCanvas();renderMapList();};
 $id('mapLayers').onclick=()=>{mapSatellite=!mapSatellite;$id('mapLayers').classList.toggle('on',mapSatellite);renderMapCanvas();guide(mapSatellite?'Satellite view. Sample pins stay coarse.':'Street view.');};
-$id('mapBtn').onclick=()=>{renderMap();$id('mapView').classList.add('open');requestAnimationFrame(()=>mountRealMap());guide('Real streets. Boardwalk public store pin plus sample pins. Tap where you are, coarse only. Route goes to closest safe pickup.');};
+$id('mapBtn').onclick=()=>{renderMap();$id('mapView').classList.add('open');requestAnimationFrame(()=>mountRealMap());guide('Real streets. public store pins plus sample pins. Tap where you are, coarse only. Route goes to closest safe pickup.');};
 if(new URLSearchParams(location.search).get('map')==='1'){setTimeout(()=>{$id('startSheet').classList.remove('open');renderMap();$id('mapView').classList.add('open');mountRealMap();},600);}
 if(new URLSearchParams(location.search).get('goal')==='1'){setTimeout(()=>{$id('startSheet').classList.remove('open');$id('goalBar').classList.remove('collapsed');document.body.classList.add('goal-open');},700);}
 const walkMin=it=>Math.max(1,Math.round((it.km||0)*12));
@@ -306,7 +306,7 @@ function applyRegion(){
  const kms=[.3,.6,.9,1.2,.5,.8,1.1,.7],times=['pickup in 10 min','pickup by 8:30 PM','pickup by 8:45 PM','pickup by 9:00 PM','pickup by 8:15 PM','pickup by 8:30 PM','pickup by 8:45 PM','pickup by 8:15 PM'];
  const missIdx=menu?(regionKey.length*3)%8:-1;
  const next=(menu?menu.map((d,i)=>({...d,shop:shops[i%shops.length]||R.label+' sample shop',km:kms[i],available:i!==missIdx,dist:i===missIdx?'not near you in this sample':kms[i]+' km · '+times[i]}))
-  :CANADA_ITEMS.map(it=>{const d=R.dishes[it.name]||['',0,'',0],out={...it,shop:d[0]||'Not posted near you',km:d[1],available:!!d[3],dist:d[3]?(it.demo?d[2]:d[1]+' km · '+d[2]):'not near you in this sample'};if(regionKey!=='markham'){delete out.storeAddress;delete out.storeLat;delete out.storeLng;delete out.priceNote;delete out.menuDesc;delete out.regularPrice;if(out.name==='Boardwalk Classic Burger')out.name='Cheeseburger';}return out;}));
+  :CANADA_ITEMS.map(it=>{const d=R.dishes[it.name]||['',0,'',0],out={...it,shop:d[0]||'Not posted near you',km:d[1],available:!!d[3],dist:d[3]?(it.demo?d[2]:d[1]+' km · '+d[2]):'not near you in this sample'};if(regionKey!=='markham'){delete out.storeAddress;delete out.storeLat;delete out.storeLng;delete out.priceNote;delete out.menuDesc;delete out.regularPrice;delete out.demo;out.name={'Boardwalk Classic Burger':'Cheeseburger','Smashed Chickpea Salad Wrap':'Chickpea wrap','Red Split Lentil Dahl Bowl':'Lentil salad bowl','Mediterranean-Spiced Chicken Bowl':'Mediterranean quinoa bowl','Spinach, Feta and Cage Free Egg White Wrap':'Spinach flatbread','Parfait Rise & Shine Dairy':'Berry yogurt parfait','Fruit Bowl':'Fruit bowl','Garden Salad (Mixed Green Salad)':'Garden veggie bowl'}[out.name]||out.name;}return out;}));
  ITEMS.splice(0,ITEMS.length,...next);
  if(window.__refreshGallery)window.__refreshGallery();
  if(typeof renderGalleryFallback==='function')renderGalleryFallback();
@@ -558,6 +558,7 @@ function tick(){requestAnimationFrame(tick);const dt=Math.min(.05,clock.getDelta
 // tick() starts at the end, after AudioGuide exists (starting it here crashed before first render)
 
 // sheet, claim, list
+Object.assign(RECIPES,{'Chickpea wrap':RECIPES['Smashed Chickpea Salad Wrap'],'Lentil salad bowl':RECIPES['Red Split Lentil Dahl Bowl'],'Mediterranean quinoa bowl':RECIPES['Mediterranean-Spiced Chicken Bowl'],'Spinach flatbread':RECIPES['Spinach, Feta and Cage Free Egg White Wrap'],'Berry yogurt parfait':RECIPES['Parfait Rise & Shine Dairy'],'Fruit bowl':RECIPES['Fruit Bowl'],'Garden veggie bowl':RECIPES['Garden Salad (Mixed Green Salad)']});
 const $=id=>document.getElementById(id);let cur=null;
 function openSheet(it){openBuilder(it);return;cur=it;$('sheet').classList.add('open');$('sImg').src=it.img;$('sShop').textContent=it.shop+' · example tray photo';
  $('sName').textContent=it.name;const s=safe(it);$('sTag').textContent=s?'SAFE FOR YOU':'BLOCKED FOR YOU';$('sTag').className='tag '+(s?'safe':'blocked');
@@ -576,7 +577,7 @@ $('claim').onclick=()=>{if(cur.portionsLeft>0)cur.portionsLeft--;claimed++;try{r
 // ---- box builder: per dish ingredients, literal layer stack ----
 const safeIng=g=>!g.bad.some(t=>active.has(t));
 let pieces=[],pkey=0,crowned=false,lastOrder=null,building=false,builtCount=0,demoPaid=false;
-const money=n=>'$'+n.toFixed(2);const orderTotal=live=>{if(!(cur&&cur.demo&&regionKey==='markham'))return live.reduce((a,x)=>a+(x.it.price||0),0);const base=['bun-bottom','beef-patty','burger-cheese','burger-lettuce','burger-tomato','burger-sauce','bun-top'],seen={};let extra=0;live.forEach(x=>{seen[x.it.id]=(seen[x.it.id]||0)+1;if(!base.includes(x.it.id)||seen[x.it.id]>1)extra+=x.it.price||0;});return 13.12+extra;};
+const money=n=>'$'+n.toFixed(2);const orderTotal=live=>{if(!(cur&&cur.demo&&regionKey==='markham'&&cur.regularPrice))return live.reduce((a,x)=>a+(x.it.price||0),0);const base=RECIPES[cur.name]||[],seen={};let extra=0;live.forEach(x=>{seen[x.it.id]=(seen[x.it.id]||0)+1;if(!base.includes(x.it.id)||seen[x.it.id]>1)extra+=x.it.price||0;});return cur.regularPrice+extra;};
 const GOALS={balanced:{label:'Balanced',sugar:25,sod:1000},lowsugar:{label:'Low sugar',sugar:15,sod:800},lowsod:{label:'Low sodium',sugar:25,sod:600},strict:{label:'Strict',sugar:10,sod:500}};
 let goalKey=localStorage.getItem('lcp-goal')||'balanced';
 let goal;
@@ -621,17 +622,17 @@ $('goalSod').oninput=e=>setGoal({label:'Custom',sugar:goal.sugar,sod:+e.target.v
 syncGoalUI(0,0);
 function setGuide(html){$('bGuide').innerHTML=html;}
 function setStep(n){[1,2,3].forEach(i=>{const el=$('step'+i);el.classList.toggle('on',i===n);el.classList.toggle('done',i<n);});}
-const PIECE_H=38,MAXP=12;const RISE={'bun-bottom':74,'beef-patty':58,'burger-cheese':28,'burger-lettuce':34,'burger-tomato':30,'burger-onion':26,'burger-pickles':24,'burger-sauce':30};const PW={'bun-bottom':300,'beef-patty':290,'burger-cheese':316,'burger-lettuce':308,'burger-tomato':284,'burger-onion':276,'burger-pickles':272,'burger-sauce':312};
+const PIECE_H=38,MAXP=12;const RISE={'bun-bottom':80,'beef-patty':84,'burger-cheese':50,'burger-lettuce':80,'burger-tomato':58,'burger-onion':72,'burger-pickles':58,'burger-sauce':62};const PW={'bun-bottom':292,'beef-patty':296,'burger-cheese':310,'burger-lettuce':302,'burger-tomato':278,'burger-onion':272,'burger-pickles':268,'burger-sauce':304};
 function recipe(){return (RECIPES[cur.name]||[]).map(id=>ING[id]);}
-const BOWL_DISHES=new Set(['Fruit bowl','Lentil salad bowl','Mediterranean quinoa bowl','Berry yogurt parfait','Garden veggie bowl']);
-const formOf=it=>it?(it.form||(BOWL_DISHES.has(it.name)?'bowl':it.name==='Chickpea wrap'?'roll':it.name==='Spinach flatbread'?'flat':'box')):'box';
+const BOWL_DISHES=new Set(['Fruit Bowl','Red Split Lentil Dahl Bowl','Mediterranean-Spiced Chicken Bowl','Parfait Rise & Shine Dairy','Garden Salad (Mixed Green Salad)']);
+const formOf=it=>it?(it.form||(BOWL_DISHES.has(it.name)?'bowl':it.name==='Smashed Chickpea Salad Wrap'?'roll':it.name==='Spinach, Feta and Cage Free Egg White Wrap'?'flat':'box')):'box';
 const isBowl=()=>formOf(cur)==='bowl';
 const isParfait=()=>!!cur&&/parfait|yogurt cup|muesli cup|lassi cup/i.test(cur.name);
 const isRoll=()=>formOf(cur)==='roll';
 const isFlat=()=>formOf(cur)==='flat';
 const isMix=()=>false;
 const isSideDish=()=>isBowl()||isRoll()||isFlat()||isMix();
-const bowlKind=()=>!cur?'':cur.name==='Fruit bowl'?'fruit-bowl':cur.name==='Lentil salad bowl'?'lentil-bowl':cur.name==='Mediterranean quinoa bowl'?'rice-bowl':cur.name==='Berry yogurt parfait'?'fruit-bowl':'chilli-bowl';
+const bowlKind=()=>!cur?'':cur.name==='Fruit Bowl'?'fruit-bowl':cur.name==='Red Split Lentil Dahl Bowl'?'lentil-bowl':cur.name==='Mediterranean-Spiced Chicken Bowl'?'rice-bowl':cur.name==='Parfait Rise & Shine Dairy'?'fruit-bowl':'chilli-bowl';
 let revealIdx=0;
 function dots(){const rec=recipe();$('bDots').innerHTML=rec.map((g,i)=>`<i class="${i<revealIdx?'done':i===revealIdx?'on':''}"></i>`).join('');}
 function focusCard(img,step,title,txt,main,alt,altLabel){
@@ -640,20 +641,20 @@ function focusCard(img,step,title,txt,main,alt,altLabel){
  const a=$('bFocusAlt');a.style.display=alt?'block':'none';a.textContent=altLabel||'';a.onclick=alt||null;
 }
 function openBuilder(it){cur=it;crowned=false;pieces=[];lastOrder=null;building=false;builtCount=0;revealIdx=0;demoPaid=false;
- const isBurger=!!it.demo,bowl=formOf(it)==='bowl',roll=formOf(it)==='roll',flat=formOf(it)==='flat',mix=false;
- $('builder').classList.remove('crowned','simple','fruit-bowl','lentil-bowl','rice-bowl','chilli-bowl');$('builder').classList.toggle('burger',isBurger);$('builder').classList.toggle('bowl',bowl);$('builder').classList.toggle('parfait',/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name));$('builder').classList.toggle('roll',roll);$('builder').classList.toggle('flat',flat);$('builder').classList.toggle('mix',mix);$('builder').classList.remove('no-flat');if(bowl)$('builder').classList.add(it.name==='Fruit bowl'?'fruit-bowl':it.name==='Lentil salad bowl'?'lentil-bowl':'chilli-bowl');$('builder').classList.add('open');
+ const isBurger=it.name==='Boardwalk Classic Burger'||it.name==='Cheeseburger',bowl=formOf(it)==='bowl',roll=formOf(it)==='roll',flat=formOf(it)==='flat',mix=false;
+ $('builder').classList.remove('crowned','simple','fruit-bowl','lentil-bowl','rice-bowl','chilli-bowl');$('builder').classList.toggle('burger',isBurger);$('builder').classList.toggle('bowl',bowl);$('builder').classList.toggle('parfait',/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name));$('builder').classList.toggle('roll',roll);$('builder').classList.toggle('flat',flat);$('builder').classList.toggle('mix',mix);$('builder').classList.remove('no-flat');if(bowl)$('builder').classList.add(it.name==='Fruit Bowl'?'fruit-bowl':it.name==='Red Split Lentil Dahl Bowl'?'lentil-bowl':'chilli-bowl');$('builder').classList.add('open');
  $('bMode').textContent=isBurger?'BUILD YOUR BURGER':/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'BUILD YOUR PARFAIT':bowl?'BUILD YOUR BOWL':roll?'BUILD YOUR WRAP':flat?'BUILD FLATBREAD':mix?'MIXING BOWL':'BUILD YOUR BOX';document.body.classList.add('builder-open');document.body.classList.remove('list-open');$('builder').scrollTop=0;
  $('bShop').textContent=it.shop+(it.storeAddress?' · '+it.storeAddress:'')+' · '+it.dist;
- $('bMeta').innerHTML=(isBurger&&regionKey==='markham'?'Sample demo, not a partnership · ':isBurger?'Demo order · ':'Free pickup · ')+(it.menuDesc?it.menuDesc+'<br>':'')+it.km+' km · '+travelText(it)+' · '+pickupText(it)+'<br>'+priceStrip(it)+'<br>'+proofStrip(it);
+ $('bMeta').innerHTML=(it.menuDesc&&regionKey==='markham'?'Sample demo, not a partnership · ':isBurger?'Demo order · ':'Free pickup · ')+(it.menuDesc?it.menuDesc+'<br>':'')+it.km+' km · '+travelText(it)+' · '+pickupText(it)+'<br>'+priceStrip(it)+'<br>'+proofStrip(it);
  const words=it.name.split(' ');$('bDish').innerHTML=(words.length>1?words.slice(0,-1).join(' ')+' ':'')+'<em>'+words[words.length-1]+'</em>';
  $('bSub').textContent='';
- $('bLast').innerHTML=/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'<b>Layers, birds-eye.</b><br>Yogurt on the bottom, granola and fruit stacked on top. Drag or tap. Tap a layer to remove it.':/fruit/i.test(it.name)&&bowl?'<b>Mixed up in the bowl.</b><br>Drag fruit in, or tap it. Pieces tumble together in the middle. Tap a piece to remove it.':bowl?'<b>Side by side in one long bowl.</b><br>Drag an ingredient into the bowl, or tap it. Tap an ingredient to remove it.':roll?'<b>Flat round tortilla first.</b><br>Filling goes down the centre. Yogurt sauce sits in the middle, under the filling.':flat?'<b>Round spinach flatbread first.</b><br>Drag toppings onto it, or tap. Tap a topping to remove it.':mix?'<b>Fold it in the mixing bowl.</b><br>Tap tray to add batter or blueberries. Tap an ingredient to remove it.':'<b>Drag ingredients onto the burger, or tap.</b><br>Tap stack to remove.';
- $('bBillTitle').innerHTML=isBurger&&regionKey==='markham'?'Boardwalk <em>Markham</em>':'Last Call <em>Pantry</em>';
+ $('bLast').innerHTML=/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'<b>Layers, birds-eye.</b><br>Yogurt on the bottom, granola and fruit stacked on top. Drag or tap. Tap a layer to remove it.':/fruit/i.test(it.name)&&bowl?'<b>Mixed up in the bowl.</b><br>Drag fruit in, or tap it. Pieces tumble together in the middle. Tap a piece to remove it.':bowl?'<b>Side by side in one long bowl.</b><br>Drag an ingredient into the bowl, or tap it. Tap an ingredient to remove it.':roll?'<b>Flat round tortilla first.</b><br>Filling goes down the centre, matching the menu ingredients.':flat?'<b>Whole-wheat wrap first.</b><br>Spinach, feta, egg white and tomato stack in the middle.':mix?'<b>Fold it in the mixing bowl.</b><br>Tap tray to add batter or blueberries. Tap an ingredient to remove it.':'<b>Drag ingredients onto the burger, or tap.</b><br>Tap stack to remove.';
+ $('bBillTitle').innerHTML=regionKey==='markham'&&it.shop?escHtml(it.shop.split(' · ')[0]):'Last Call <em>Pantry</em>';
  const start=mix?['flour','eggwhite','blueberries']:isBurger?['bun-bottom','beef-patty','burger-cheese']:recipe().map(g=>safeIng(g)?g.id:g.swap);
  pieces=start.map((id,i)=>({key:++pkey,it:ING[id],delay:250+i*170,locked:(isBurger||flat||roll)&&i===0}));
  renderTray();renderBox();flagBlocked();syncProofBadge();sfx('open');
  const bad=pieces.filter(x=>!safeIng(x.it)).map(x=>x.it.name);
- guide(it.name+' opened. '+(bad.length?bad[0]+' is blocked. Use the safe swap, or remove it. ':/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'Yogurt sits on the bottom. Granola and fruit stack on top, birds-eye. Tap the tray to add a layer.':bowl&&/fruit/i.test(it.name)?'Fruit is mixed together in the middle of the bowl. Tap the tray to add more pieces, they tumble in with the rest.':bowl?'Ingredients sit side by side. Tap the tray to add a section. The bowl gets longer.':roll?'Start with the flat round tortilla. Filling sits down the centre, with yogurt sauce in the middle under it. Tap the tray to add filling. It wraps up when you finish.':flat?'Ingredients stack in the middle of the round flatbread and fit inside it. Tap the tray to add a topping.':mix?'Flour, egg white and blueberries are in the mixing bowl. Add fruit or a topping, then Finish to bake your muffin.':'Drag ingredients from the tray onto the burger and let go to plop them down. Tapping works too. Tap the stack to remove one.'));
+ guide(it.name+' opened. '+(bad.length?bad[0]+' is blocked. Use the safe swap, or remove it. ':/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'Yogurt sits on the bottom. Granola and fruit stack on top, birds-eye. Tap the tray to add a layer.':bowl&&/fruit/i.test(it.name)?'Fruit is mixed together in the middle of the bowl. Tap the tray to add more pieces, they tumble in with the rest.':bowl?'Ingredients sit side by side. Tap the tray to add a section. The bowl gets longer.':roll?'Start with the flat round tortilla. Menu filling sits down the centre. Tap the tray to add filling. It wraps up when you finish.':flat?'Menu ingredients stack in the middle of the wrap. Tap the tray to add a topping.':mix?'Flour, egg white and blueberries are in the mixing bowl. Add fruit or a topping, then Finish to bake your muffin.':'Drag ingredients from the tray onto the burger and let go to plop them down. Tapping works too. Tap the stack to remove one.'));
 }
 function flagBlocked(){const bad=pieces.filter(x=>!x.leaving&&!safeIng(x.it));
  if(!bad.length){$('bLast').innerHTML=isSideDish()?'<b>Passes your needs.</b><br>Drag onto the dish, or tap. Tap an ingredient to remove it.':'<b>Passes your needs.</b><br>Drag onto the burger, or tap. Tap stack to remove.';return;}
@@ -806,7 +807,7 @@ function bindTileDrag(tile){
  });
 }
 function renderTray(){const rec=recipe();let seen=[...new Set(rec.map(g=>g.id))].map(id=>ING[id]);
- if(cur&&cur.demo)seen=seen.filter(g=>g.id!=='bun-bottom'&&g.id!=='bun-top');
+ if(cur&&(cur.name==='Boardwalk Classic Burger'||cur.name==='Cheeseburger'))seen=seen.filter(g=>g.id!=='bun-bottom'&&g.id!=='bun-top');
  if(isFlat())seen=seen.filter(g=>g.id!=='flatbread');
  if(isRoll())seen=seen.filter(g=>g.id!=='tortilla');
  const traySig=cur.name+'|'+[...active].sort().join(',')+'|'+crowned+'|'+seen.map(g=>g.id).join(',');
@@ -825,15 +826,15 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
   const vw=innerWidth;let avail;
   if(vw>820){const left=Math.min(350,vw*.29),right=Math.min(350,vw*.26+76);avail=Math.max(320,vw-left-right);bowlShift=((left+(vw-right))/2)-vw/2;}
   else{avail=Math.max(260,Math.min(stageW,vw)-92);bowlShift=-16;}
-  const liveN=flat?live.filter(x=>x.it.id!=='flatbread').length:roll?live.filter(x=>x.it.id!=='tortilla').length:live.length,desired=liveN?(mix?390:roll||flat?360:cur.name==='Fruit bowl'?380:460)+Math.max(0,liveN-1)*(mix?92:roll?82:flat?82:cur.name==='Fruit bowl'?94:72):300;
+  const liveN=flat?live.filter(x=>x.it.id!=='flatbread').length:roll?live.filter(x=>x.it.id!=='tortilla').length:live.length,desired=liveN?(mix?390:roll||flat?360:cur.name==='Fruit Bowl'?380:460)+Math.max(0,liveN-1)*(mix?92:roll?82:flat?82:cur.name==='Fruit Bowl'?94:72):300;
   bowlW=Math.min(avail,desired);if(isParfait())bowlW=Math.min(bowlW,innerWidth<=820?330:450);
   if(roll||flat)bowlW=Math.max(280,Math.min(avail,stageH-18,500));
   let visual=flat?pieces.filter(x=>x.it.id!=='flatbread'):roll?pieces.filter(x=>x.it.id!=='tortilla'):pieces;const basePiece=flat?pieces.find(x=>x.it.id==='flatbread'||id==='spinach'||id==='eggwhite'||id==='feta'):null;
   const mixedFruit=bowl&&!isParfait()&&/fruit/i.test(cur.name);
-  if(bowl&&!mixedFruit){const grouped=[];visual.forEach(pc=>{const g=grouped.find(x=>x.it.id===pc.it.id&&!x.leaving);if(g&&!pc.leaving)g.qty=(g.qty||1)+1;else grouped.push({...pc,qty:1});});visual=grouped;if(isParfait()){const rank={'yogurt-sauce':0,granola:1,melon:2,strawberries:3,blueberries:4,grapes:5};visual.sort((a,b)=>(rank[a.it.id]??6)-(rank[b.it.id]??6));}}
+  if(bowl&&!mixedFruit){const grouped=[];visual.forEach(pc=>{const g=grouped.find(x=>x.it.id===pc.it.id&&!x.leaving);if(g&&!pc.leaving)g.qty=(g.qty||1)+1;else grouped.push({...pc,qty:1});});visual=grouped;if(isParfait()){const rank={'yogurt-sauce':0,granola:1,melon:2,strawberries:3,blueberries:4,raspberries:5,grapes:6};visual.sort((a,b)=>(rank[a.it.id]??6)-(rank[b.it.id]??6));}}
   $('builder').classList.toggle('no-flat',flat&&!basePiece);
   const n=Math.max(1,visual.length),spacing=(bowlW-Math.min(118,bowlW*.16))/n;
-  let baseW=Math.max(88,Math.min(mix?224:roll||flat?190:cur.name==='Fruit bowl'?214:196,spacing*(mix?1.55:roll||flat?1.12:1.52)));
+  let baseW=Math.max(88,Math.min(mix?224:roll||flat?190:cur.name==='Fruit Bowl'?214:196,spacing*(mix?1.55:roll||flat?1.12:1.52)));
   if(vw<=820)baseW=Math.max(76,Math.min(168,spacing*1.58));
   if(roll)baseW=Math.max(104,Math.min(146,bowlW*.3));
   if(flat)baseW=Math.max(104,Math.min(168,bowlW*.34));
@@ -878,10 +879,14 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
     for(let c=0;c<clusters;c++){
      const seq=c*total+liveI;
      const ang=seq*2.39996+((pc.key*29)%11)*.07;
-     const rad=totalC===1?0:plateD*(.03+.23*Math.sqrt(seq/Math.max(1,totalC-1)));
+     const rad=totalC===1?0:plateD*(.03+.20*Math.sqrt(seq/Math.max(1,totalC-1)));
      const cx=bowlShift+Math.cos(ang)*rad;
-     const cy=24+bowlW*.36+Math.sin(ang)*rad*.74;
-     const cw=plateD*(total<=4?.34:total<=7?.30:total<=10?.26:.23)*({melon:1.02,grapes:.94,strawberries:1,blueberries:.86,mango:.96}[pc.it.id]||1);
+     // Anchor to the plate's true centre (plate bottom 6px desktop / 2px
+     // phone, diameter plateD), not bowlW, so the mix sits balanced
+     // top/bottom instead of leaning to the bottom of the bowl. The extra
+     // .045 lift offsets fruit art sitting low inside its image frame.
+     const cy=(innerWidth<=820?2:6)+plateD*.545+Math.sin(ang)*rad*.74;
+     const cw=plateD*(total<=4?.44:total<=7?.39:total<=10?.34:.29)*({melon:1.02,grapes:.94,strawberries:1,blueberries:.86,mango:.96}[pc.it.id]||1);
      const cz=24-Math.round(Math.sin(ang)*9)+(seq%3);
      const ct=((pc.key*53+c*41)%43)-21;
      stackItems.push({key:pc.key+'m'+c,removeKey:pc.key,cls:'piece bowlPiece mixedFruit '+(pc.leaving?'leaving':''),img:pc.it.img,delay:pc.delay||0,
@@ -890,7 +895,7 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
     }
     return;
    }
-   else if(bowl&&isParfait()){const qty=pc.qty||1,scale={'yogurt-sauce':.88,granola:.76,melon:.64,strawberries:.58,blueberries:.46,grapes:.38}[pc.it.id]||Math.max(.34,.72-i*.07);w=bowlW*scale*Math.min(1.14,.92+.08*Math.sqrt(qty));x=bowlShift;const plateH=innerWidth<=820?Math.min(330,innerHeight*.44):Math.min(430,innerHeight*.52);y=(innerWidth<=820?plateH*.94+2:plateH-11)-w/2;z=12+i*4;}
+   else if(bowl&&isParfait()){const qty=pc.qty||1,scale={'yogurt-sauce':.88,granola:.76,melon:.64,strawberries:.58,blueberries:.46,raspberries:.40,grapes:.38}[pc.it.id]||Math.max(.34,.72-i*.07);w=bowlW*scale*Math.min(1.14,.92+.08*Math.sqrt(qty));x=bowlShift;const plateH=innerWidth<=820?Math.min(330,innerHeight*.44):Math.min(430,innerHeight*.52);y=(innerWidth<=820?plateH*.94+2:plateH-11)-w/2;z=12+i*4;}
    else if(bowl){const qty=pc.qty||1,ang=n===1?0:(-Math.PI/2+i*2*Math.PI/n),rad=n===1?0:bowlW*(n<=4?.18:n<=6?.20:.21);x=bowlShift+Math.cos(ang)*rad;y=24+bowlW*.36+Math.sin(ang)*bowlW*.20;w=bowlW*(n<=3?.42:n<=5?.39:n<=7?.34:.30)*(pc.it.id==='hummus'?.72:1)*Math.min(1.28,.88+.16*Math.sqrt(qty));z=12+i+(qty>1?6:0);} const first=!seen.has(pc.it.id);seen.add(pc.it.id);
    stackItems.push({key:pc.key,cls:'piece bowlPiece '+(mixedFruit?'mixedFruit ':'')+(isParfait()?'parfaitLayer layer-'+pc.it.id+' ':'')+(yogurt?'yogurtUnder ':'')+(pc.leaving?'leaving':''),img:pc.it.img,delay:pc.delay||0,
     style:'left:calc(50% + '+x.toFixed(1)+'px);bottom:'+y.toFixed(1)+'px;width:'+w.toFixed(0)+'px;z-index:'+z+';--tilt:'+tilt+'deg;--delay:'+(pc.delay||0)+'ms',
@@ -908,8 +913,8 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
    $('bMixSpoon').style.left='calc(50% + '+(bowlShift+bowlW*.30).toFixed(1)+'px)';
    $('bMixName').textContent='BLUEBERRY MUFFIN MIX';}
  }else{
-  const rawH=live.reduce((a,x)=>a+(RISE[x.it.id]||PIECE_H),0),lidH=188,need=rawH+lidH;
-  shrink=need?Math.min(innerWidth<=820?.88:1,Math.max(150,stageH-16)/need,564/need):1;
+  const rawH=live.reduce((a,x)=>a+(RISE[x.it.id]||PIECE_H),0),lidH=138,need=rawH+lidH;
+  shrink=need?Math.min(innerWidth<=820?.52:1,Math.max(150,stageH-16)/need,564/need):1;
   $('bStack').style.setProperty('--shrink',shrink.toFixed(3));
   let acc=0;const bottoms=pieces.map(pc=>{const b=acc;if(!pc.leaving)acc+=(RISE[pc.it.id]||PIECE_H)*shrink;return b;});stackH=acc;
   syncStack(pieces.map((pc,i)=>({key:pc.key,cls:'piece '+(pc.leaving?'leaving ':'')+(pc.locked?'locked':''),img:pc.it.img,delay:pc.delay||0,
@@ -920,7 +925,7 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
  const cm=roll||flat?'25.0':side?(live.length?(17+live.length*1.55).toFixed(1):'0.0'):(live.length*1.9).toFixed(1);
  const groups=[];live.forEach(x=>{const g=groups.find(y=>y.it===x.it);if(g)g.qty++;else groups.push({it:x.it,qty:1,locked:x.locked});});
  $('bLines').innerHTML=groups.map(g=>{const ok=safeIng(g.it);return `<li class="${ok?'':'blockedLine'}"><span>${g.it.name}${g.qty>1?' <em>×'+g.qty+'</em>':''}${ok?'':' · BLOCKED'}</span>${g.locked&&ok?'<span></span>':`<button data-id="${g.it.id}" aria-label="Take off one ${g.it.name}">−</button>`}<b>${g.it.price?money(g.it.price*g.qty):'FREE'}</b></li>`;}).join('')||`<li><span>${bowl?'Empty bowl. Pick an ingredient below.':roll?'Flat tortilla ready. Pick a filling below.':flat?'Just the flatbread. Pick a topping below.':mix?'Empty mixing bowl. Pick batter or blueberries below.':'Empty box. Pick a layer below.'}</span></li>`;
- if(cur&&cur.demo&&regionKey==='markham'){const rem=orderTotal(live)-live.reduce((a,x)=>a+(x.it.price||0),0);if(rem>0.005)$('bLines').innerHTML+='<li><span>Lettuce, tomato, secret sauce + top bun included</span><span></span><b>'+money(rem)+'</b></li>';}
+ if(cur&&cur.demo&&regionKey==='markham'){const rem=orderTotal(live)-live.reduce((a,x)=>a+(x.it.price||0),0);if(rem>0.005)$('bLines').innerHTML+='<li><span>Rest of menu item included in Uber price</span><span></span><b>'+money(rem)+'</b></li>';}
  document.querySelectorAll('#bLines button').forEach(b=>b.onclick=()=>{const hit=[...pieces].reverse().find(x=>x.it.id===b.dataset.id&&!x.leaving&&!(x.locked&&safeIng(x.it)));if(hit)removePiece(hit.key);});
  $('bSugar').textContent=sugar+'g';$('bCubes').innerHTML=('<img class="sugarCube" src="assets/sugar-cube.webp" alt="">'.repeat(Math.max(0,Math.min(10,Math.round(sugar/4)))))+' '+(sugar/4).toFixed(1)+' cubes';
  $('bSod').textContent=sod+'mg';$('bDay').textContent=Math.round(sod/2300*100)+'%';
@@ -934,7 +939,7 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
  const rw=$('bRulerW');if(rw){const hw=Math.max(210,Math.min(dishW,phoneR?240:470));rw.style.width=hw+'px';rw.style.left=(dishCx-hw/2-(phoneR?12:0))+'px';rw.style.right='auto';rw.style.translate='none';$('bCmW').textContent=widthCm.toFixed(1)+' cm wide / '+(widthCm/2.54).toFixed(1)+' in';}
  const vr=$('bRuler');if(vr){const vh=Math.max(phoneR?170:220,Math.min(phoneR?205:292,side?bowlW*.68:stackH+(cur&&cur.demo?170*shrink:130)));const vw2=vh*.118;vr.style.display='';vr.style.height=vh+'px';vr.style.width=vw2+'px';let vx=dishCx+dishW/2+(phoneR?10:16);const billR=$('bBill').getBoundingClientRect();const maxX=(phoneR?innerWidth-8:Math.min(innerWidth-8,billR.left-18))-vw2;vr.style.left=Math.min(vx,maxX)+'px';vr.style.right='auto';}
  $('bTotal').textContent=cur&&cur.demo?money(orderTotal(live)):'FREE';
- const lid=$('bLid');lid.style.width=((cur&&cur.demo?302:250)*shrink)+'px';lid.style.transition='bottom .55s cubic-bezier(.5,0,.8,.6),width .5s';lid.style.bottom=((cur&&cur.demo)?(crowned?stackH+24*shrink:stackH+76):(crowned?96+stackH:150+stackH))+'px';
+ const lid=$('bLid');lid.style.width=((cur&&cur.demo?302:250)*shrink)+'px';lid.style.transition='bottom .55s cubic-bezier(.5,0,.8,.6),width .5s';lid.style.bottom=((cur&&cur.demo)?((innerWidth<=820?78:118)+(crowned?stackH+8*shrink:stackH+76)):(crowned?96+stackH:150+stackH))+'px';
  const blockedIn=live.some(x=>!safeIng(x.it));const overSod=sod>goal.sod,overSugar=sugar>goal.sugar,over=overSod||overSugar,near=!over&&(sugar>=goal.sugar*.8||sod>=goal.sod*.8);
  const lim=$('bLimit');lim.style.display=(over||near)?'block':'none';lim.style.background=over?'#c9341d':'#b96a00';
  if(over||near)lim.textContent=goalText(sugar,sod);
@@ -970,13 +975,13 @@ $('crown').onclick=()=>{const live=pieces.filter(x=>!x.leaving);const sg=live.re
 $('bPay').onclick=()=>{if(!lastOrder||demoPaid)return;demoPaid=true;lastOrder.paid=true;sfx('pay');guide('Demo paid. No real money moved. Show the PIN at the counter.');
  $('bPay').disabled=true;$('bPay').textContent='Demo paid '+money(lastOrder.total);
  const st=$('payStatus');if(st)st.textContent='demo paid, show PIN at counter';
- $('bPayNote').textContent='Demo paid. No card was used, no money moved, and no real burger chain received anything. The shop ticket now shows demo paid.';};
+ $('bPayNote').textContent='Demo paid. No card was used, no money moved, and no real shop received anything. The shop ticket now shows demo paid.';};
 $('shopBtn').onclick=()=>{sfx('click');guide('This is the shop ticket. It is already built and checked, so the shop only packs it.');const live=lastOrder?lastOrder.items:pieces.filter(x=>!x.leaving).map(x=>x.it);
  $('shopTitle').textContent=live.length?(lastOrder?'Demo ticket ready':'Demo preview, still building'):'No order yet';
  $('shopBody').innerHTML='<p><b>Honest demo:</b> this is not connected to a real restaurant yet, and nothing has been sent. In the real version, finishing sends this exact ticket to the shop screen, already built and checked, so the shop just packs and hands it over.</p>'+
   (live.length?('<p><b>'+cur.shop+'</b> would see:</p><ul style="padding-left:18px">'+
   live.map(g=>'<li>'+g.name+' · '+g.sugar+'g sugar · '+g.sod+'mg sodium'+(g.price?' · '+money(g.price):'')+'</li>').join('')+'</ul><p>'+
-  (lastOrder?('Dish: <b>'+lastOrder.dish.name+'</b><br>Pickup PIN <b>'+lastOrder.pin+'</b> · '+cur.dist+(lastOrder.dish.demo?'<br>Demo total <b>'+money(lastOrder.total)+'</b> · Payment: <b>'+(lastOrder.paid?'demo paid':'not paid yet')+'</b>':'')+'<br>Status: <b>demo ticket, not sent to any real shop or burger chain</b>'):'Status: customer still building. The ticket lands here the second they finish.')+'</p>')
+  (lastOrder?('Dish: <b>'+lastOrder.dish.name+'</b><br>Pickup PIN <b>'+lastOrder.pin+'</b> · '+cur.dist+(lastOrder.dish.demo?'<br>Demo total <b>'+money(lastOrder.total)+'</b> · Payment: <b>'+(lastOrder.paid?'demo paid':'not paid yet')+'</b>':'')+'<br>Status: <b>demo ticket, not sent to any real shop</b>'):'Status: customer still building. The ticket lands here the second they finish.')+'</p>')
   :'<p>When a customer finishes a box, the finished ticket appears here with its PIN.</p>');
  $('shopView').style.display='grid';};
 $('shopClose').onclick=()=>$('shopView').style.display='none';
@@ -1229,6 +1234,20 @@ function uberTarget(dish){
   openLabel:'Boardwalk Markham actual Uber Eats <b>Boardwalk Classic Burger</b> item (quick view), $13.12 checked Dec 29, 2026.',
   instruction:'Copy the checklist, then apply kept/removed/restrictions manually in Uber. Public item URL cannot preset modifiers, cart or customization.',
   note:'Sample demo, not a partnership. Real public Uber Eats item page. No preset cart, booking or payment here. Prices/availability can change. Check ingredients before buying.'};
+ if(dish&&dish.name==='Fruit Bowl'&&regionKey==='markham')return{
+  url:'https://www.ubereats.com/ca/store/starving-artist-markham/WH4CsCv-TOmCWCfgEib5RA?diningMode=PICKUP&mod=quickView&modctx=%7B%22storeUuid%22%3A%22587e02b0-2bfe-4ce9-8258-27e01226f944%22%2C%22sectionUuid%22%3A%22f60aac52-6483-43be-95f4-07403eae0ce7%22%2C%22subsectionUuid%22%3A%22c25d40a2-0105-4526-90c5-c1cf019bc5f2%22%2C%22itemUuid%22%3A%222f3ada4a-4214-4da3-9217-88874d627674%22%2C%22showSeeDetailsCTA%22%3Atrue%7D',
+  buttonLabel:'Open Fruit Bowl on Uber · demo',
+  openLabel:'Starving Artist Markham actual Uber Eats <b>Fruit Bowl</b> item (quick view), $6.00 checked Dec 30, 2026. Fresh seasonal fruits served in a bowl.',
+  instruction:'Copy the checklist, then apply kept/removed/restrictions manually in Uber. Public item URL cannot preset modifiers, cart or customization.',
+  note:'Sample demo, not a partnership. Real public Uber Eats item page. No preset cart, booking or payment here. Prices/availability can change. Check ingredients before buying.'};
+ const EXACT={
+ 'Smashed Chickpea Salad Wrap':['https://www.ubereats.com/ca/store/healthy-planet-kitchen-markham-west/V2E_ia0cU3GuMut-twQi9A?diningMode=PICKUP','Healthy Planet Kitchen Markham','9.99','Vegan smashed chickpeas, peppers, green onions, olives, tahini and herbs in a tortilla wrap. Gluten-free version is $10.99.'],
+ 'Red Split Lentil Dahl Bowl':['https://www.ubereats.com/ca/store/healthy-planet-kitchen-markham-west/V2E_ia0cU3GuMut-twQi9A?diningMode=PICKUP','Healthy Planet Kitchen Markham','12.99','Red lentils in coconut milk and vegetable stock with warming spices over basmati rice, soft boiled egg, chili and lime. Gluten free.'],
+ 'Mediterranean-Spiced Chicken Bowl':['https://www.ubereats.com/ca/store/aroma-espresso-bar-179-enterprise-blvd/V3r3I06jQ925N4awGu43rg/9348a770-4db0-5c76-86ab-56e629f1e4ec/5b51ed5d-a126-44d8-960e-eca5e9ba458c?diningMode=PICKUP','Aroma Espresso Bar Markham','24.15','540 Cal. Zaatar grilled chicken, roasted pepper and onion, brown rice and quinoa, lentils, tomato, cucumber, pickle, parsley, tzatziki and lemon.'],
+ 'Spinach, Feta and Cage Free Egg White Wrap':['https://www.ubereats.com/ca/store/starbucks-unionville/CGFX52CMQQSrBFc8mMpdwg?diningMode=PICKUP&mod=quickView&modctx=%7B%22storeUuid%22%3A%22086157e7-608c-4104-ab04-573c98ca5dc2%22%2C%22sectionUuid%22%3A%22857a49d8-ea69-5f04-acb9-2575b69ba524%22%2C%22subsectionUuid%22%3A%220379a62a-1156-4ddb-a09a-7e1dc45d5dfb%22%2C%22itemUuid%22%3A%222d09d0f7-cdd6-5b73-bb26-8dc11bfae9e9%22%2C%22showSeeDetailsCTA%22%3Atrue%7D','Starbucks Unionville','7.15','290 Cal. Egg whites, spinach, feta and sun-dried tomato cream cheese in a whole-wheat wrap.'],
+ 'Parfait Rise & Shine Dairy':['https://www.ubereats.com/ca/store/healthy-planet-kitchen-markham-west/V2E_ia0cU3GuMut-twQi9A?diningMode=PICKUP','Healthy Planet Kitchen Markham','7.99','Organic yoghurt, in-house granola, strawberries, blueberries and raspberries. Gluten free, contains nuts.'],
+ 'Garden Salad (Mixed Green Salad)':['https://www.ubereats.com/ca/store/mu-deli-cafe/ZWQIiQLMXcuwEjWGEpx5Aw/24c69dc0-e175-451f-a296-c9d9db60f606/446e3dda-04de-4d51-ad2f-c7eeb00840c0?diningMode=PICKUP','MU Deli Cafe Markham','10.00','Mixed leaves, radicchio, julienne peppers, onion, tomato and cucumber with balsamic dressing.']};
+ if(dish&&regionKey==='markham'&&EXACT[dish.name]){const e=EXACT[dish.name];return{url:e[0],buttonLabel:'Open '+dish.name+' on Uber · demo',openLabel:e[1]+' actual Uber Eats <b>'+dish.name+'</b>, $'+e[2]+' checked Dec 30, 2026. '+e[3],instruction:'Copy the checklist, open the store, tap '+dish.name+', then apply kept/removed/restrictions manually in Uber. Public URL cannot preset modifiers, cart or customization.',note:'Sample demo, not a partnership. Real public Uber Eats store/item page. No preset cart, booking or payment here. Prices/availability can change. Check ingredients before buying.'};}
  const q=encodeURIComponent(((dish?dish.name+' ':'')+REGIONS[regionKey].label).trim());
  return{url:'https://www.ubereats.com/search?q='+q,
   buttonLabel:'Find closest on Uber · demo',
@@ -1252,4 +1271,4 @@ $('listBack').onclick=()=>{$('list').classList.remove('open');document.body.clas
 $('bagBtn').onclick=()=>alert(claimed?claimed+' box claimed. Show the pickup pass at the shop.':'Nothing claimed yet. Walk the hall and tap a safe box.');
 
 // deep link: ?region=tokyo&open=0 opens that dish builder (lcp-open)
-(()=>{const q=new URLSearchParams(location.search);if(q.has('open'))setTimeout(()=>{document.getElementById('startSheet')?.classList.remove('open');document.getElementById('coach')?.classList.remove('open');const it=ITEMS[+q.get('open')]||ITEMS[0];if(it)openSheet(it);},600);})();
+(()=>{const q=new URLSearchParams(location.search);if(q.has('open'))setTimeout(()=>{document.getElementById('startSheet')?.classList.remove('open');document.getElementById('coach')?.classList.remove('open');const it=ITEMS[+q.get('open')]||ITEMS[0];if(it){openSheet(it);if(q.get('full')==='1')setTimeout(()=>{['burger-lettuce','burger-tomato','burger-sauce'].forEach(id=>document.querySelector('.tile[data-id="'+id+'"]')?.click());if(q.get('finish')==='1')setTimeout(()=>document.getElementById('crown')?.click(),700);},500);}},600);})();
