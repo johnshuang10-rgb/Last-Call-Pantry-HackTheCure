@@ -1,7 +1,7 @@
 const THREE=await (async()=>{const parts=await Promise.all(Array.from({length:24},(_,i)=>fetch('assets/three/'+String(i).padStart(2,'0')+'.txt').then(r=>r.text())));
 const bin=atob(parts.join(''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
 return import(URL.createObjectURL(new Blob([bytes],{type:'text/javascript'})));})();
-import {ITEMS,FILTERS,MORE_FILTERS,FILTER_ICONS,WHO,LKEYS,LANGS,REGIONS,EQUIV,PX,ING,ING_GAPS,RECIPES,MENUS} from '__ORIGIN__/assets/data.js?v=finalaudit1';
+import {ITEMS,FILTERS,MORE_FILTERS,FILTER_ICONS,WHO,LKEYS,LANGS,REGIONS,EQUIV,PX,ING,ING_GAPS,RECIPES,MENUS} from '__ORIGIN__/assets/data.js?v=burgerprice1';
 import {initAudio} from '__ORIGIN__/assets/audio.js?v=finalaudit1';
 import {EXTRA_LANGS,EXTRA_PX,EXTRA_NAMES,PHRASES} from '__ORIGIN__/assets/i18n.js?v=finalaudit1';
 Object.assign(LANGS,EXTRA_LANGS);Object.assign(PX,EXTRA_PX);
@@ -121,9 +121,28 @@ function renderHelpChips(){
  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>answerHelp(+b.dataset.q));
 }
 function answerHelp(i){$id('helpAnswer').textContent=t('a'+i);guide(t('a'+i));}
-$id('helpBtn').onclick=()=>{renderHelpChips();$id('helpView').classList.add('open');};
+if(new URLSearchParams(location.search).get('help')==='1')setTimeout(()=>{document.getElementById('startSheet')?.classList.remove('open');document.getElementById('coach')?.classList.remove('open');renderHelpChips();syncHelpSenior();$id('helpView').classList.add('open');},700);
+$id('helpBtn').onclick=()=>{renderHelpChips();syncHelpSenior();$id('helpView').classList.add('open');guide('Help. Tap a picture and it opens the thing for you.');};
+function syncHelpSenior(){const b=document.querySelector('[data-help-action="senior"]');if(b){const on=document.body.classList.contains('senior');b.classList.toggle('on',on);b.querySelector('small').textContent=on?'On now · tap to turn off':'Bigger buttons, no sliders';}}
+function closestSafe(){return ITEMS.filter(it=>it.available!==false&&safe(it)).sort((a,b)=>a.km-b.km)[0]||ITEMS[0];}
+function helpAction(a){const close=()=>{$id('helpView').classList.remove('open');};
+ if(a==='guide'||a==='restart'){close();localStorage.removeItem('lcp-coach-done');showCoach(0);return;}
+ if(a==='why'){close();openProof(closestSafe());return;}
+ if(a==='free'){close();openHowFree();return;}
+ if(a==='closest'){close();renderMap();$id('mapView').classList.add('open');requestAnimationFrame(()=>mountRealMap());guide('Closest safe pickup. Tap the map where you are, coarse only. Route draws to it.');return;}
+ if(a==='language'){close();renderLangGrid();$id('langSheet').classList.add('open');return;}
+ if(a==='senior'){const on=!document.body.classList.contains('senior');whoKey=on?'senior':'family';syncWho();syncHelpSenior();guide(on?'Senior big text on. Bigger buttons, no sliders.':'Senior big text off.');return;}
+ if(a==='claim'){close();renderHunger();$id('hungerView').classList.add('open');guide('Claim help. Tap Claim on a safe meal, portion is reserved, you get QR and PIN. Show it at pickup before expiry. If food does not match the photo or label, do not take it.');return;}}
+document.querySelectorAll('[data-help-action]').forEach(b=>b.onclick=()=>helpAction(b.dataset.helpAction));
 $id('helpForm').onsubmit=e=>{e.preventDefault();const q=$id('helpInput').value.toLowerCase();
- const i=/dark|block|grey|gray/.test(q)?2:/drag|ingredient|plop/.test(q)?3:/pick|where|map|near|location/.test(q)?4:/real|sample|demo|pay|money|order/.test(q)?5:/doctor|medical|diabetes|advice|health/.test(q)?6:1;
+ if(/closest|near|where|map|route|walk|distance/.test(q))return helpAction('closest');
+ if(/free|pay|money|price|cost|charity|fake|real/.test(q))return helpAction('free');
+ if(/safe|sugar|sodium|salt|allerg|diabet|why/.test(q))return helpAction('why');
+ if(/language|chinese|spanish|french|translate|english/.test(q))return helpAction('language');
+ if(/senior|big|small|text|read|old/.test(q))return helpAction('senior');
+ if(/claim|qr|pin|pick ?up|reserve/.test(q))return helpAction('claim');
+ if(/stuck|guide|tour|start|how do i|help/.test(q))return helpAction('guide');
+ const i=/dark|block|grey|gray/.test(q)?2:/drag|ingredient|plop/.test(q)?3:/doctor|medical|advice|health/.test(q)?6:1;
  answerHelp(i);};
 // Map: real streets, coarse sample pins, click-to-place route. No GPS stored.
 const PIN_POS={'Boardwalk Classic Burger':[56,44],'Cheeseburger':[56,44],'Chickpea wrap':[70,30],'Lentil salad bowl':[26,30],'Mediterranean quinoa bowl':[82,66],'Spinach flatbread':[38,58],'Berry yogurt parfait':[64,72],'Fruit bowl':[20,66],'Garden veggie bowl':[86,38]};
@@ -317,7 +336,7 @@ function openProof(it){
  const needRows=(active.size?FILTERS.filter(([id])=>active.has(id)):FILTERS.slice(0,5)).map(([id])=>{const picked=active.has(id),pass=it.tags.includes(id);
   return '<div class="proofRow"><span class="proofIcon '+(pass?'pass':'fail')+'">'+(pass?'✓':'✕')+'</span><b>'+t('f_'+id)+(picked?' ★':'')+'</b><span>'+(pass?t('safe'):t('blocked'))+'</span></div>';}).join('');
  document.getElementById('proofRows').innerHTML=
-  '<div class="proofRow"><span class="proofIcon idle">▦</span><b>'+px(1)+' '+it.sugar+'g</b><span class="cubes">'+'■'.repeat(Math.min(10,cubes))+' '+cubes+'</span></div>'+
+  '<div class="proofRow"><span class="proofIcon idle">▦</span><b>'+px(1)+' '+it.sugar+'g</b><span class="cubes" aria-label="'+cubes+' sugar cubes">'+('<img class="sugarCube" src="assets/sugar-cube.webp" alt="">'.repeat(Math.min(10,cubes)))+' <b>'+cubes+'</b></span></div>'+
   '<div class="proofRow"><span class="proofIcon idle">◍</span><b>'+px(2)+' '+it.sod+'mg</b><span>'+spoons+' tsp</span></div>'+needRows+
   '<div class="proofRow"><span class="proofIcon pass">✓</span><b>'+px(5)+'</b><span></span></div>'+
   '<div class="proofRow"><span class="proofIcon fail">?</span><b>'+px(6)+'</b><span></span></div>'+
@@ -557,7 +576,7 @@ $('claim').onclick=()=>{if(cur.portionsLeft>0)cur.portionsLeft--;claimed++;try{r
 // ---- box builder: per dish ingredients, literal layer stack ----
 const safeIng=g=>!g.bad.some(t=>active.has(t));
 let pieces=[],pkey=0,crowned=false,lastOrder=null,building=false,builtCount=0,demoPaid=false;
-const money=n=>'$'+n.toFixed(2);const orderTotal=live=>live.reduce((a,x)=>a+(x.it.price||0),0);
+const money=n=>'$'+n.toFixed(2);const orderTotal=live=>{if(!(cur&&cur.demo&&regionKey==='markham'))return live.reduce((a,x)=>a+(x.it.price||0),0);const base=['bun-bottom','beef-patty','burger-cheese','burger-lettuce','burger-tomato','burger-sauce','bun-top'],seen={};let extra=0;live.forEach(x=>{seen[x.it.id]=(seen[x.it.id]||0)+1;if(!base.includes(x.it.id)||seen[x.it.id]>1)extra+=x.it.price||0;});return 13.12+extra;};
 const GOALS={balanced:{label:'Balanced',sugar:25,sod:1000},lowsugar:{label:'Low sugar',sugar:15,sod:800},lowsod:{label:'Low sodium',sugar:25,sod:600},strict:{label:'Strict',sugar:10,sod:500}};
 let goalKey=localStorage.getItem('lcp-goal')||'balanced';
 let goal;
@@ -628,13 +647,13 @@ function openBuilder(it){cur=it;crowned=false;pieces=[];lastOrder=null;building=
  $('bMeta').innerHTML=(isBurger&&regionKey==='markham'?'Sample demo, not a partnership · ':isBurger?'Demo order · ':'Free pickup · ')+(it.menuDesc?it.menuDesc+'<br>':'')+it.km+' km · '+travelText(it)+' · '+pickupText(it)+'<br>'+priceStrip(it)+'<br>'+proofStrip(it);
  const words=it.name.split(' ');$('bDish').innerHTML=(words.length>1?words.slice(0,-1).join(' ')+' ':'')+'<em>'+words[words.length-1]+'</em>';
  $('bSub').textContent='';
- $('bLast').innerHTML=/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'<b>Layers, birds-eye.</b><br>Yogurt on the bottom, granola and fruit stacked on top. Drag or tap. Tap a layer to remove it.':bowl?'<b>Side by side in one long bowl.</b><br>Drag an ingredient into the bowl, or tap it. Tap an ingredient to remove it.':roll?'<b>Flat round tortilla first.</b><br>Filling goes down the centre. Yogurt sauce sits in the middle, under the filling.':flat?'<b>Round spinach flatbread first.</b><br>Drag toppings onto it, or tap. Tap a topping to remove it.':mix?'<b>Fold it in the mixing bowl.</b><br>Tap tray to add batter or blueberries. Tap an ingredient to remove it.':'<b>Drag ingredients onto the burger, or tap.</b><br>Tap stack to remove.';
+ $('bLast').innerHTML=/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'<b>Layers, birds-eye.</b><br>Yogurt on the bottom, granola and fruit stacked on top. Drag or tap. Tap a layer to remove it.':/fruit/i.test(it.name)&&bowl?'<b>Mixed up in the bowl.</b><br>Drag fruit in, or tap it. Pieces tumble together in the middle. Tap a piece to remove it.':bowl?'<b>Side by side in one long bowl.</b><br>Drag an ingredient into the bowl, or tap it. Tap an ingredient to remove it.':roll?'<b>Flat round tortilla first.</b><br>Filling goes down the centre. Yogurt sauce sits in the middle, under the filling.':flat?'<b>Round spinach flatbread first.</b><br>Drag toppings onto it, or tap. Tap a topping to remove it.':mix?'<b>Fold it in the mixing bowl.</b><br>Tap tray to add batter or blueberries. Tap an ingredient to remove it.':'<b>Drag ingredients onto the burger, or tap.</b><br>Tap stack to remove.';
  $('bBillTitle').innerHTML=isBurger&&regionKey==='markham'?'Boardwalk <em>Markham</em>':'Last Call <em>Pantry</em>';
  const start=mix?['flour','eggwhite','blueberries']:isBurger?['bun-bottom','beef-patty','burger-cheese']:recipe().map(g=>safeIng(g)?g.id:g.swap);
  pieces=start.map((id,i)=>({key:++pkey,it:ING[id],delay:250+i*170,locked:(isBurger||flat||roll)&&i===0}));
  renderTray();renderBox();flagBlocked();syncProofBadge();sfx('open');
  const bad=pieces.filter(x=>!safeIng(x.it)).map(x=>x.it.name);
- guide(it.name+' opened. '+(bad.length?bad[0]+' is blocked. Use the safe swap, or remove it. ':/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'Yogurt sits on the bottom. Granola and fruit stack on top, birds-eye. Tap the tray to add a layer.':bowl?'Ingredients sit side by side. Tap the tray to add a section. The bowl gets longer.':roll?'Start with the flat round tortilla. Filling sits down the centre, with yogurt sauce in the middle under it. Tap the tray to add filling. It wraps up when you finish.':flat?'Ingredients stack in the middle of the round flatbread and fit inside it. Tap the tray to add a topping.':mix?'Flour, egg white and blueberries are in the mixing bowl. Add fruit or a topping, then Finish to bake your muffin.':'Drag ingredients from the tray onto the burger and let go to plop them down. Tapping works too. Tap the stack to remove one.'));
+ guide(it.name+' opened. '+(bad.length?bad[0]+' is blocked. Use the safe swap, or remove it. ':/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'Yogurt sits on the bottom. Granola and fruit stack on top, birds-eye. Tap the tray to add a layer.':bowl&&/fruit/i.test(it.name)?'Fruit is mixed together in the middle of the bowl. Tap the tray to add more pieces, they tumble in with the rest.':bowl?'Ingredients sit side by side. Tap the tray to add a section. The bowl gets longer.':roll?'Start with the flat round tortilla. Filling sits down the centre, with yogurt sauce in the middle under it. Tap the tray to add filling. It wraps up when you finish.':flat?'Ingredients stack in the middle of the round flatbread and fit inside it. Tap the tray to add a topping.':mix?'Flour, egg white and blueberries are in the mixing bowl. Add fruit or a topping, then Finish to bake your muffin.':'Drag ingredients from the tray onto the burger and let go to plop them down. Tapping works too. Tap the stack to remove one.'));
 }
 function flagBlocked(){const bad=pieces.filter(x=>!x.leaving&&!safeIng(x.it));
  if(!bad.length){$('bLast').innerHTML=isSideDish()?'<b>Passes your needs.</b><br>Drag onto the dish, or tap. Tap an ingredient to remove it.':'<b>Passes your needs.</b><br>Drag onto the burger, or tap. Tap stack to remove.';return;}
@@ -666,7 +685,7 @@ function syncStack(items){const host=$('bStack'),seen=new Set();
   if(!el){el=document.createElement('button');el.dataset.k=d.key;el.className=d.cls+' entering';
    el.style.cssText=d.style;el.dataset.style=d.style;
    const im=document.createElement('img');im.alt='';im.decoding='async';im.src=d.img;el.appendChild(im);
-   el.onclick=()=>removePiece(d.key);host.appendChild(el);
+   el.onclick=()=>removePiece(d.removeKey??d.key);host.appendChild(el);
    const done=()=>el.classList.remove('entering');el.querySelector('img').addEventListener('animationend',done,{once:true});setTimeout(done,700+(d.delay||0));}
   else{const entering=el.classList.contains('entering');
    el.className=d.cls+(entering?' entering':'');
@@ -810,7 +829,8 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
   bowlW=Math.min(avail,desired);if(isParfait())bowlW=Math.min(bowlW,innerWidth<=820?330:450);
   if(roll||flat)bowlW=Math.max(280,Math.min(avail,stageH-18,500));
   let visual=flat?pieces.filter(x=>x.it.id!=='flatbread'):roll?pieces.filter(x=>x.it.id!=='tortilla'):pieces;const basePiece=flat?pieces.find(x=>x.it.id==='flatbread'||id==='spinach'||id==='eggwhite'||id==='feta'):null;
-  if(bowl){const grouped=[];visual.forEach(pc=>{const g=grouped.find(x=>x.it.id===pc.it.id&&!x.leaving);if(g&&!pc.leaving)g.qty=(g.qty||1)+1;else grouped.push({...pc,qty:1});});visual=grouped;if(isParfait()){const rank={'yogurt-sauce':0,granola:1,melon:2,strawberries:3,blueberries:4,grapes:5};visual.sort((a,b)=>(rank[a.it.id]??6)-(rank[b.it.id]??6));}}
+  const mixedFruit=bowl&&!isParfait()&&/fruit/i.test(cur.name);
+  if(bowl&&!mixedFruit){const grouped=[];visual.forEach(pc=>{const g=grouped.find(x=>x.it.id===pc.it.id&&!x.leaving);if(g&&!pc.leaving)g.qty=(g.qty||1)+1;else grouped.push({...pc,qty:1});});visual=grouped;if(isParfait()){const rank={'yogurt-sauce':0,granola:1,melon:2,strawberries:3,blueberries:4,grapes:5};visual.sort((a,b)=>(rank[a.it.id]??6)-(rank[b.it.id]??6));}}
   $('builder').classList.toggle('no-flat',flat&&!basePiece);
   const n=Math.max(1,visual.length),spacing=(bowlW-Math.min(118,bowlW*.16))/n;
   let baseW=Math.max(88,Math.min(mix?224:roll||flat?190:cur.name==='Fruit bowl'?214:196,spacing*(mix?1.55:roll||flat?1.12:1.52)));
@@ -844,11 +864,37 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
     const layerScale=Math.max(.42,.8-i*.085)*(n>6?6/n:1);
     w=bowlW*layerScale;x=bowlShift+(i%2?18:-18)*(bowlW/500);y=10+bowlW*(.13+i*.018);z=12+i;
    }
-   if(bowl&&isParfait()){const qty=pc.qty||1,scale={'yogurt-sauce':.88,granola:.76,melon:.64,strawberries:.58,blueberries:.46,grapes:.38}[pc.it.id]||Math.max(.34,.72-i*.07);w=bowlW*scale*Math.min(1.14,.92+.08*Math.sqrt(qty));x=bowlShift;const plateH=innerWidth<=820?Math.min(330,innerHeight*.44):Math.min(430,innerHeight*.52);y=(innerWidth<=820?plateH*.94+2:plateH-11)-w/2;z=12+i*4;}
+   let tilt=yogurt?0:((pc.key*37)%5)-2;
+   if(mixedFruit){
+    // Mixed fruit bowl: every piece (duplicates too) tumbles in as four
+    // small handfuls scattered on a golden-angle spiral through the
+    // centre, overlapping neighbours, so melon, grapes, strawberries and
+    // blueberries intermingle instead of sitting in separate sections.
+    // Add/remove reflows the spiral; tapping any handful removes the piece.
+    const total=Math.max(1,visual.filter(v=>!v.leaving).length);
+    const liveI=Math.max(0,visual.slice(0,i).filter(v=>!v.leaving).length);
+    const clusters=4,totalC=total*clusters;
+    const plateD=Math.min(bowlW,innerWidth<=820?Math.min(330,innerHeight*.44):Math.min(430,innerHeight*.52));
+    for(let c=0;c<clusters;c++){
+     const seq=c*total+liveI;
+     const ang=seq*2.39996+((pc.key*29)%11)*.07;
+     const rad=totalC===1?0:plateD*(.03+.23*Math.sqrt(seq/Math.max(1,totalC-1)));
+     const cx=bowlShift+Math.cos(ang)*rad;
+     const cy=24+bowlW*.36+Math.sin(ang)*rad*.74;
+     const cw=plateD*(total<=4?.34:total<=7?.30:total<=10?.26:.23)*({melon:1.02,grapes:.94,strawberries:1,blueberries:.86,mango:.96}[pc.it.id]||1);
+     const cz=24-Math.round(Math.sin(ang)*9)+(seq%3);
+     const ct=((pc.key*53+c*41)%43)-21;
+     stackItems.push({key:pc.key+'m'+c,removeKey:pc.key,cls:'piece bowlPiece mixedFruit '+(pc.leaving?'leaving':''),img:pc.it.img,delay:pc.delay||0,
+      style:'left:calc(50% + '+cx.toFixed(1)+'px);bottom:'+cy.toFixed(1)+'px;width:'+cw.toFixed(0)+'px;z-index:'+cz+';--tilt:'+ct+'deg;--delay:'+(pc.delay||0)+'ms',
+      title:'Tap to remove '+pc.it.name,aria:pc.it.name+' tap to remove',label:''});
+    }
+    return;
+   }
+   else if(bowl&&isParfait()){const qty=pc.qty||1,scale={'yogurt-sauce':.88,granola:.76,melon:.64,strawberries:.58,blueberries:.46,grapes:.38}[pc.it.id]||Math.max(.34,.72-i*.07);w=bowlW*scale*Math.min(1.14,.92+.08*Math.sqrt(qty));x=bowlShift;const plateH=innerWidth<=820?Math.min(330,innerHeight*.44):Math.min(430,innerHeight*.52);y=(innerWidth<=820?plateH*.94+2:plateH-11)-w/2;z=12+i*4;}
    else if(bowl){const qty=pc.qty||1,ang=n===1?0:(-Math.PI/2+i*2*Math.PI/n),rad=n===1?0:bowlW*(n<=4?.18:n<=6?.20:.21);x=bowlShift+Math.cos(ang)*rad;y=24+bowlW*.36+Math.sin(ang)*bowlW*.20;w=bowlW*(n<=3?.42:n<=5?.39:n<=7?.34:.30)*(pc.it.id==='hummus'?.72:1)*Math.min(1.28,.88+.16*Math.sqrt(qty));z=12+i+(qty>1?6:0);} const first=!seen.has(pc.it.id);seen.add(pc.it.id);
-   stackItems.push({key:pc.key,cls:'piece bowlPiece '+(isParfait()?'parfaitLayer layer-'+pc.it.id+' ':'')+(yogurt?'yogurtUnder ':'')+(pc.leaving?'leaving':''),img:pc.it.img,delay:pc.delay||0,
-    style:'left:calc(50% + '+x.toFixed(1)+'px);bottom:'+y.toFixed(1)+'px;width:'+w.toFixed(0)+'px;z-index:'+z+';--tilt:'+(yogurt?0:((pc.key*37)%5)-2)+'deg;--delay:'+(pc.delay||0)+'ms',
-    title:'Tap to remove '+pc.it.name,aria:pc.it.name+' tap to remove',label:(first&&n<=8&&!isParfait())?pc.it.name:''});
+   stackItems.push({key:pc.key,cls:'piece bowlPiece '+(mixedFruit?'mixedFruit ':'')+(isParfait()?'parfaitLayer layer-'+pc.it.id+' ':'')+(yogurt?'yogurtUnder ':'')+(pc.leaving?'leaving':''),img:pc.it.img,delay:pc.delay||0,
+    style:'left:calc(50% + '+x.toFixed(1)+'px);bottom:'+y.toFixed(1)+'px;width:'+w.toFixed(0)+'px;z-index:'+z+';--tilt:'+tilt+'deg;--delay:'+(pc.delay||0)+'ms',
+    title:'Tap to remove '+pc.it.name,aria:pc.it.name+' tap to remove',label:(first&&n<=8&&!isParfait()&&!mixedFruit)?pc.it.name:''});
   });
   syncStack(stackItems);
   if(bowl){for(const id of ['bBowlBack','bBowlFront']){const el=$(id);el.style.width=bowlW+'px';el.style.left='calc(50% + '+bowlShift.toFixed(1)+'px)';}$('bBowlName').textContent=cur.name.toUpperCase();}
@@ -874,8 +920,9 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
  const cm=roll||flat?'25.0':side?(live.length?(17+live.length*1.55).toFixed(1):'0.0'):(live.length*1.9).toFixed(1);
  const groups=[];live.forEach(x=>{const g=groups.find(y=>y.it===x.it);if(g)g.qty++;else groups.push({it:x.it,qty:1,locked:x.locked});});
  $('bLines').innerHTML=groups.map(g=>{const ok=safeIng(g.it);return `<li class="${ok?'':'blockedLine'}"><span>${g.it.name}${g.qty>1?' <em>×'+g.qty+'</em>':''}${ok?'':' · BLOCKED'}</span>${g.locked&&ok?'<span></span>':`<button data-id="${g.it.id}" aria-label="Take off one ${g.it.name}">−</button>`}<b>${g.it.price?money(g.it.price*g.qty):'FREE'}</b></li>`;}).join('')||`<li><span>${bowl?'Empty bowl. Pick an ingredient below.':roll?'Flat tortilla ready. Pick a filling below.':flat?'Just the flatbread. Pick a topping below.':mix?'Empty mixing bowl. Pick batter or blueberries below.':'Empty box. Pick a layer below.'}</span></li>`;
+ if(cur&&cur.demo&&regionKey==='markham'){const rem=orderTotal(live)-live.reduce((a,x)=>a+(x.it.price||0),0);if(rem>0.005)$('bLines').innerHTML+='<li><span>Lettuce, tomato, secret sauce + top bun included</span><span></span><b>'+money(rem)+'</b></li>';}
  document.querySelectorAll('#bLines button').forEach(b=>b.onclick=()=>{const hit=[...pieces].reverse().find(x=>x.it.id===b.dataset.id&&!x.leaving&&!(x.locked&&safeIng(x.it)));if(hit)removePiece(hit.key);});
- $('bSugar').textContent=sugar+'g';$('bCubes').textContent=(sugar/4).toFixed(1)+' cubes';
+ $('bSugar').textContent=sugar+'g';$('bCubes').innerHTML=('<img class="sugarCube" src="assets/sugar-cube.webp" alt="">'.repeat(Math.max(0,Math.min(10,Math.round(sugar/4)))))+' '+(sugar/4).toFixed(1)+' cubes';
  $('bSod').textContent=sod+'mg';$('bDay').textContent=Math.round(sod/2300*100)+'%';
  syncProofBadge();const filled=sortedGaps(live.flatMap(x=>x.it.gaps||[]));$('bGap').textContent=filled.length?t('gap')+' · '+t(whoKey)+': '+filled.slice(0,3).join(' + '):t('gap')+': chickpeas · lentils · yogurt · feta';
  const GRAMS={'bun-bottom':45,'beef-patty':113,cheese:20,'burger-cheese':20,lettuce:15,tomato:30,'burger-tomato':30,'burger-lettuce':15,'burger-onion':10,'burger-pickles':15,'burger-sauce':15,chickpeas:120,greens:40,spinach:40,quinoa:140,lentils:150,rice:150,chicken:110,beans:130,cucumber:50,carrot:50,peppers:50,feta:30,eggwhite:60,blueberries:60,strawberries:60,grapes:70,melon:90,granola:45,hummus:60,'yogurt-sauce':40,tortilla:60,flatbread:70};
