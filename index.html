@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171008">
 <title>Last Call Pantry</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/app.css?v=map3d2"><link rel="stylesheet" href="assets/app2.css?v=boardwalkclassic2"><link rel="stylesheet" href="assets/goal.css?v=goal-lang2"><link rel="stylesheet" href="assets/impact.css?v=mobiledeclutter7"></head><body>
+<link rel="stylesheet" href="assets/app.css?v=map3d2"><link rel="stylesheet" href="assets/app2.css?v=boardwalkclassic2"><link rel="stylesheet" href="assets/goal.css?v=goal-lang2"><link rel="stylesheet" href="assets/impact.css?v=goaltop-access1"></head><body>
 <div id="gl"></div><div id="galleryFallback" hidden aria-label="Dish cards"></div><div id="vig"></div><div id="grain"></div>
 <header class="ui"><h1>Last Call Pantry <small>FREE FOOD, CHECKED</small></h1>
 <div><button id="listBtn">List</button> <button id="bagBtn">Claimed <span id="bagN">0</span></button></div></header>
@@ -249,5 +249,93 @@ if(!reduced){
 }
 // Liquid progress fill on pilot sliders
 document.querySelectorAll('.pilotSlider input').forEach(function(r){function fill(){var pct=(r.value-r.min)/(r.max-r.min)*100;r.style.background='linear-gradient(90deg,#2e9e5b '+pct+'%,rgba(246,239,223,.35) '+pct+'%)';}r.addEventListener('input',fill);fill();});
-})();</script><script>(function(){var more=document.createElement('button');more.id='mobileMore';more.type='button';more.textContent='More';more.setAttribute('aria-expanded','false');more.setAttribute('aria-label','More controls: language, area, age, map, help, pilot and goal');more.addEventListener('click',function(){var on=document.body.classList.toggle('mobile-more');more.setAttribute('aria-expanded',on);more.textContent=on?'Close':'More';});document.body.appendChild(more);var det=document.createElement('button');det.id='mobileDetails';det.type='button';det.textContent='Details';det.setAttribute('aria-expanded','false');det.setAttribute('aria-label','Details: receipt, portion, rulers, goal and shop ticket');det.addEventListener('click',function(){var on=document.body.classList.toggle('mobile-details');det.setAttribute('aria-expanded',on);sync();});document.body.appendChild(det);function sync(){var t=document.getElementById('bTotal');var total=t?t.textContent.trim():'';det.textContent=document.body.classList.contains('mobile-details')?'Close details':('Details'+(total?' · '+total:''));}var totalEl=document.getElementById('bTotal');if(totalEl&&window.MutationObserver)new MutationObserver(sync).observe(totalEl,{childList:true,characterData:true,subtree:true});sync();var easy=document.createElement('button');easy.id='easyBtn';easy.type='button';easy.textContent='Easy view';easy.setAttribute('aria-pressed','false');easy.setAttribute('aria-label','Easy view: larger buttons and clearer text');function setEasy(on){document.body.classList.toggle('easy-view',on);easy.setAttribute('aria-pressed',on);easy.textContent=on?'Easy view on':'Easy view';try{localStorage.setItem('lcp-easy',on?'1':'0')}catch(e){}}easy.addEventListener('click',function(){setEasy(!document.body.classList.contains('easy-view'))});var rail=document.getElementById('whoBar');if(rail)rail.appendChild(easy);try{if(localStorage.getItem('lcp-easy')==='1')setEasy(true)}catch(e){}function stackFit(){var b=document.getElementById('builder'),st=document.getElementById('bStack');if(!b||!st)return;var n=st.querySelectorAll('.piece').length;b.classList.toggle('stack-tall',n>=7);b.classList.toggle('stack-taller',n>=10);}var stEl=document.getElementById('bStack');if(stEl&&window.MutationObserver)new MutationObserver(stackFit).observe(stEl,{childList:true,subtree:true});stackFit();setInterval(stackFit,1200);})();</script><script src="assets/qrcode.min.js?v=finalaudit1"></script><script type="module" src="assets/boot.js?v=shopsim1"></script></body></html>
+})();</script><script>(function(){var more=document.createElement('button');more.id='mobileMore';more.type='button';more.textContent='More';more.setAttribute('aria-expanded','false');more.setAttribute('aria-label','More controls: language, area, age, map, help, pilot and goal');more.addEventListener('click',function(){var on=document.body.classList.toggle('mobile-more');more.setAttribute('aria-expanded',on);more.textContent=on?'Close':'More';});document.body.appendChild(more);var det=document.createElement('button');det.id='mobileDetails';det.type='button';det.textContent='Details';det.setAttribute('aria-expanded','false');det.setAttribute('aria-label','Details: receipt, portion, rulers, goal and shop ticket');det.addEventListener('click',function(){var on=document.body.classList.toggle('mobile-details');det.setAttribute('aria-expanded',on);sync();});document.body.appendChild(det);function sync(){var t=document.getElementById('bTotal');var total=t?t.textContent.trim():'';det.textContent=document.body.classList.contains('mobile-details')?'Close details':('Details'+(total?' · '+total:''));}var totalEl=document.getElementById('bTotal');if(totalEl&&window.MutationObserver)new MutationObserver(sync).observe(totalEl,{childList:true,characterData:true,subtree:true});sync();var easy=document.createElement('button');easy.id='easyBtn';easy.type='button';easy.textContent='Easy view';easy.setAttribute('aria-pressed','false');easy.setAttribute('aria-label','Easy view: larger buttons and clearer text');function setEasy(on){document.body.classList.toggle('easy-view',on);easy.setAttribute('aria-pressed',on);easy.textContent=on?'Easy view on':'Easy view';try{localStorage.setItem('lcp-easy',on?'1':'0')}catch(e){}}easy.addEventListener('click',function(){setEasy(!document.body.classList.contains('easy-view'))});var rail=document.getElementById('whoBar');if(rail)rail.appendChild(easy);try{if(localStorage.getItem('lcp-easy')==='1')setEasy(true)}catch(e){}function stackFit(){var b=document.getElementById('builder'),st=document.getElementById('bStack');if(!b||!st)return;var n=st.querySelectorAll('.piece').length;b.classList.toggle('stack-tall',n>=7);b.classList.toggle('stack-taller',n>=10);}var stEl=document.getElementById('bStack');if(stEl&&window.MutationObserver)new MutationObserver(stackFit).observe(stEl,{childList:true,subtree:true});stackFit();setInterval(stackFit,1200);})();</script><script>(function(){
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced)document.body.classList.add('reduced-motion');
+var skip=document.createElement('a');skip.id='skipLink';skip.href='#freeTonight';skip.textContent='Skip to free food tonight';document.body.prepend(skip);
+skip.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('freeTonight');if(t){t.focus();t.click();}});
+var status=document.createElement('div');status.id='a11yStatus';status.className='sr-only';status.setAttribute('aria-live','polite');status.setAttribute('aria-atomic','true');document.body.appendChild(status);
+function announce(msg){if(msg){status.textContent='';setTimeout(function(){status.textContent=msg;},30);}}
+window.__lcpAnnounce=announce;
+var labels={langBtn:'Language',worldBtn:'Your area',profileBtn:'Age and needs',mapBtn:'Map, closest pickup',helpBtn:'Help',communityBtn:'Community pilot',goalToggle:'Your health goal',listBtn:'List all dishes',bagBtn:'Claimed meals',soundBtn:'Jazz music on or off',voiceBtn:'Voice guide on or off',freeTonight:'Free food tonight near you',howFreeBtn:'How is this free',moreNeedsBtn:'More health needs'};
+function nameFrom(el){
+ if(el.getAttribute('aria-label'))return;
+ var t=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
+ if(labels[el.id])el.setAttribute('aria-label',labels[el.id]+(t&&labels[el.id].toLowerCase().indexOf(t.toLowerCase())<0?': '+t:''));
+ else if(!t&&el.title)el.setAttribute('aria-label',el.title);
+}
+function enhance(root){
+ (root||document).querySelectorAll('button').forEach(function(b){
+  nameFrom(b);
+  if(b.closest('#filters,#bFilters,#moreNeedsGrid,.surveyChips,#ageGrid,#sexGrid,.goalPresets'))b.setAttribute('aria-pressed',b.classList.contains('on')||b.classList.contains('active')?'true':'false');
+ });
+ (root||document).querySelectorAll('img').forEach(function(img){
+  if(img.hasAttribute('alt')&&img.alt)return;
+  var card=img.closest('button,article,li,.fallbackCard,.tile,#sheet,.sheetCard');
+  var title=card?card.querySelector('b,h2,h3'):null;
+  img.alt=title?title.textContent.replace(/\s+/g,' ').trim()+' photo':'Food photo';
+ });
+ (root||document).querySelectorAll('input,select,textarea').forEach(function(el){
+  if(el.getAttribute('aria-label')||el.id&&document.querySelector('label[for="'+el.id+'"]'))return;
+  var lab=el.closest('label');var txt=lab?lab.textContent.replace(/\s+/g,' ').trim():(el.placeholder||el.name||el.id||'Input');
+  el.setAttribute('aria-label',txt);
+ });
+ (root||document).querySelectorAll('.fallbackCard,.tile,#bStack .piece,.mapPin,.globePin').forEach(function(el){
+  if(el.tagName==='BUTTON')return;
+  if(!el.hasAttribute('tabindex'))el.tabIndex=0;
+  if(!el.getAttribute('role'))el.setAttribute('role','button');
+  if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',(el.innerText||el.textContent||'Open item').replace(/\s+/g,' ').trim().slice(0,140));
+ });
+ (root||document).querySelectorAll('section[role="dialog"],#community,#builder').forEach(function(d){
+  d.setAttribute('aria-modal','true');
+  var h=d.querySelector('h1,h2,h3');
+  if(h){if(!h.id)h.id='a11y-h-'+Math.random().toString(36).slice(2,8);d.setAttribute('aria-labelledby',h.id);}
+ });
+ var gl=document.getElementById('gl');if(gl){gl.setAttribute('role','img');gl.setAttribute('aria-label','Gallery of closing-time dishes. Use List or Free food tonight for the same dishes as text buttons.');}
+ var qr=document.querySelector('#qrCanvas,canvas.qr,.qrCanvas');if(qr){qr.setAttribute('role','img');qr.setAttribute('aria-label','Pickup QR code. The PIN is also shown as text.');}
+}
+enhance(document);
+new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)enhance(n.parentElement||document);});if(m.type==='attributes')enhance(document);});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('keydown',function(e){
+ var tag=(e.target&&e.target.tagName)||'';
+ if(e.key==='Escape'){
+  var open=[...document.querySelectorAll('section.open,#community.open,#builder.open')].pop();
+  if(open){var close=open.querySelector('.sheetClose,[data-close],#bBack,button[aria-label="Back"]');if(close){close.click();announce('Closed');e.preventDefault();return;}}
+  var goal=document.getElementById('goalBar');if(goal&&!goal.classList.contains('collapsed')){document.getElementById('goalToggle').click();announce('Goal closed');e.preventDefault();}
+  return;
+ }
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.fallbackCard,.tile,#bStack .piece,.mapPin,.globePin')&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click();}
+ if(e.key==='Tab'){
+  var open=[...document.querySelectorAll('section.open,#community.open')].pop();
+  if(open){var f=[...open.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(function(x){return !x.disabled&&x.offsetParent!==null;});
+   if(f.length){var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault();}else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault();}}}
+ }
+});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ setTimeout(function(){
+  enhance(document);
+  var fc=document.getElementById('filterCount');
+  if(b.closest('#filters,#bFilters,#moreNeedsGrid')&&fc)announce(fc.textContent.replace(/\s+/g,' ').trim());
+  else if(b.id==='goalToggle')announce(document.getElementById('goalBar').classList.contains('collapsed')?'Goal closed':'Goal open. Choose a preset or move the sugar and sodium sliders.');
+  else if(b.id==='easyBtn')announce(document.body.classList.contains('easy-view')?'Easy view on. Larger buttons and clearer text.':'Easy view off.');
+ },80);
+},true);
+var cap=document.getElementById('guideCaption');if(cap){cap.setAttribute('role','status');cap.setAttribute('aria-live','polite');}
+})();</script><script>(function(){
+function seatLid(){
+ var b=document.getElementById('builder'),lid=document.getElementById('bLid'),stage=document.getElementById('bStage');
+ if(!b||!lid||!stage||!b.classList.contains('burger')||!b.classList.contains('crowned'))return;
+ var pieces=[...document.querySelectorAll('#bStack .piece')].filter(function(x){var r=x.getBoundingClientRect();return r.width>0&&r.height>0;});
+ if(!pieces.length)return;
+ var top=Math.min.apply(null,pieces.map(function(x){return x.getBoundingClientRect().top;}));
+ var lr=lid.getBoundingClientRect();if(!lr.height)return;
+ var desiredBottomY=top+Math.min(54,Math.max(18,lr.height*.30));
+ var current=parseFloat(getComputedStyle(lid).bottom)||0;
+ var next=current+(lr.bottom-desiredBottomY);
+ if(Math.abs(next-current)>1){lid.style.transition='bottom .35s cubic-bezier(.22,1,.36,1)';lid.style.bottom=next+'px';}
+}
+new MutationObserver(function(){requestAnimationFrame(seatLid);setTimeout(seatLid,620);}).observe(document.getElementById('builder'),{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
+addEventListener('resize',seatLid);setInterval(seatLid,700);
+})();</script><script src="assets/qrcode.min.js?v=finalaudit1"></script><script type="module" src="assets/boot.js?v=shopsim1"></script></body></html>
  
