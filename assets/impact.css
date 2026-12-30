@@ -472,3 +472,18 @@ body:has(#builder.crowned) #guideCaption{display:none!important}
 #helpSend{min-height:52px;padding:0 20px;font-weight:900}
 body.senior .helpAction b{font-size:18px}body.senior .helpAction{min-height:140px}body.senior #helpIntro{font-size:18px}
 @media(max-width:640px){#helpActions{grid-template-columns:repeat(2,1fr)}.helpAction{min-height:104px}.helpAction img{height:46px}}
+
+/* Dec30 rubric pass: phone first screen must show START without scrolling */
+@media(max-width:560px){
+ .startCard{padding:14px 16px;max-height:96dvh;overflow-y:auto}
+ .startCard h2{font-size:30px;margin:2px 0 4px}
+ .startCard .startLead{font-size:13.5px;line-height:1.4;margin-bottom:10px}
+ #ageLayout{gap:10px}
+ #ageStage{height:138px}
+ #ageVideo{object-position:center 30%}
+ #ageBadge{padding:5px 12px}#ageBadge b{font-size:22px}
+ #ageGrid button{min-height:52px}
+ #calNote{margin:8px 0;padding:8px 10px;font-size:13px}
+ #startBtn{min-height:52px;margin-top:6px}
+ .startFine{margin:6px 0 0;font-size:11px}
+}
