@@ -1,0 +1,652 @@
+
+
+.piece img{width:100%;height:auto}
+
+.piece img{max-height:none}
+
+/* Chickpea wrap: a real round open tortilla, filling in one line down
+   the centre, side flaps folded in. No box, no lid, no wooden roll. */
+#bRollBase,#bRollFront,#bRollEndL,#bRollEndR{display:none}
+#builder.roll #bBox,#builder.roll #bLid,#builder.roll #bBowlBack,#builder.roll #bBowlFront{display:none!important}
+#builder.roll #bDisc{width:min(880px,95vw);bottom:-76px}
+#builder.roll #bStack{bottom:0;z-index:3}
+#builder.roll .piece{transition:left .55s cubic-bezier(.22,1,.36,1),bottom .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1)}
+#builder.roll .piece img{max-height:none;filter:drop-shadow(0 11px 11px rgba(0,0,0,.42))}
+#builder.roll .secLabel{position:absolute;left:50%;bottom:calc(100% - 4px);translate:-50% 0;z-index:5;pointer-events:none;white-space:nowrap;padding:4px 8px;border-radius:999px;background:rgba(10,32,24,.82);border:1px solid rgba(246,239,223,.28);color:#f6efdf;font:700 9.5px/1 system-ui;letter-spacing:.04em;box-shadow:0 6px 16px rgba(0,0,0,.32)}
+#builder.roll #bRollBase,#builder.roll #bRollFront{display:block}
+#builder.roll #bRollEndL,#builder.roll #bRollEndR{display:none!important}
+/* the open round tortilla itself, toasted spots and all */
+#bRollBase{position:absolute;bottom:10px;height:252px;translate:-50% 0;z-index:1;border-radius:50%;
+ background:url("tortilla-round.webp?v=supplied1") center/100% 100% no-repeat;
+ filter:drop-shadow(0 30px 34px rgba(0,0,0,.52)) saturate(1.04);
+ transition:width .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+#bRollBase:before{content:"";position:absolute;inset:7% 4%;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 52%,rgba(91,55,20,.20),transparent 58%);
+ box-shadow:inset 0 18px 30px rgba(91,55,20,.20),inset 0 -14px 24px rgba(255,250,230,.20)}
+/* front edge folded up over the bottom of the filling */
+#bRollFront{position:absolute;bottom:-78px;height:178px;translate:-50% 0;z-index:45;pointer-events:none;
+ background:url("tortilla-folded.webp?v=supplied1") center/auto 238px no-repeat;
+ filter:drop-shadow(0 18px 22px rgba(0,0,0,.46)) saturate(1.05);
+ transform:rotate(41deg) scaleX(1.28);
+ transition:width .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),filter .45s,opacity .4s}
+#bRollFront:before{display:none}
+#bRollName{display:none}
+/* left and right flaps folded inward over the ends of the filling */
+#bRollEndL,#bRollEndR{position:absolute;bottom:42px;width:158px;height:196px;translate:-50% 0;z-index:46;pointer-events:none;
+ background:linear-gradient(90deg,rgba(255,250,230,.20),rgba(91,55,20,.18)),url("tortilla-round.webp?v=supplied1") center/720px 252px no-repeat;
+ filter:drop-shadow(0 16px 20px rgba(0,0,0,.40)) saturate(1.05);
+ transition:left .55s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+#bRollEndL{clip-path:polygon(0 50%,10% 16%,38% 2%,78% 8%,100% 30%,96% 72%,70% 96%,30% 100%,8% 84%);
+ box-shadow:inset -28px 0 34px rgba(91,55,20,.34),inset 14px 0 24px rgba(255,250,230,.34);
+ transform:rotate(-7deg)}
+#bRollEndR{clip-path:polygon(100% 50%,90% 16%,62% 2%,22% 8%,0 30%,4% 72%,30% 96%,70% 100%,92% 84%);
+ box-shadow:inset 28px 0 34px rgba(91,55,20,.34),inset -14px 0 24px rgba(255,250,230,.34);
+ transform:rotate(7deg)}
+/* Finish: flaps fold further in and the front edge rolls up */
+#bWrapHalves{display:none;position:absolute;left:50%;bottom:30px;width:min(300px,58vw);height:min(452px,54dvh);translate:-50% 0;z-index:60;pointer-events:none;background:url("wrap-halves.webp?v=tortilla-dec29") center/contain no-repeat;filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}
+#builder.roll.crowned #bWrapHalves{display:block;animation:wrapHalvesIn .65s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes wrapHalvesIn{from{opacity:0;transform:translateY(46px) scale(.82) rotate(-3deg)}to{opacity:1;transform:none}}
+#builder.roll.crowned #bRollBase{transform:scaleX(.9);opacity:0}
+#builder.roll.crowned #bRollFront{transform:rotate(41deg) scaleX(1.05) translateY(30px);opacity:0}
+#builder.roll.crowned #bStack{opacity:0;transition:opacity .35s}
+@media(max-width:820px){
+ #builder.roll #bStage{height:42dvh;min-height:310px}
+ #builder.roll .secLabel{display:none}
+ #bRollBase{bottom:8px;height:208px}
+ #bRollFront{bottom:-26px;height:176px;background-size:auto 244px}
+ #bRollEndL,#bRollEndR{bottom:34px;width:112px;height:160px;background-size:560px 208px}
+}
+@media(max-height:700px) and (min-width:821px){
+ #bRollBase{bottom:6px;height:214px}
+ #bRollFront{bottom:-28px;height:184px;background-size:auto 256px}
+ #bRollEndL,#bRollEndR{bottom:34px;width:128px;height:164px;background-size:620px 214px}
+}
+
+/* Spinach flatbread: the flatbread is the wide flat base and the
+   toppings spread side by side across it. No kraft box, no lid. */
+#bFlatBase,#bFlatFront{display:none}
+#builder.flat #bBox,#builder.flat #bLid,#builder.flat #bBowlBack,#builder.flat #bBowlFront,#builder.flat #bRollBase,#builder.flat #bRollFront,#builder.flat #bRollEndL,#builder.flat #bRollEndR{display:none!important}
+#builder.flat #bDisc{width:min(880px,95vw);bottom:-78px}
+#builder.flat #bStack{bottom:0;z-index:3}
+#builder.flat .piece{transition:left .55s cubic-bezier(.22,1,.36,1),bottom .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1)}
+#builder.flat .piece img{max-height:none;filter:drop-shadow(0 11px 11px rgba(0,0,0,.42))}
+#builder.flat .flatBasePiece{cursor:default}
+#builder.flat .flatBasePiece img{filter:drop-shadow(0 24px 26px rgba(0,0,0,.5))}
+#builder.flat .secLabel{position:absolute;left:50%;bottom:calc(100% - 4px);translate:-50% 0;z-index:5;pointer-events:none;white-space:nowrap;padding:4px 8px;border-radius:999px;background:rgba(10,32,24,.82);border:1px solid rgba(246,239,223,.28);color:#f6efdf;font:700 9.5px/1 system-ui;letter-spacing:.04em;box-shadow:0 6px 16px rgba(0,0,0,.32)}
+#builder.flat #bFlatBase,#builder.flat #bFlatFront{display:block}
+#bFlatBase{position:absolute;bottom:24px;height:158px;translate:-50% 0;z-index:1;border-radius:50%;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,.08) 0 54%,rgba(74,42,16,.42) 82%,rgba(0,0,0,.58) 100%);box-shadow:0 30px 38px rgba(0,0,0,.5),inset 0 -22px 34px rgba(74,42,16,.42);transition:width .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1)}
+#bFlatFront{position:absolute;bottom:22px;height:76px;translate:-50% 0;z-index:45;pointer-events:none;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;clip-path:polygon(0 24%,7% 8%,28% 0,72% 0,93% 8%,100% 24%,97% 62%,88% 90%,72% 100%,28% 100%,12% 90%,3% 62%);
+ background:radial-gradient(ellipse at 26% 40%,rgba(146,94,42,.26) 0 3px,transparent 4px),radial-gradient(ellipse at 70% 58%,rgba(146,94,42,.22) 0 4px,transparent 5px),linear-gradient(180deg,#eac98f 0%,#d9ae6d 46%,#b98545 82%,#8f622c 100%);
+ box-shadow:inset 0 14px 20px rgba(255,250,230,.48),inset 0 -20px 28px rgba(91,55,20,.46),inset 24px 0 32px rgba(91,55,20,.24),inset -24px 0 32px rgba(91,55,20,.28),0 24px 32px rgba(0,0,0,.48);
+ transition:width .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1),transform .45s,filter .45s}
+#bFlatFront:before{content:"";position:absolute;left:2%;right:2%;top:1px;height:24px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,transparent 0 58%,rgba(255,250,230,.44) 72%,rgba(91,55,20,.32) 90%,transparent 94%)}
+#bFlatName{position:absolute;left:0;right:0;top:38px;text-align:center;font:800 10px/1 monospace;letter-spacing:.26em;color:rgba(91,55,20,.76);text-shadow:0 1px 0 rgba(255,250,230,.5)}
+#builder.flat.no-flat #bFlatFront{background:linear-gradient(180deg,#7fae62 0%,#5d8a45 48%,#3f6530 82%,#2b4a22 100%)}
+#builder.flat.no-flat #bFlatName{color:rgba(255,255,255,.82);text-shadow:0 1px 5px rgba(0,0,0,.4)}
+#builder.flat.crowned #bFlatFront{transform:translateY(-4px);filter:brightness(1.06) drop-shadow(0 15px 19px rgba(0,0,0,.32))}
+@media(max-width:820px){
+ #builder.flat #bStage{height:42dvh;min-height:310px}
+ #builder.flat .secLabel{display:none}
+ #bFlatBase{bottom:20px;height:136px}#bFlatFront{bottom:18px;height:66px}#bFlatName{top:34px;font-size:8.5px}
+}
+@media(max-height:700px) and (min-width:821px){
+ #bFlatBase{bottom:18px;height:136px}#bFlatFront{bottom:16px;height:66px}#bFlatName{top:34px}
+}
+
+/* Flatbread base stays flat in perspective, header mode never overlaps. */
+#bMode{font-size:20px}
+#builder.flat .flatBasePiece img{transform:scaleY(.34);transform-origin:50% 100%}
+
+/* Blueberry muffins: a deep mixing bowl with batter swirl and spoon.
+   Muffin and blueberry sections fold in side by side. No box, no lid. */
+#bMixBack,#bMixFront,#bMixSpoon{display:none}
+#builder.mix #bBox,#builder.mix #bLid,#builder.mix #bBowlBack,#builder.mix #bBowlFront,#builder.mix #bRollBase,#builder.mix #bRollFront,#builder.mix #bRollEndL,#builder.mix #bRollEndR,#builder.mix #bFlatBase,#builder.mix #bFlatFront{display:none!important}
+#builder.mix #bDisc{width:min(820px,94vw);bottom:-74px}
+#builder.mix #bStack{bottom:0;z-index:3}
+#builder.mix .piece{transition:left .55s cubic-bezier(.22,1,.36,1),bottom .55s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1)}
+#builder.mix .piece img{max-height:none;filter:drop-shadow(0 12px 12px rgba(0,0,0,.44))}
+#builder.mix .secLabel{position:absolute;left:50%;bottom:calc(100% - 4px);translate:-50% 0;z-index:5;pointer-events:none;white-space:nowrap;padding:4px 8px;border-radius:999px;background:rgba(10,32,24,.84);border:1px solid rgba(246,239,223,.28);color:#f6efdf;font:700 9.5px/1 system-ui;letter-spacing:.04em;box-shadow:0 6px 16px rgba(0,0,0,.32)}
+#builder.mix #bMixBack,#builder.mix #bMixFront,#builder.mix #bMixSpoon{display:block}
+#bMixBack{position:absolute;bottom:54px;height:128px;translate:-50% 0;z-index:1;background:url("mixing-bowl.webp?v=supplied1") center top/100% 258px no-repeat;filter:drop-shadow(0 18px 22px rgba(0,0,0,.42));transition:width .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1),opacity .4s}
+#bMixBack:before{display:none}
+#bMixFront{position:absolute;bottom:0;height:162px;translate:-50% 0;z-index:45;pointer-events:none;background:url("mixing-bowl.webp?v=supplied1") center bottom/100% 258px no-repeat;filter:drop-shadow(0 30px 32px rgba(0,0,0,.52));transition:width .55s cubic-bezier(.22,1,.36,1),left .55s cubic-bezier(.22,1,.36,1),transform .45s,filter .45s,opacity .4s}
+#bMixFront:before{content:"";position:absolute;left:1.5%;right:1.5%;top:0;height:30px;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,transparent 0 56%,rgba(255,255,255,.62) 70%,rgba(20,28,32,.38) 88%,transparent 93%);box-shadow:inset 0 6px 9px rgba(255,255,255,.42),inset 0 -8px 12px rgba(20,28,32,.34)}
+#bMixFront:after{content:"";position:absolute;left:20%;right:20%;bottom:8px;height:13px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 72%);filter:blur(2px)}
+#bMixName{display:none}
+#bMixSpoon{position:absolute;bottom:118px;width:26px;height:238px;translate:-50% 0;rotate:24deg;transform-origin:50% 88%;z-index:44;pointer-events:none;transition:left .55s cubic-bezier(.22,1,.36,1)}
+#bMixSpoon:before{content:"";position:absolute;left:50%;top:0;width:15px;height:196px;translate:-50% 0;border-radius:999px;background:linear-gradient(90deg,#6d4a24,#c99a5b 42%,#f0d3a0 58%,#8a5f2e);box-shadow:0 10px 18px rgba(0,0,0,.36)}
+#bMixSpoon i{position:absolute;left:50%;bottom:0;width:62px;height:82px;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,#f0d3a0 0 38%,#c99a5b 66%,#7a5227 100%);box-shadow:inset 0 10px 16px rgba(255,250,230,.42),inset 0 -14px 20px rgba(74,42,16,.42),0 14px 22px rgba(0,0,0,.4)}
+#bMuffinResult{border-radius:30px;box-shadow:0 30px 40px rgba(0,0,0,.5);display:none;position:absolute;left:50%;bottom:22px;width:min(430px,72vw);height:min(330px,42dvh);translate:-50% 0;z-index:60;pointer-events:none;background:url("muffins.webp") center/contain no-repeat;filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}
+#builder.mix.crowned #bMuffinResult{display:block;animation:muffinBake .8s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes muffinBake{from{opacity:0;transform:translateY(54px) scale(.72)}60%{opacity:1;transform:translateY(-12px) scale(1.05)}to{opacity:1;transform:none}}
+#builder.mix.crowned #bMixFront,#builder.mix.crowned #bMixBack,#builder.mix.crowned #bStack{opacity:0}
+#builder.mix.crowned #bMixSpoon{opacity:0}
+#builder.mix.crowned #bMixSpoon{animation:mixStir .9s ease-in-out 2 alternate}
+@keyframes mixStir{from{rotate:18deg}to{rotate:31deg}}
+@media(max-width:820px){
+ #builder.mix #bStage{height:44dvh;min-height:330px}
+ #builder.mix .secLabel{display:none}
+ #bMixBack{bottom:74px;height:80px}#bMixFront{height:132px}#bMixName{top:56px;font-size:8.5px}
+ #bMixSpoon{bottom:102px;height:198px}#bMixSpoon:before{height:162px}#bMixSpoon i{width:52px;height:70px}
+}
+@media(max-height:700px) and (min-width:821px){
+ #bMixBack{bottom:72px;height:80px}#bMixFront{height:132px}#bMixName{top:56px}
+ #bMixSpoon{bottom:100px;height:200px}#bMixSpoon:before{height:164px}
+}
+
+#builder.bowl .secLabel{display:none!important}
+
+#builder.roll .secLabel{display:none!important}
+#builder:is(.fruit-bowl,.lentil-bowl,.chilli-bowl) .piece{transform:translateY(-20px)}
+
+#builder.mix .secLabel{display:none!important}
+
+
+/* Flat round tortilla first: no folded front piece while building.
+   Filling runs down the centre; yogurt sauce is the middle layer under it. */
+#builder.roll #bRollFront,#builder.roll #bRollEndL,#builder.roll #bRollEndR{display:none!important}
+#builder.roll #bRollBase{display:block;height:auto;aspect-ratio:1;bottom:10px;border-radius:50%;background:url("tortilla-round.webp?v=tortilla-dec29") center/100% 100% no-repeat}
+#builder.roll .piece.yogurtUnder img{opacity:.97;filter:drop-shadow(0 7px 8px rgba(0,0,0,.28))}
+@media(max-width:820px){#builder.roll #bRollBase{bottom:6px}}
+
+/* Yogurt sauce spread over the flat tortilla, under the centre filling. */
+#builder.roll .piece.yogurtUnder{aspect-ratio:1.04;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 34px rgba(146,104,48,.20)}
+#builder.roll .piece.yogurtUnder img{width:100%;height:100%;object-fit:cover;transform:scale(1.38);opacity:.98}
+
+
+/* Supplied round spinach flatbread, shown flat and round like the tortilla. */
+#builder.flat #bFlatBase,#builder.flat #bFlatFront{display:none!important}
+#builder.flat .flatBasePiece img{transform:none;filter:drop-shadow(0 28px 30px rgba(0,0,0,.52))}
+#builder.flat .secLabel{display:none!important}
+
+/* Round wrap/flatbread layers settle in place so the full stack fits. */
+#builder.roll .piece img,#builder.flat .piece img{animation:none}
+
+/* Smooth builder: existing layers glide to their new spot instead of
+   resetting. Only a newly added layer plays the drop. */
+.piece{transition:bottom .38s cubic-bezier(.22,1,.36,1),left .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1)}
+.piece img{animation:none}
+#builder .piece.entering img{animation:drop .5s both;animation-delay:var(--delay,0ms)}
+#builder:is(.roll,.flat,.bowl) .piece.entering img{animation:pieceIn .38s both;animation-delay:var(--delay,0ms)}
+@keyframes pieceIn{from{opacity:0;translate:0 -22px}to{opacity:1;translate:0 0}}
+#builder .piece.leaving img{animation:leave .34s both}
+#bLines li{animation:none}
+@media (prefers-reduced-motion:reduce){.piece{transition:none}#builder .piece.entering img{animation:none}}
+
+/* Drag and plop: tray ingredients can be dragged onto the dish.
+   Tap still adds. The ghost is the ingredient in your hand, the ring
+   on the stage shows where it will land. */
+.tile{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.tile:active{cursor:grabbing}
+.tile img{-webkit-user-drag:none;pointer-events:none}
+.tile.drag-src{opacity:.45}
+.tile.drag-src img{transform:translateY(-3px) scale(.92)}
+.dragGhost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;will-change:transform;filter:drop-shadow(0 26px 22px rgba(0,0,0,.55))}
+.dragGhost img{display:block;width:100%;height:auto;animation:ghostLift .22s cubic-bezier(.22,1.4,.36,1) both}
+.dragGhost span{position:absolute;left:50%;top:calc(100% - 6px);translate:-50% 0;white-space:nowrap;padding:5px 11px;border-radius:999px;background:rgba(10,32,24,.92);border:1px solid rgba(245,184,46,.55);color:#f6efdf;font:700 11px/1 system-ui;letter-spacing:.03em;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.dragGhost.over img{filter:brightness(1.1) saturate(1.08)}
+.dragGhost.over span{background:#f5b82e;color:#17201b;border-color:#f5b82e}
+.dragGhost.bad span{border-color:rgba(255,154,134,.7);color:#ffb4a2}
+.dragGhost.bad.over span{background:#c9341d;color:#fff;border-color:#c9341d}
+.dragGhost.shake img{animation:ghostShake .19s ease-in-out both}
+@keyframes ghostLift{from{transform:scale(.72) translateY(10px);opacity:.6}to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes ghostShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-2deg)}75%{transform:translateX(7px) rotate(2deg)}}
+#builder.dragging #bStage::after{content:"";position:absolute;left:50%;bottom:6px;width:min(480px,88vw);height:min(400px,54vh);translate:-50% 0;border:2px dashed rgba(245,184,46,.5);border-radius:50%;pointer-events:none;z-index:1;animation:dropRingPulse 1s ease-in-out infinite alternate}
+#builder.dragging.drag-over #bStage::after{border-color:#f5b82e;background:radial-gradient(closest-side,rgba(245,184,46,.16),transparent 72%);animation:none}
+#builder.dragging.drag-blocked #bStage::after{border-color:rgba(255,120,95,.55)}
+#builder.dragging.drag-blocked.drag-over #bStage::after{border-color:#ff785f;background:radial-gradient(closest-side,rgba(201,52,29,.18),transparent 72%)}
+@keyframes dropRingPulse{from{opacity:.45;scale:.985}to{opacity:1;scale:1.01}}
+#builder.dragging{cursor:grabbing}
+#builder.dragging .tile{cursor:grabbing}
+@media (prefers-reduced-motion:reduce){.dragGhost img{animation:none}#builder.dragging #bStage::after{animation:none}}
+
+/* Judge first screen: purpose, sample-data honesty, safe/blocked count.
+   One plaque under the health needs. No extra panels or scrolling. */
+#filterCount{top:112px;width:min(660px,54vw);padding:9px 16px 10px;border-radius:16px;border-left:3px solid #f5b82e;background:rgba(18,11,5,.82);backdrop-filter:blur(10px);box-shadow:0 16px 36px rgba(0,0,0,.34);white-space:normal;text-align:center;letter-spacing:0;text-transform:none}
+#filterCount strong{display:block;font:italic 400 17px/1.25 Georgia,serif;color:#fff6e3}
+#filterCount span{display:block;margin-top:4px;font:700 10px/1.45 monospace;letter-spacing:.11em;text-transform:uppercase;color:#f5b82e}
+@media(max-width:820px){
+ #filterCount{top:calc(102px + env(safe-area-inset-top));left:12px;right:12px;width:auto;transform:none;padding:8px 12px 9px}
+ #filterCount strong{font-size:14.5px}
+ #filterCount span{font-size:9px;letter-spacing:.08em}
+ #audioBar{top:calc(176px + env(safe-area-inset-top))}
+ #guideCaption{top:calc(222px + env(safe-area-inset-top))}
+ body.builder-open #guideCaption{top:calc(116px + env(safe-area-inset-top))}
+}
+@media(max-height:520px) and (max-width:950px){
+ #filterCount{top:calc(94px + env(safe-area-inset-top));left:50%;right:auto;width:min(560px,58vw);transform:translateX(-50%);padding:7px 12px 8px}
+ #filterCount strong{font-size:14px}
+ #audioBar{top:calc(168px + env(safe-area-inset-top))}
+ #guideCaption{top:calc(214px + env(safe-area-inset-top))}
+ body.builder-open #guideCaption{top:auto}
+}
+
+/* Community layer: who choice, pilot triangle, gap badges.
+   One path stays: need, gallery, drag, Finish. */
+#whoBar{position:fixed;left:18px;top:142px;z-index:9;width:218px;padding:12px 13px;border:1px solid rgba(246,239,223,.2);border-radius:16px;background:rgba(18,11,5,.78);backdrop-filter:blur(12px);box-shadow:0 16px 36px rgba(0,0,0,.34);color:#f6efdf;font:12px system-ui}
+#whoBar>span{display:block;font:700 10px monospace;letter-spacing:.15em;text-transform:uppercase;color:#f5b82e}
+#whoBar>div{display:flex;gap:5px;margin-top:9px}
+#whoBar button{flex:1;padding:8px 4px;font-size:10px}
+#whoBar button.on{background:#f5b82e;color:#241407;border-color:#f5b82e}
+#whoNote{margin:9px 0 0;font-size:11.5px;line-height:1.45;color:rgba(246,239,223,.82)}
+#communityBtn{width:100%;margin-top:10px;background:transparent;border-color:rgba(245,184,46,.55);color:#f5b82e}
+#goalBar.collapsed .goalPresets,#goalBar.collapsed .goalSlider,#goalBar.collapsed #goalMsg{display:none}
+#goalToggle{padding:2px 0;border:0;background:none;color:#f5b82e;font:700 10px monospace;letter-spacing:.16em;text-transform:uppercase}
+#goalToggle span{font-size:14px;letter-spacing:0}
+#community{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:18px;background:rgba(10,6,2,.72);backdrop-filter:blur(7px)}
+#community.open{display:grid}
+#communityCard{width:min(880px,96vw);max-height:92dvh;overflow-y:auto;background:#fff6e3;color:#241407;border-radius:22px;padding:26px 28px 24px;box-shadow:0 34px 80px rgba(0,0,0,.55);font-family:system-ui,sans-serif}
+#communityClose{float:right;background:#241407;color:#fff6e3;border:0}
+#communityCard h2{margin:6px 0 8px;font:italic 400 clamp(30px,4.5vw,44px)/1.05 Georgia,serif}
+.communityLead{margin:0;max-width:640px;font-size:15px;line-height:1.55}
+#pilotTriangle{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:22px 0 16px}
+.pilotNode{border:1.5px solid #241407;border-radius:16px;padding:16px 14px;background:#f7ead2}
+.pilotNode:nth-child(3){background:#dcead9}.pilotNode:nth-child(5){background:#f3d9a4}
+.pilotNode b{display:block;font:italic 400 21px/1.15 Georgia,serif}
+.pilotNode span{display:block;margin-top:7px;font-size:12.5px;line-height:1.45;opacity:.78}
+.pilotArrow{align-self:center;font-size:24px;color:#16713d}
+.communityPath{margin:0;font:700 12px monospace;letter-spacing:.06em;text-transform:uppercase;color:#16713d}
+#impactCounter{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin-top:18px;padding:14px 16px;border-radius:14px;background:#123528;color:#f6efdf}
+#impactCounter b{color:#f5b82e;font:700 10px monospace;letter-spacing:.14em;text-transform:uppercase}
+#impactCounter span{font-weight:700}
+#impactCounter small{flex-basis:100%;opacity:.72}
+.communityNote{margin:14px 0 0;font-size:12.5px;line-height:1.55;opacity:.78}
+.card .gapBadge{display:inline-block;margin:6px 0;padding:4px 8px;border:1px solid rgba(245,184,46,.6);border-radius:999px;color:#f5b82e;opacity:1}
+#bGap{margin-top:10px;padding:9px 10px;border:1px dashed rgba(36,20,7,.4);border-radius:10px;background:rgba(22,113,61,.1);font:700 11px/1.45 system-ui;color:#14532d}
+@media(max-width:820px){
+ #whoBar{left:12px;right:12px;top:calc(222px + env(safe-area-inset-top));width:auto;padding:9px 11px;display:flex;align-items:center;gap:9px}
+ #whoBar>span{flex:0 0 auto}
+ #whoBar>div{flex:1;margin-top:0}
+ #whoNote{display:none}
+ #communityBtn{flex:0 0 auto;width:auto;margin-top:0;padding:8px 10px}
+ #guideCaption{top:auto;bottom:calc(286px + env(safe-area-inset-bottom))}
+ body.builder-open #guideCaption{top:calc(116px + env(safe-area-inset-top));bottom:auto}
+ #goalBar{grid-template-columns:1fr}
+ #goalBar.collapsed{padding:9px 12px}
+ #community{padding:10px}
+ #communityCard{padding:20px 18px}
+ #pilotTriangle{grid-template-columns:1fr;gap:6px}
+ .pilotArrow{transform:rotate(90deg);justify-self:center;line-height:1}
+}
+@media(max-height:520px) and (max-width:950px){
+ #whoBar{top:calc(216px + env(safe-area-inset-top));left:10px;right:auto;width:230px;display:block}
+ #whoNote{display:none}
+ #communityBtn{width:100%;margin-top:8px}
+ #guideCaption{top:calc(292px + env(safe-area-inset-top));bottom:auto}
+ body.builder-open #guideCaption{top:auto}
+}
+
+/* Accessibility: visual choices, big targets, coach, help, map, languages */
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px}
+#filters button,#bFilters button{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 15px;font-size:11.5px}
+#filters button svg,#bFilters button svg{width:21px;height:21px}
+header.ui button{min-height:44px}
+#whoBar{width:232px}
+#langBtn{width:100%;min-height:48px;margin-bottom:11px;background:#f6efdf;color:#241407;border:0;font-size:13px;text-transform:none;letter-spacing:.02em}
+#whoTitle{display:block}
+#whoChoices{display:flex;gap:5px;margin-top:9px}
+#whoChoices button{flex:1;min-height:58px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px}
+#whoChoices button svg{width:24px;height:24px}
+#whoActions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#whoActions button{min-height:48px;margin:0;width:auto}
+#communityBtn{grid-column:1/-1}
+#goalSeniorNote{display:none;margin-top:9px;font-size:12px;line-height:1.45;color:#f5b82e}
+body.senior #goalBar .goalSlider{display:none!important}
+body.senior #goalSeniorNote{display:block}
+body.senior #filterCount strong{font-size:19px}
+body.senior #filters button,body.senior #whoChoices button,body.senior header.ui button{min-height:56px;font-size:13px}
+body.senior #hint{font-size:13px}
+body.senior .goalPresets button{min-height:48px;font-size:12px}
+#langSheet,#mapView,#helpView{position:fixed;inset:0;z-index:24;display:none;place-items:center;padding:16px;background:rgba(10,6,2,.74);backdrop-filter:blur(7px)}
+#langSheet.open,#mapView.open,#helpView.open{display:grid}
+.sheetCard{width:min(680px,96vw);max-height:92dvh;overflow-y:auto;background:#fff6e3;color:#241407;border-radius:22px;padding:24px 26px;box-shadow:0 34px 80px rgba(0,0,0,.55);font-family:system-ui,sans-serif}
+.sheetCard h2{margin:4px 0 16px;font:italic 400 clamp(28px,4vw,40px)/1.1 Georgia,serif}
+.sheetClose{float:right;min-height:48px;background:#241407;color:#fff6e3;border:0}
+#langGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#langGrid button{min-height:64px;text-align:left;background:#f7ead2;color:#241407;border:1.5px solid rgba(36,20,7,.25);border-radius:14px;text-transform:none;letter-spacing:0}
+#langGrid button.on{background:#123528;color:#fff6e3;border-color:#123528}
+#langGrid b{display:block;font-size:19px}
+#langGrid span{font-size:11px;opacity:.7}
+.mapSheet{width:min(900px,97vw)}
+#mapCanvas{position:relative;height:min(420px,48dvh);border:2px solid #241407;border-radius:18px;overflow:hidden;background:#e8e0c8}
+#mapCanvas>svg{position:absolute;inset:0;width:100%;height:100%}
+#schoolPin{position:absolute;left:44%;top:52%;transform:translate(-50%,-50%);background:#241407;color:#fff6e3;border-radius:12px;padding:9px 12px;font:700 12px system-ui;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.mapPin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:0;padding:2px 6px;border:0;background:none;color:#c9341d;min-height:52px}
+.mapPin svg{width:34px;height:34px;fill:#f5b82e;stroke:#241407;stroke-width:1.4}
+.mapPin span{background:#fff6e3;color:#241407;border:1px solid #241407;border-radius:999px;padding:2px 7px;font:800 10px monospace}
+#mapList{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.mapSheet button.mapCard{display:flex;gap:12px;align-items:center;text-align:left;min-height:76px;padding:9px;background:#f7ead2;color:#241407;border:1.5px solid rgba(36,20,7,.22);border-radius:16px;text-transform:none;letter-spacing:0}
+.mapSheet button.mapCard img{width:62px;height:62px;object-fit:cover;border-radius:11px}
+.mapSheet button.mapCard b{display:block;font:italic 400 18px Georgia,serif}
+.mapSheet button.mapCard small{display:block;margin-top:3px;font-size:12px;line-height:1.4}
+.helpCard{width:min(620px,96vw)}
+#helpChips{display:flex;flex-wrap:wrap;gap:8px}
+#helpChips button{min-height:50px;background:#f7ead2;color:#241407;border:1.5px solid rgba(36,20,7,.3);text-transform:none;letter-spacing:0;font-size:13px}
+#helpAnswer{margin-top:16px;padding:16px;border-radius:14px;background:#dcead9;font-size:16px;line-height:1.55;min-height:58px}
+#helpAnswer:empty{display:none}
+#helpForm{display:flex;gap:8px;margin-top:14px}
+#helpInput{flex:1;min-height:52px;padding:10px 14px;border:1.5px solid rgba(36,20,7,.35);border-radius:999px;font-size:16px;background:#fff}
+#helpSend,#restartGuide{min-height:52px;background:#16713d;color:#fff;border:0}
+#restartGuide{width:100%;margin-top:10px;background:#241407}
+#coach{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);z-index:26;display:none;gap:16px;align-items:center;width:min(620px,94vw);padding:16px 18px;border-radius:20px;background:#fff6e3;color:#241407;box-shadow:0 30px 70px rgba(0,0,0,.55);font-family:system-ui,sans-serif;opacity:0;transition:opacity .25s,transform .25s}
+#coach.open{display:flex;opacity:1;transform:translate(-50%,0)}
+#coach img{width:92px;height:92px;object-fit:cover;border-radius:15px;flex:0 0 auto}
+#coach b{font:800 10px monospace;letter-spacing:.14em;color:#16713d}
+#coach h3{margin:3px 0 5px;font:italic 400 25px Georgia,serif}
+#coach p{margin:0;font-size:15px;line-height:1.5}
+#coachBtns{display:flex;gap:8px;margin-top:12px}
+#coachBtns button{min-height:50px;padding:10px 20px}
+#coachSkip{background:transparent;color:#241407;border:1.5px solid rgba(36,20,7,.4)}
+#coachNext{background:#16713d;color:#fff;border:0}
+.coach-target{outline:4px solid #f5b82e!important;outline-offset:4px;box-shadow:0 0 0 8px rgba(245,184,46,.25),0 18px 40px rgba(0,0,0,.4)!important;position:relative;z-index:15}
+@media(max-width:820px){
+ #whoBar{top:calc(222px + env(safe-area-inset-top));display:block;padding:9px 11px}
+ #langBtn{min-height:44px;margin-bottom:7px}
+ #whoTitle{display:none}
+ #whoChoices{margin-top:0}
+ #whoChoices button{min-height:50px}
+ #whoActions{grid-template-columns:1fr 1fr 1.4fr;margin-top:7px}
+ #whoActions button{min-height:46px;padding:8px 4px;font-size:10px}
+ #communityBtn{grid-column:auto}
+ #filters button{min-height:46px}
+ #langGrid{grid-template-columns:1fr 1fr}
+ #mapList{grid-template-columns:1fr}
+ #mapCanvas{height:300px}
+ #schoolPin{font-size:10px;max-width:130px}
+ #coach{bottom:calc(76px + env(safe-area-inset-bottom));padding:13px}
+ #coach img{width:64px;height:64px}
+ #coach h3{font-size:21px}
+ #coach p{font-size:14px}
+ body.senior #filterCount strong{font-size:16px}
+}
+@media(max-height:520px) and (max-width:950px){
+ #whoBar{top:calc(216px + env(safe-area-inset-top));width:240px}
+ #whoChoices button{min-height:46px}
+ #coach{bottom:12px}
+}
+
+/* Regions + safe proof */
+#regionRow{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px}
+#regionRow button{min-height:42px;padding:7px 4px;font-size:10px}
+#regionRow button.on{background:#f5b82e;color:#241407;border-color:#f5b82e}
+.proofSafe{background:#16713d!important;color:#fff!important;border-color:#16713d!important}
+.proofBlocked{background:#c9341d!important;color:#fff!important;border-color:#c9341d!important}
+#bProof{position:absolute;left:50%;top:86px;transform:translateX(-50%);z-index:8;min-height:56px;padding:12px 22px;border-radius:16px;font:800 clamp(16px,2.4vw,24px) system-ui;letter-spacing:.02em;text-transform:none;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#bProofReceipt{width:100%;min-height:52px;margin-top:10px;border-radius:12px;font:800 15px system-ui;text-transform:none;letter-spacing:0}
+.proofMini{display:block;margin-top:7px;padding:9px 11px;border-radius:11px;font:800 14px system-ui!important;opacity:1!important;text-transform:none!important}
+#proofView{position:fixed;inset:0;z-index:25;display:none;place-items:center;padding:16px;background:rgba(10,6,2,.76);backdrop-filter:blur(7px)}
+#proofView.open{display:grid}
+.proofCard{width:min(620px,96vw)}
+#proofBadge{margin:0 90px 16px 0;padding:16px 18px;border-radius:16px;font:900 clamp(26px,5vw,40px)/1.1 system-ui;text-align:center}
+#proofTop{display:flex;gap:16px;align-items:center}
+#proofTop img{width:118px;height:118px;object-fit:cover;border-radius:16px}
+#proofTop h2{margin:0}
+#proofTop p{margin:5px 0;font-size:15px}
+.proofRow{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(36,20,7,.14);font-size:16px}
+.proofRow b{flex:1}
+.proofIcon{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font:900 19px system-ui;background:#e5d3ae;color:#241407}
+.proofIcon.pass{background:#16713d;color:#fff}.proofIcon.fail{background:#c9341d;color:#fff}
+.cubes{letter-spacing:2px;color:#7a4a12}
+.proofPhotoNote,#proofNote{font-size:14px;line-height:1.55;opacity:.82}
+.mapSheet .mapCard.unavailable{display:flex;gap:12px;align-items:center;min-height:76px;padding:9px;background:#e8e0c8;color:#241407;border:1.5px dashed rgba(36,20,7,.4);border-radius:16px}
+.mapSheet .mapCard.unavailable img{width:62px;height:62px;object-fit:cover;border-radius:11px;filter:grayscale(.7)}
+.mapSheet .mapCard.unavailable b{display:block;font:italic 400 18px Georgia,serif}
+.mapSheet .mapCard.unavailable small{display:block;margin-top:3px;font-size:12px}
+.requestDrop{min-height:44px;margin-top:7px;background:#16713d;color:#fff;border:0}
+body.senior .proofRow{font-size:19px;padding:14px 4px}
+body.senior #bProof{font-size:26px;min-height:64px}
+@media(max-width:820px){
+ #regionRow{grid-template-columns:repeat(4,1fr)}
+ #regionRow button{min-height:40px;font-size:9px;padding:6px 2px}
+ #bProof{top:118px;width:calc(100vw - 24px);font-size:18px}
+ #proofBadge{margin-right:0;margin-top:52px}
+ #proofTop img{width:86px;height:86px}
+}
+#regionRow button{border-radius:14px;white-space:normal;line-height:1.2;font-size:9.5px}
+#whoChoices button,#whoActions button{border-radius:16px}
+#schoolPin{z-index:1;max-width:150px}
+.mapPin{z-index:2}
+@media(max-width:820px){
+ #whoBar{width:auto;right:12px}
+ #regionRow button{font-size:8.5px}
+}
+
+/* Dec 28 declutter: tiny side rail, start profile, world location, minimal top UI */
+header.ui{padding:10px 16px 4px}
+header.ui h1{font-size:24px}
+header.ui button{min-height:36px;padding:7px 12px;font-size:10px}
+#filters{top:54px;width:min(680px,62vw);gap:5px;flex-wrap:nowrap}
+#filters button,#bFilters button{min-height:38px;padding:7px 11px;font-size:10.5px;white-space:nowrap}
+#filters button svg,#bFilters button svg{width:17px;height:17px}
+#filterCount{top:100px;width:min(520px,44vw);padding:7px 14px 8px;border-radius:14px}
+#filterCount strong{font-size:15px}
+#filterCount span{font-size:9px;margin-top:2px}
+#audioBar{top:54px;left:14px;bottom:auto;padding:3px}
+#audioBar button{min-height:32px;padding:6px 9px;font-size:9.5px}
+#goalBar{top:54px;right:14px;width:auto;min-width:0;padding:8px 12px;border-radius:999px}
+#goalBar:not(.collapsed){width:248px;border-radius:18px;top:54px}
+#goalBar .goalHead{gap:8px}
+#goalState{font-size:9px}
+body.senior #filters button{min-height:50px;font-size:12.5px;padding:9px 13px}
+body.senior #filterCount{top:112px}
+body.senior #filterCount strong{font-size:17px}
+body.senior header.ui button,body.senior #audioBar button{min-height:46px;font-size:11px}
+#whoBar{left:14px;top:158px;width:58px;padding:6px;display:flex;flex-direction:column;gap:6px;border-radius:18px}
+#whoBar>button,#whoActions button{width:46px;min-height:46px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:14px;font-size:8.5px;letter-spacing:.04em;text-transform:none}
+#whoBar>button svg{width:21px;height:21px}
+#langBtn{width:46px;min-height:46px;margin:0;background:transparent;color:#f6efdf;border:1px solid rgba(246,239,223,.35);font-size:9px}
+#worldBtn,#profileBtn{background:transparent;color:#f6efdf}
+#whoActions{display:flex;flex-direction:column;gap:6px;margin:0}
+#whoActions button{font-size:8.5px}
+#communityBtn{grid-column:auto;width:46px;margin:0}
+#caption{left:16px;bottom:12px}
+#caption .room{font-size:clamp(40px,7vw,84px)}
+#hint{right:16px;bottom:12px;font-size:9.5px;line-height:1.7}
+#startSheet,#locSheet{position:fixed;inset:0;z-index:27;display:none;place-items:center;padding:14px;background:rgba(10,6,2,.76);backdrop-filter:blur(7px)}
+#startSheet.open,#locSheet.open{display:grid}
+.startCard{width:min(640px,96vw);padding:22px 24px}
+.startCard h2,.locCard h2{margin-bottom:6px}
+.startLead{margin:0 0 16px;font-size:15px;line-height:1.5;opacity:.85}
+#ageGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#ageGrid button{min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:10px 4px;background:#f7ead2;color:#241407;border:2px solid rgba(36,20,7,.22);border-radius:18px;text-transform:none;letter-spacing:0}
+#ageGrid button svg{width:44px;height:60px;stroke:#241407;stroke-width:3}
+#ageGrid button:nth-child(1) svg{height:46px}
+#ageGrid button:nth-child(2) svg{height:54px}
+#ageGrid button.on{background:#123528;color:#fff6e3;border-color:#f5b82e}
+#ageGrid button.on svg{stroke:#fff6e3}
+#ageGrid b{font-size:17px}
+#ageGrid span{font-size:12px;opacity:.75}
+#ageSliderWrap{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;margin:16px 2px 4px;font-size:14px}
+#ageSliderWrap small{opacity:.65}
+#ageRange{width:100%;height:34px;accent-color:#16713d}
+.startQ{margin:14px 0 8px;font-weight:700;font-size:15px}
+#sexGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#sexGrid button{min-height:52px;background:#f7ead2;color:#241407;border:2px solid rgba(36,20,7,.22);border-radius:14px;font-size:13px;text-transform:none;letter-spacing:0}
+#sexGrid button.on{background:#f5b82e;border-color:#241407}
+#calNote{margin:14px 0;padding:12px 14px;border-radius:12px;background:#dcead9;font-size:15px;line-height:1.5}
+#startBtn,#locUse{width:100%;min-height:58px;background:#16713d;color:#fff;border:0;border-radius:999px;font-size:15px;font-weight:800}
+.startFine{margin:10px 0 0;font-size:12px;opacity:.7;text-align:center}
+.locCard{width:min(760px,97vw)}
+#locSearch{width:100%;min-height:52px;padding:10px 16px;margin-bottom:12px;border:1.5px solid rgba(36,20,7,.35);border-radius:999px;font-size:16px;background:#fff}
+#worldMap{position:relative;height:min(340px,42dvh);border:2px solid #241407;border-radius:18px;overflow:hidden;cursor:crosshair}
+#worldMap>svg{position:absolute;inset:0;width:100%;height:100%}
+.locPin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border:0;background:none;min-height:48px}
+.locPin i{width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#f5b82e;border:2.5px solid #241407;display:block}
+.locPin.on i{background:#c9341d;width:26px;height:26px}
+.locPin span{background:#fff6e3;color:#241407;border:1px solid #241407;border-radius:999px;padding:2px 8px;font:800 10px system-ui;white-space:nowrap}
+#locList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.locRow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;background:#f7ead2;color:#241407;border:1.5px solid rgba(36,20,7,.25);border-radius:14px;text-transform:none;letter-spacing:0;text-align:left}
+.locRow.on{background:#123528;color:#fff6e3}
+.locRow b{font-size:15px}.locRow span{font-size:12px;opacity:.75}
+#locNear{margin:12px 0;font-size:14px;line-height:1.55}
+@media(max-width:1100px){
+ #filters{width:min(600px,56vw)}
+ #filters button{padding:7px 8px;font-size:9.5px}
+ #filterCount{width:min(460px,48vw)}
+}
+@media(max-width:820px){
+ header.ui{padding:8px 10px 2px}
+ header.ui h1{font-size:19px}
+ #filters{top:48px;left:0;right:0;width:auto;transform:none;overflow-x:auto;justify-content:flex-start;padding:2px 10px 4px}
+ #filters button{min-height:40px}
+ #filterCount{top:94px;left:10px;right:10px;width:auto;transform:none;padding:6px 10px 7px}
+ #filterCount strong{font-size:13.5px}
+ #audioBar{top:150px;left:10px}
+ #whoBar{left:10px;right:auto;top:196px;width:54px;padding:5px}
+ #whoBar>button,#whoActions button,#langBtn,#communityBtn{width:44px;min-height:44px}
+ #goalBar{top:auto;right:10px;left:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:auto}
+ #goalBar:not(.collapsed){width:min(300px,calc(100vw - 20px))}
+ #ageGrid{grid-template-columns:repeat(4,1fr);gap:6px}
+ #ageGrid button{min-height:104px;padding:8px 2px}
+ #ageGrid b{font-size:14px}
+ #locList{grid-template-columns:1fr}
+ #worldMap{height:260px}
+ #caption .room{font-size:44px}
+ body.senior #filters button{min-height:52px}
+ body.senior #filterCount{top:100px}
+}
+/* Compact SAFE proof banner, still high contrast, small Why tap */
+#bProof{top:78px;min-height:40px;padding:8px 15px;border-radius:999px;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+body.senior #bProof{font-size:17px;min-height:46px;padding:9px 17px}
+#bProofReceipt{min-height:42px;margin-top:8px;font-size:13.5px;border-radius:10px}
+.proofMini{padding:6px 10px;font-size:12.5px!important;border-radius:9px}
+#proofBadge{padding:12px 14px;font-size:clamp(22px,4vw,30px);border-radius:14px}
+@media(max-width:820px){#bProof{top:112px;width:auto;max-width:calc(100vw - 24px);font-size:14px;min-height:40px}}
+/* Finish / Start over never cover the ingredient tray */
+@media(min-width:821px){
+ #bBillIn{max-height:calc(100dvh - 330px);overflow-y:auto}
+ #bBill #bActions{position:absolute;left:0;right:0;top:calc(100% + 10px);margin:0;padding:7px;border-radius:999px;background:rgba(15,51,39,.9);backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.4);z-index:8}
+ #bTray{right:calc(clamp(20px,4vw,60px) + clamp(250px,21vw,304px) + 18px)}
+}
+@media(max-width:820px){
+ #bBill #bActions{position:static;margin-top:14px;padding:7px;border-radius:999px;background:rgba(15,51,39,.92)}
+ #builder.open{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+}
+/* declutter polish from screenshots */
+#goalBar.collapsed #goalSeniorNote{display:none!important}
+#communityBtn{overflow:hidden;line-height:1.15}
+body.builder-open #audioBar{display:none!important}
+#bHead h1{font-size:21px;white-space:nowrap}
+@media(max-width:820px){
+ header.ui button{min-height:34px;padding:6px 10px;font-size:9px}
+ #filters button{min-height:40px;font-size:10px;padding:7px 10px}
+ body.senior #filters button{min-height:48px;font-size:11px;padding:8px 11px}
+ #filterCount{top:92px}
+ body.senior #filterCount{top:104px}
+ #audioBar{top:172px}
+ body.senior #audioBar{top:196px}
+ #audioBar button{min-height:32px;font-size:9px;padding:6px 8px}
+ body.senior #audioBar button{min-height:40px}
+ #whoBar{top:216px}
+ body.senior #whoBar{top:244px}
+ #goalBar{padding:8px 12px}
+ #caption{bottom:64px}
+ #caption .room{font-size:40px}
+ #touchHint{bottom:118px}
+}
+
+/* Dec 28 actual spinning Earth globe, worldwide areas */
+.locCard{width:min(980px,97vw);padding:20px 22px}
+.locCard .startLead{margin-bottom:10px}
+#continentChips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+#continentChips button{min-height:42px;padding:8px 14px;border-radius:999px;background:#f7ead2;color:#241407;border:1.5px solid rgba(36,20,7,.3);font-size:13px;font-weight:800;text-transform:none;letter-spacing:0}
+#continentChips button.on{background:#123528;color:#fff6e3;border-color:#f5b82e}
+body.senior #continentChips button{min-height:52px;font-size:15px;padding:10px 17px}
+#globeLayout{display:grid;grid-template-columns:minmax(320px,1.15fr) minmax(260px,.85fr);gap:16px;align-items:start}
+#globeWrap{position:relative;height:min(460px,58dvh);min-height:340px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#1d4d63 0,#0a2436 52%,#050d16 100%);border:2px solid #241407;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#globeWrap:active{cursor:grabbing}
+#globeCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#globeLabel{position:absolute;transform:translate(-50%,-130%);background:#c9341d;color:#fff;border:2px solid #fff6e3;border-radius:999px;padding:5px 12px;font:800 13px system-ui;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.45);z-index:3}
+#globeLabel:after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#c9341d;border-bottom:0}
+#globeHint{position:absolute;left:12px;bottom:12px;background:rgba(5,13,22,.78);color:#fff6e3;border-radius:999px;padding:7px 12px;font:700 12px system-ui;pointer-events:none;z-index:3}
+#globeBtns{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:4}
+#globeBtns button{min-height:44px;min-width:44px;padding:8px 13px;border-radius:999px;background:#fff6e3;color:#241407;border:1.5px solid #241407;font-size:14px;font-weight:800;text-transform:none;letter-spacing:0}
+body.senior #globeBtns button{min-height:54px;min-width:54px;font-size:16px}
+#locSide{min-width:0}
+#locSearch{margin-bottom:10px}
+#locSelected{background:#123528;color:#fff6e3;border-radius:16px;padding:13px 15px;margin-bottom:10px}
+#locSelected b{display:block;font:italic 400 24px/1.15 Georgia,serif}
+#locSelected span{display:block;margin-top:3px;font-size:13px;opacity:.88;line-height:1.45}
+#locList{grid-template-columns:1fr 1fr;max-height:238px;overflow-y:auto;padding-right:4px;margin-top:0}
+.locRow{min-height:52px;padding:9px 12px}
+#locNear{font-size:13.5px}
+@media(max-width:820px){
+ .locCard{padding:16px 14px}
+ #globeLayout{grid-template-columns:1fr;gap:12px}
+ #globeWrap{height:330px;min-height:330px}
+ #locList{grid-template-columns:1fr 1fr;max-height:190px}
+ #continentChips button{min-height:40px;padding:7px 11px;font-size:12px}
+ body.senior #continentChips button{min-height:50px;font-size:14px}
+}
+@media(max-width:460px){#locList{grid-template-columns:1fr}#globeWrap{height:300px;min-height:300px}}
+
+/* Dec 28 age transform figure, video scrubbed by slider */
+.startCard{width:min(820px,96vw)}
+#ageLayout{display:grid;grid-template-columns:minmax(230px,320px) 1fr;gap:20px;align-items:start}
+#ageStage{position:relative;border-radius:20px;overflow:hidden;background:#eceae6;border:2px solid rgba(36,20,7,.25);aspect-ratio:8/9}
+#ageVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;transform-origin:50% 100%;transition:opacity .35s}
+#ageVideo.fading{opacity:.25}
+#ageBadge{position:absolute;left:12px;bottom:12px;display:flex;align-items:baseline;gap:8px;background:rgba(18,53,40,.92);color:#fff6e3;border-radius:999px;padding:8px 16px}
+#ageBadge b{font:italic 400 30px/1 Georgia,serif}
+#ageBadge span{font:800 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#f5b82e}
+#ageGrid button{min-height:76px;justify-content:center}
+#ageControls{min-width:0}
+@media(max-width:820px){
+ #ageLayout{grid-template-columns:1fr;gap:12px}
+ #ageStage{aspect-ratio:auto;height:250px}
+ #ageVideo{object-position:center 12%}
+ #ageGrid button{min-height:64px}
+}
+@media(max-width:820px){#globeHint{top:10px;bottom:auto;left:10px}}
+
+/* Dec28 bowl visibility, portion, courier, earth credit */
+#builder.bowl .piece{transform:translateY(-34px)}
+#builder:is(.fruit-bowl,.lentil-bowl,.chilli-bowl) #bBowlFront{height:96px;background-size:100% 190px}
+#builder:is(.fruit-bowl,.lentil-bowl,.chilli-bowl) #bBowlBack{bottom:64px;height:104px;background-size:100% 190px}
+#builder.bowl #bBowlFront{height:92px}
+#earthCredit{position:absolute;left:10px;bottom:8px;z-index:3;font:10px system-ui;color:#fff9;text-shadow:0 1px 4px #000;pointer-events:none}
+#portionScale{position:absolute;left:18px;bottom:18px;z-index:6;width:104px;padding:8px;border-radius:16px;background:rgba(10,32,24,.72);border:1px solid #f6efdf33;color:#f6efdf;text-align:center;backdrop-filter:blur(6px)}
+#portionPlate{position:relative;width:72px;height:72px;margin:auto;border-radius:50%;background:radial-gradient(circle,#fff8ea 0 52%,#d9c8a8 54% 68%,#fff8ea 70%);box-shadow:0 8px 18px #0007}
+#portionFood{position:absolute;left:50%;top:50%;width:38px;height:38px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f5b82e,#b85c2e 62%,#6d3b1e);transition:width .4s,height .4s}
+#portionHand{position:absolute;right:-8px;bottom:-4px;font-size:24px;filter:drop-shadow(0 3px 4px #0008)}
+#portionScale b{display:block;font-size:12px;margin-top:6px}#portionScale span{font:700 12px monospace;color:#f5b82e}#portionScale small{display:block;opacity:.65;font-size:9px}
+#courierBox{text-align:left;border:1px solid #24140733;border-radius:16px;padding:12px;margin:10px 0;background:#fffaf0}
+#courierBox .courierBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#courierBox button{padding:11px 8px;border-radius:999px;border:1.5px solid #241407;background:#fff;font-weight:800;cursor:pointer}
+#courierBox button.on{background:#16713d;color:#fff;border-color:#16713d}
+#courierInfo{font:12px/1.55 system-ui;margin:6px 0}
+#courierTrack{display:flex;align-items:center;gap:5px;font:700 9px system-ui;text-align:center;margin:10px 0}
+#courierTrack span{flex:1;padding:6px 2px;border-radius:999px;background:#24140714}#courierTrack span.on{background:#16713d;color:#fff}#courierTrack i{flex:.35;height:2px;background:#24140744}
+@media(max-width:820px){#builder:is(.fruit-bowl,.lentil-bowl,.chilli-bowl) #bBowlFront{height:78px;background-size:100% 160px}#builder.bowl #bBowlFront{height:76px}#builder.bowl .piece{transform:translateY(-28px)}#portionScale{left:8px;bottom:8px;width:86px;padding:6px}#portionPlate{width:56px;height:56px}}
+
+#copyUberChecklist{width:100%;padding:13px!important;background:#fff!important;color:#111!important;border:2px solid #111!important;font-size:15px;margin:10px 0 0}#buyUber{width:100%;padding:16px!important;background:#000!important;color:#fff!important;font-size:17px;margin:10px 0}
+#handoffSummary{font:12px/1.6 system-ui;background:#fff;border:1px dashed #24140755;border-radius:12px;padding:10px;margin-top:8px}
+/* Top-view wooden plate, all bowl dishes; overlap fixes */
+#builder.bowl #bBowlFront{display:none!important}
+#builder.bowl #bBowlBack{bottom:6px;height:min(430px,52dvh);background:var(--plateImg,none) center/contain no-repeat;border-radius:50%;box-shadow:none;filter:drop-shadow(0 30px 34px rgba(0,0,0,.5))}
+#builder.bowl .piece{transform:translateY(-86px)}
+#bProof{top:136px;z-index:9}
+#bBill{top:148px}
+@media(max-width:820px){#bProof{top:154px}#builder.bowl #bBowlBack{height:min(330px,44dvh);bottom:2px}#builder.bowl .piece{transform:translateY(-64px)}}
+#caption{left:16px;right:auto;max-width:min(46vw,520px);z-index:5}
+#caption .room{font-size:clamp(34px,4.6vw,58px);line-height:.95;overflow-wrap:anywhere}
+#goalBar{top:auto!important;bottom:18px;right:18px;left:auto;z-index:8}
+#goalBar:not(.collapsed){bottom:18px}
+@media(max-width:820px){#caption{max-width:62vw}#caption .room{font-size:36px}#goalBar{bottom:calc(12px + env(safe-area-inset-bottom));right:10px}}
+
+/* Dec28 regional menus: toast clear of dish title, plate ingredients centered and bigger */
+body.builder-open #guideCaption{top:auto!important;bottom:calc(196px + env(safe-area-inset-bottom))!important;left:50%;max-width:min(430px,88vw);padding:7px 13px;font-size:12px;line-height:1.3}
+#builder.bowl .piece img{width:100%;object-fit:contain}
+@media(max-width:820px){body.builder-open #guideCaption{bottom:calc(104px + env(safe-area-inset-bottom))!important;max-width:92vw}}
+
+/* Dec28 parfait: birds-eye layers. Yogurt bottom ring visible,
+   granola then fruit stacked centred and bigger on top. */
+#builder.parfait .parfaitLayer{aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 14px 22px rgba(0,0,0,.34),inset 0 0 0 3px rgba(255,250,238,.28)}
+#builder.parfait .parfaitLayer img{width:100%;height:100%;object-fit:cover;filter:none}
+#builder.parfait .layer-yogurt-sauce img{transform:scale(1.45)}
+#builder.parfait .layer-strawberries{overflow:visible;box-shadow:none}
+#builder.parfait .layer-strawberries img{object-fit:contain;filter:drop-shadow(0 8px 9px rgba(0,0,0,.36))}
+#builder.parfait .layer-grapes{overflow:visible;box-shadow:none}
+#builder.parfait .layer-grapes img{object-fit:contain;filter:drop-shadow(0 8px 9px rgba(0,0,0,.36))}
+#builder.parfait .parfaitLayer img{animation:none!important;opacity:1!important}
+

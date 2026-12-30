@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171008">
+<title>Last Call Pantry</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/app.css?v=map3d2"><link rel="stylesheet" href="assets/app2.css?v=boardwalkclassic2"><link rel="stylesheet" href="assets/goal.css?v=goal-lang2"><link rel="stylesheet" href="assets/impact.css?v=finalaudit1"></head><body>
+<div id="gl"></div><div id="galleryFallback" hidden aria-label="Dish cards"></div><div id="vig"></div><div id="grain"></div>
+<header class="ui"><h1>Last Call Pantry <small>FREE FOOD, CHECKED</small></h1>
+<div><button id="listBtn">List</button> <button id="bagBtn">Claimed <span id="bagN">0</span></button></div></header>
+<nav id="filters" class="ui" aria-label="Health needs"><button id="moreNeedsBtn" type="button"><b>+ More needs</b></button></nav><div id="filterCount" class="ui" aria-live="polite"><strong>Free closing-time food in York Region, only if it fits your health needs.</strong><span>Markham sample drops for this demo &middot; pick a need above &middot; all 8 dishes shown</span></div>
+<div id="impactBar" class="ui" aria-label="Free food tonight"><button id="freeTonight" type="button"><b>Free food tonight near you</b><span id="freeTonightSub">Closest safe meals first</span></button><button id="howFreeBtn" type="button">How is this free?</button></div>
+<section id="howFree" role="dialog" aria-label="How is this free"><div class="sheetCard impactCard"><button class="sheetClose" data-close="howFree" type="button">Back</button><p class="k">No card. No catch hidden.</p><h2>How is this free?</h2><ol class="howSteps"><li><b>Shop has surplus at closing.</b><span>Good food left tonight would be wasted.</span></li><li><b>Shop posts proof.</b><span>Tray photo, label photo, posted time, expiry countdown, portions left.</span></li><li><b>You claim a portion.</b><span>Claim reserves it, portions left goes down, you get QR + PIN.</span></li><li><b>Pick up before expiry.</b><span>Show QR/PIN. If food does not match photo/label, do not take it.</span></li></ol><p class="proofBanner"><b>Normal price crossed out, $0 tonight.</b><span>Free because it is closing surplus, not because it is unsafe. Unknown ingredient or passed expiry = blocked. This demo uses sample drops, not real inventory yet. Real pilot: shop confirms every post before anyone can claim.</span></p></div></section>
+<section id="moreNeeds" role="dialog" aria-label="More health needs"><div class="sheetCard impactCard"><button class="sheetClose" data-close="moreNeeds" type="button">Back</button><h2>More needs</h2><p class="startLead">Tap pictures. Unsafe dishes go dark. Unknown ingredient means not safe.</p><div id="moreNeedsGrid"></div><p class="startFine">Sample checks only. Always check ingredients. Not medical advice.</p></div></section>
+<section id="hungerView" role="dialog" aria-label="Free food tonight near you"><div class="sheetCard impactCard hungerCard"><button class="sheetClose" data-close="hungerView" type="button">Back</button><p class="k">Free tonight · sample drops</p><h2>Free food tonight near you</h2><p class="startLead">Closest safe meals first. Price, portions left and walk time before you claim.</p><div class="proofBanner"><b>From a closing tray, not a mystery bag.</b><span>Shop posts tray + label photo and time &rarr; you claim &rarr; portion is reserved &rarr; show QR/PIN at pickup. Sample demo drops, not real inventory yet.</span><button type="button" class="howFreeInline">How is this free?</button></div><div id="hungerList"></div><div id="hungerEmpty"></div></div></section>
+<div id="caption" class="ui"><p id="roomMeta">Room 01 · closing trays</p><div class="room" id="roomName">Bakery</div></div>
+<div id="touchHint">Swipe to walk &middot; tap a dish, tap again to open</div><div id="hint" class="ui">Hold W to walk forward · S back<br>A / D look left and right<br>Click a box to step closer, click again to open</div><aside id="goalBar" class="collapsed" aria-label="Your health goal">
+<div class="goalHead"><button id="goalToggle" type="button" aria-expanded="false">Your goal <span aria-hidden="true">+</span></button><span id="goalState">Inside goal</span></div>
+<div class="goalPresets" role="group" aria-label="Goal presets">
+<button type="button" data-goal="balanced">Balanced</button><button type="button" data-goal="lowsugar">Low sugar</button><button type="button" data-goal="lowsod">Low sodium</button><button type="button" data-goal="strict">Strict</button>
+</div>
+<div class="goalSlider">
+<div class="glab"><span>Sugar limit</span><output id="gSugarN">0g used <small>/ 25g</small></output></div>
+<input id="goalSugar" type="range" min="5" max="40" step="1" value="25" aria-label="Sugar limit in grams">
+<div class="goalScale"><span>5g</span><span>40g</span></div>
+<div class="gbar" id="gSugarB"><i></i></div>
+</div>
+<div class="goalSlider">
+<div class="glab"><span>Sodium limit</span><output id="gSodN">0mg used <small>/ 1000mg</small></output></div>
+<input id="goalSod" type="range" min="300" max="1500" step="50" value="1000" aria-label="Sodium limit in milligrams">
+<div class="goalScale"><span>300mg</span><span>1500mg</span></div>
+<div class="gbar" id="gSodB"><i></i></div>
+</div>
+<div id="goalSeniorNote">Big buttons only. No sliders in Senior mode.</div><div id="goalMsg">Drag a slider. Ingredients stop before they push you over.</div>
+</aside>
+<div id="audioBar" aria-label="Sound controls"><button id="soundBtn" type="button" aria-pressed="false">♪ Jazz off</button><button id="voiceBtn" type="button" aria-pressed="false">Voice off</button></div>
+<div id="whoBar" aria-label="Quick controls">
+<button id="langBtn" type="button" aria-haspopup="dialog" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span id="langName">EN</span></button>
+<button id="worldBtn" type="button" aria-haspopup="dialog" title="Your area"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M4 9c3-2 6 1 9-1s5 1 7 0M4 16c3 2 6-1 9 1s5-1 7 0M12 3v18"/></svg><span id="worldName">York</span></button>
+<button id="profileBtn" type="button" title="Age and needs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-4 3.6-6 7-6s6 2 7 6"/></svg><span id="profileName">Age</span></button>
+<div id="whoActions"><button id="mapBtn" type="button">Map</button><button id="helpBtn" type="button">? Help</button><button id="communityBtn" type="button">Pilot</button></div>
+<p id="whoNote" hidden></p>
+</div>
+<section id="startSheet" role="dialog" aria-label="Who is this for"><div class="sheetCard startCard">
+<p class="k">Last Call Pantry · free closing-time food, checked</p>
+<h2>Who is this for?</h2>
+<p class="startLead">Slide the age. Watch them grow. This sets portion, calorie aim and which nutrients we surface first.</p>
+<div id="ageLayout">
+<div id="ageStage" aria-hidden="true">
+<video id="ageVideo" poster="assets/age-male-poster.webp" muted playsinline preload="auto" disablepictureinpicture></video>
+<div id="ageBadge"><b id="ageBadgeN">35</b><span id="ageBadgeWord">Adult</span></div>
+</div>
+<div id="ageControls">
+<div id="ageGrid" role="group" aria-label="Age">
+<button type="button" data-age="8"><b>Child</b><span>4 to 12</span></button>
+<button type="button" data-age="16"><b>Teen</b><span>13 to 18</span></button>
+<button type="button" data-age="35"><b>Adult</b><span>19 to 64</span></button>
+<button type="button" data-age="72"><b>Senior</b><span>65 plus</span></button>
+</div>
+<label id="ageSliderWrap"><span>Age <b id="ageOut">35</b></span><input id="ageRange" type="range" min="4" max="90" step="1" value="35" aria-label="Age in years"><small>Young</small><small>Old</small></label>
+<p class="startQ">Calorie needs differ. Optional:</p>
+<div id="sexGrid" role="group" aria-label="Sex for calorie aim">
+<button type="button" data-sex="female">Female</button>
+<button type="button" data-sex="male">Male</button>
+<button type="button" data-sex="na">Prefer not say</button>
+</div>
+<p id="calNote" aria-live="polite"></p>
+<button id="startBtn" type="button">Start</button>
+<p class="startFine">Rough daily aim only, not medical advice. Sample drops for this demo.</p>
+</div>
+</div>
+</div></section>
+<section id="locSheet" role="dialog" aria-label="Your area"><div class="sheetCard locCard">
+<button class="sheetClose" data-close="locSheet" type="button">Back</button>
+<h2>Where are you?</h2>
+<p class="startLead">Spin the Earth. Drag to turn it, tap your part of the world. Coarse area only, no exact location, no tracking.</p>
+<div id="continentChips" role="group" aria-label="Continent">
+<button type="button" data-continent="">World</button><button type="button" data-continent="North America">North America</button><button type="button" data-continent="South America">South America</button><button type="button" data-continent="Europe">Europe</button><button type="button" data-continent="Africa">Africa</button><button type="button" data-continent="Asia">Asia</button><button type="button" data-continent="Oceania">Oceania</button>
+</div>
+<div id="globeLayout">
+<div id="globeWrap" aria-label="Interactive Earth globe. Drag to spin, tap to pinpoint your area.">
+<canvas id="globeCanvas"></canvas>
+<div id="globeLabel" aria-hidden="true"></div>
+<div id="globeHint">Drag to spin · tap to pinpoint</div><div id="earthCredit">Earth imagery: NASA Earth Observatory, Blue Marble Next Generation</div>
+<div id="globeBtns"><button id="globeSpin" type="button" aria-pressed="true">Pause spin</button><button id="globeZoomOut" type="button" aria-label="Zoom out">−</button><button id="globeZoomIn" type="button" aria-label="Zoom in">+</button></div>
+</div>
+<div id="locSide">
+<input id="locSearch" type="search" placeholder="Search Tokyo, Paris, Lagos, Sydney..." aria-label="Search city or country">
+<div id="locSelected" aria-live="polite"></div>
+<div id="locList"></div>
+<p id="locNear" aria-live="polite"></p>
+<button id="locUse" type="button">Use this area</button>
+<p class="startFine">Sample areas and sample shops. Local shops would post their own equivalent surplus.</p>
+</div>
+</div>
+</div></section>
+<section id="langSheet" role="dialog" aria-label="Language"><div class="sheetCard">
+<button class="sheetClose" data-close="langSheet" type="button">Back</button>
+<h2 id="langTitle">Language</h2><div id="langGrid"></div></div></section>
+<section id="mapView" role="dialog" aria-label="Map"><div class="sheetCard mapSheet">
+<button class="sheetClose" data-close="mapView" type="button">Back</button>
+<p class="k" id="mapSample">Real streets, sample pins. Tap where you are, coarse area only. No exact location or GPS stored.</p>
+<h2 id="mapTitle">Closest pickup near your area</h2>
+<div id="mapCanvas" aria-label="Real street map with sample pickup pins">
+<div id="mapTilt"><div id="realMap" aria-label="Interactive street map"><div id="tileLayer"></div><svg id="routeSvg" aria-hidden="true"><line id="routeCase"/><line id="routeLine"/></svg><div id="mapMarkers"></div></div></div>
+<div id="mapTools"><button type="button" id="mapZoomIn" aria-label="Zoom in">+</button><button type="button" id="mapZoomOut" aria-label="Zoom out">−</button><button type="button" id="mapReset" aria-label="Reset map">⌂</button><button type="button" id="mapLayers" aria-label="Toggle satellite">▦</button></div>
+<div id="mapRoute" aria-live="polite">Tap the map where you are. Coarse area only, no GPS stored.</div>
+<div id="mapCredit"><span id="mapAttribution">© OpenStreetMap contributors · OpenFreeMap</span> · sample pins</div>
+<svg viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
+<rect width="800" height="420" fill="#e8e0c8"/>
+<path d="M0 110 C220 90 420 140 800 80" stroke="#fff" stroke-width="34" fill="none"/>
+<path d="M0 300 C260 270 520 330 800 280" stroke="#fff" stroke-width="28" fill="none"/>
+<path d="M180 0 C210 150 170 300 230 420" stroke="#fff" stroke-width="30" fill="none"/>
+<path d="M520 0 C500 140 560 300 530 420" stroke="#fff" stroke-width="26" fill="none"/>
+<path d="M0 110 C220 90 420 140 800 80M0 300 C260 270 520 330 800 280M180 0 C210 150 170 300 230 420M520 0 C500 140 560 300 530 420" stroke="#c9b98f" stroke-width="2" stroke-dasharray="12 10" fill="none"/>
+<rect x="585" y="120" width="150" height="95" rx="14" fill="#b9d2a8"/>
+<rect x="40" y="330" width="120" height="62" rx="12" fill="#b9d2a8"/>
+</svg>
+<div id="schoolPin"><span>Your area</span></div>
+<div id="mapPins"></div>
+</div>
+<div id="mapList"></div>
+</div></section>
+<section id="helpView" role="dialog" aria-label="Help"><div class="sheetCard helpCard">
+<button class="sheetClose" data-close="helpView" type="button">Back</button>
+<h2 id="helpTitle">Help, I am stuck</h2>
+<p id="helpIntro">Tap a question. Simple answers, no medical advice.</p>
+<div id="helpChips"></div>
+<div id="helpAnswer" aria-live="polite"></div>
+<form id="helpForm"><input id="helpInput" type="text" autocomplete="off" placeholder="Type a question"><button id="helpSend" type="submit">Send</button></form>
+<button id="restartGuide" type="button">Restart guide</button>
+</div></section>
+<div id="coach" role="dialog" aria-label="Guide"><img id="coachImg" src="assets/burger.webp" alt="">
+<div><b id="coachStep"></b><h3 id="coachTitle"></h3><p id="coachText"></p>
+<div id="coachBtns"><button id="coachSkip" type="button">Skip</button><button id="coachNext" type="button">Next</button></div></div></div>
+<section id="proofView" role="dialog" aria-label="Safe proof"><div class="sheetCard proofCard">
+<button class="sheetClose" data-close="proofView" type="button">Back</button>
+<div id="proofBadge"></div>
+<div id="proofTop"><img id="proofImg" alt=""><div><h2 id="proofName"></h2><p id="proofShop"></p><p id="proofPickup"></p></div></div>
+<div id="proofRows"></div>
+<p id="proofNote"></p>
+</div></section>
+<section id="community" aria-label="Community pilot"><div id="communityCard">
+<button id="communityClose" type="button">Back to hall</button>
+<p class="k">York Region pilot idea &middot; no partners claimed yet</p>
+<h2>One triangle, close to home.</h2>
+<p class="communityLead">York Region, which includes Markham: 22.1% of households faced food insecurity in 2024. York Region Public Health.</p>
+<div id="pilotTriangle" aria-label="Pilot triangle">
+<div class="pilotNode"><b>Bakery + cafe</b><span>Closing trays posted, ingredients known</span></div>
+<div class="pilotArrow" aria-hidden="true">&#8594;</div>
+<div class="pilotNode"><b>Library / school</b><span>Trusted pickup point, students and families</span></div>
+<div class="pilotArrow" aria-hidden="true">&#8594;</div>
+<div class="pilotNode"><b>Community fridge + seniors centre</b><span>Safe matches held for pickup, no guessing</span></div>
+</div>
+<p class="communityPath">What do you need &rarr; safe dishes stay lit &rarr; drag and plop &rarr; Finish for a pickup pass.</p>
+<div id="impactCounter"><b>Sample pilot counter</b><span>128 safe meals rescued</span><span>41 nutrient-gap foods redirected</span><span>0 unsafe matches shown</span><small>Sample numbers for this demo, not real results.</small></div>
+<p class="communityNote">Health Canada flags low fibre, calcium and iron intake in many youth. Badges here surface dishes containing those nutrients. They do not fix a deficiency and this is not medical advice.</p>
+</div></section>
+<div id="guideCaption" aria-live="polite"></div><div id="tip"></div>
+<section id="list" aria-label="All dishes"><div id="listHead"><div><h2>All dishes</h2><p>Safe dishes first · gap badges show what each dish helps fill · sample drops</p></div><button id="listBack" type="button"><span aria-hidden="true">←</span> Back to hall</button></div><div class="grid" id="grid"></div></section>
+<section id="sheet"><div class="photo"><img id="sImg" alt=""></div><div class="info">
+<button id="close" style="float:right">Back to hall</button>
+<div class="k" id="sShop"></div><h2 id="sName"></h2><span class="tag" id="sTag"></span>
+<p id="sWhy"></p>
+<p class="k">Sugar <span id="sSugar"></span></p><div class="meter"><i id="mSugar"></i></div><p id="cubes"></p>
+<p class="k">Sodium <span id="sSod"></span></p><div class="meter sod"><i id="mSod"></i></div><p id="spoons"></p>
+<p class="k" id="sMeta"></p>
+<button id="claim">Claim this box</button>
+<div id="pass"><canvas id="qr" width="25" height="25"></canvas><p class="k" id="pin"></p><p>Show at pickup. Photo on this page is the shop tray photo, taken at closing. If it does not match, do not take it and tap report in the shop.</p></div>
+<p class="k">Example tray. Rules decide safety, not AI guesses. Unknown allergen means excluded.</p>
+</div></section>
+<section id="builder">
+<div id="bHead"><h1>Last Call Pantry <small id="bMode">BUILD YOUR BOX</small></h1><nav id="bFilters" aria-label="Health needs"></nav><span class="builderActions"><button id="shopBtn" type="button">Shop ticket</button><button id="bBack" type="button"><span aria-hidden="true">←</span> Back</button></span></div>
+<div id="bSteps" aria-label="Box builder steps"><div class="bstep" id="step1"><i>1</i><span>Watch it build</span></div><div class="bstep" id="step2"><i>2</i><span>Add, remove, swap</span></div><div class="bstep" id="step3"><i>3</i><span>Close lid, get pass</span></div></div><div id="bGuide" aria-live="polite"><b>Step 1:</b> watch each ingredient drop in.</div><div id="bCopy"><div class="k" id="bShop"></div><h2 id="bDish">Your box</h2><p id="bSub">Tap a layer below and it drops in. The receipt adds it up as you go.</p><div id="bLast"><b>How it works</b><br>Tap a layer below to drop it on. Tap anything in the stack to take it off.</div></div>
+<button id="bProof" type="button"></button><div id="bStage"><div id="bDisc"></div><div id="bRuler"><span id="bCm">0 cm</span></div><div id="bRulerW"><span id="bCmW">0 cm wide</span></div><div id="portionScale" aria-label="Portion size"><div id="portionPlate"><i id="portionFood"></i><span id="portionHand" aria-hidden="true">✋</span></div><b id="portionLabel">Regular portion</b><span id="portionWeight">0 g</span><small>plate + hand scale</small></div>
+<div id="bMixBack" aria-hidden="true"></div><div id="bFlatBase" aria-hidden="true"></div><div id="bRollBase" aria-hidden="true"></div><div id="bBowlBack" aria-hidden="true"></div><div id="bStack"></div><div id="bBowlFront" aria-hidden="true"><span id="bBowlName"></span></div><div id="bRollFront" aria-hidden="true"><span id="bRollName"></span></div><div id="bWrapHalves" aria-hidden="true"></div><div id="bRollEndL" aria-hidden="true"></div><div id="bRollEndR" aria-hidden="true"></div><div id="bFlatFront" aria-hidden="true"><span id="bFlatName"></span></div><div id="bMixFront" aria-hidden="true"><span id="bMixName"></span></div><div id="bMuffinResult" aria-hidden="true"></div><div id="bMixSpoon" aria-hidden="true"><i></i></div><div id="bLid"><div class="bob"><img src="assets/ingredients/bun-top.webp" alt=""></div></div><div id="bBox"></div></div>
+<aside id="bBill"><div id="bBillIn"><h3 id="bBillTitle">Last Call <em>Pantry</em></h3><div class="k" style="text-align:center" id="bMeta">Free · pickup pass</div><div class="inside">Bottom layer first · tap Remove to take one out</div>
+<ul id="bLines"></ul>
+<div class="bstat"><span>Sugar</span><b id="bSugar">0g</b></div>
+<div class="bstat" style="display:none"><span>That is</span><b id="bCubes">0 cubes</b></div>
+<div class="bstat"><span>Sodium</span><b id="bSod">0mg</b></div>
+<button id="bProofReceipt" type="button"></button><div id="bGap">Gap filled: pick ingredients</div>
+<div class="bstat" style="display:none"><span>Of one day sodium limit</span><b id="bDay">0%</b></div>
+<div class="bstat"><span id="bHLabel">Height</span><b id="bH">0 cm</b></div><div class="bstat"><span>Portion weight</span><b id="bWeight">0 g</b></div><div class="bstat"><span>Portion size</span><b id="bPortion">Regular</b></div>
+<div class="bstat total"><span>Total</span><b id="bTotal">FREE</b></div>
+<div id="bLimit" style="display:none;margin-top:10px;background:#c9341d;color:#fff;border-radius:12px;padding:10px;font:700 11px/1.45 system-ui"></div>
+</div><div id="bActions"><button id="crown">Finish</button><button id="bReset">Start over</button></div></aside>
+<div id="bTrayLabel">Ingredient tray · drag onto the dish, or tap</div><div id="bTray"><div id="bTrayIn"></div><p id="bNote">Drag onto the dish, or tap · tap the stack to remove</p></div>
+<div id="bDots" aria-hidden="true"></div><div id="bFocus"><img id="bFocusImg" alt=""><div class="txt"><div class="step" id="bFocusStep"></div><h3 id="bFocusTitle"></h3><p id="bFocusTxt"></p></div><div class="btns"><button id="bFocusMain"></button><button id="bFocusAlt"></button></div></div>
+</section>
+<div id="shopView" style="position:fixed;inset:0;z-index:21;display:none;place-items:center;background:#120b05cc;backdrop-filter:blur(7px)">
+<div style="background:#fff6e3;color:#241407;border-radius:24px;padding:28px;width:min(460px,92vw);box-shadow:0 30px 60px #000a">
+<div class="k">Shop screen · what the shop sees</div><h2 style="font:italic 400 38px Georgia;margin:6px 0" id="shopTitle">No order yet</h2>
+<div id="shopBody" style="font:13px/1.6 system-ui"></div>
+<button id="shopClose" style="margin-top:16px;width:100%;background:#241407;color:#fff6e3;border:0;padding:14px;border-radius:999px">Close shop view</button>
+</div></div>
+<div id="bVeil"><div id="bCard"><div class="k">Pickup pass</div><h2>It is yours.</h2>
+<canvas id="bQr" width="25" height="25"></canvas><p class="k" id="bPin"></p><p id="bCardTxt"></p><div id="courierBox"><b>How do you want it?</b><div class="courierBtns"><button type="button" id="pickupFree" class="on">Pickup · FREE</button><button type="button" id="courierDemo">Uber Courier · demo estimate</button></div><p id="courierInfo">Pickup is free. Show your PIN at the shop.</p><div id="courierTrack" hidden><span class="on">Shop packs</span><i></i><span>Courier picks up</span><i></i><span>On the way</span><i></i><span>Delivered</span></div><div id="handoffSummary"></div><button type="button" id="copyUberChecklist">Copy customization checklist</button><button type="button" id="buyUber">Buy on Uber · demo</button><small id="uberNote">Demo handoff only. Uber cart and customization cannot be preset here. No booking or payment made. Check ingredients in Uber before buying.</small></div>
+<div id="bTicket" style="display:none;text-align:left;border-top:1px dashed #24140766;border-bottom:1px dashed #24140766;padding:10px 2px;margin:12px 0;font:12px/1.7 monospace"></div>
+<button id="bPay" style="display:none;width:100%;background:#16713d;color:#fff;border:0;padding:15px;border-radius:999px;font-weight:700;margin-bottom:10px">Pay demo total</button>
+<p id="bPayNote" style="display:none;font:11px/1.5 system-ui;opacity:.72;margin:0 0 10px">Demo pay step only. No card is asked for, no money moves, and no real burger chain receives this order.</p>
+<div id="bActions"><button id="bAgain" style="flex:1;background:#16713d;color:#fff;border:0;padding:14px;border-radius:999px">Build another</button>
+<button id="bCloseCard">Back</button></div></div></div>
+<script src="assets/qrcode.min.js?v=finalaudit1"></script><script type="module" src="assets/boot.js?v=finalaudit1"></script></body></html>
+ 
