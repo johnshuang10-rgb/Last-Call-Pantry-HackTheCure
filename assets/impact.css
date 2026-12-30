@@ -872,3 +872,14 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
 #cancelClaim{margin-top:10px;min-height:44px;padding:9px 16px;border-radius:999px;border:2px solid #16713d;background:#fff;color:#14532d;font:800 14px system-ui;cursor:pointer}
 .mentorTop{margin-top:10px}
 @media(max-width:820px){#impactBar #freeTonight b{font-size:11.5px!important}#impactBar #freeTonight span{font-size:10px!important}}
+
+/* better1: three-stamp match + blocked receipt + evidence table */
+.matchPassportHead{margin:10px 0;padding:12px 14px;border:2px solid #16713d;border-radius:14px;background:#fff6e3;color:#241407}
+.matchPassportHead b{font:900 16px system-ui}
+.matchPassportHead span{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.matchPassportHead i,.matchPassport i{font:800 12px system-ui;font-style:normal;background:#16713d;color:#fff;border-radius:999px;padding:5px 9px}
+.matchPassportHead small{font:600 13px/1.45 system-ui}
+.matchPassport{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.blockedReceipt{margin:10px 0;padding:12px 14px;border:2px dashed #8a3324;border-radius:14px;background:#fdf0ec;color:#4a1f16;font:600 14px/1.5 system-ui}
+.evidenceTable span{border-top:1px solid #d8c9a3;padding-top:8px}
+@media(max-width:820px){.matchPassport i{font-size:11px;padding:4px 7px}}
