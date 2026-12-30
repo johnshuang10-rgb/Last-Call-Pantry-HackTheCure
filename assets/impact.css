@@ -595,3 +595,31 @@ body.builder-open #goalBar{z-index:90!important;pointer-events:auto}
 #surveyCopy{min-height:48px;border:0;border-radius:12px;background:#16713d;color:#fff;padding:10px 16px;font:800 14px system-ui;cursor:pointer}
 #surveyN{font:700 13px system-ui;opacity:.8}
 @media(max-width:700px){.trialBtns{grid-template-columns:1fr}.trialRow{flex-direction:column;gap:2px}}
+
+/* Dec30 mobile declutter: one layer at a time, nothing covering sheets */
+body:has(#startSheet.open) #goalBar,body:has(#helpView.open) #goalBar,body:has(#hungerView.open) #goalBar,body:has(#howFree.open) #goalBar,body:has(#proofView.open) #goalBar,body:has(#mapView.open) #goalBar,body:has(#moreNeeds.open) #goalBar,body:has(#langSheet.open) #goalBar,body:has(#locSheet.open) #goalBar,body:has(#community.open) #goalBar,body:has(#shopView.open) #goalBar,body:has(#sheet.open) #goalBar{display:none!important}
+body:has(#coach.open) #guideCaption{display:none!important}
+@media(max-width:820px){
+ #audioBar{display:none!important}
+ #caption{display:none!important}
+ #hint{display:none!important}
+ #guideCaption{display:none!important}
+ #coach{left:10px!important;right:10px!important;width:auto!important;max-width:none!important;bottom:calc(70px + env(safe-area-inset-bottom))!important}
+ body:has(#coach.open) #impactBar{display:none!important}
+ body:has(#coach.open) #goalBar{display:none!important}
+ #galleryFallback{inset:196px 10px 72px 70px!important}
+ .fallbackCard{grid-template-columns:56px minmax(0,1fr)!important;min-height:0!important;padding:8px!important;gap:8px!important}
+ .fallbackCard img{width:56px!important;height:56px!important}
+ .fallbackCard b{font-size:13.5px!important;line-height:1.2!important}
+ .fallbackCard small{font-size:11px!important;line-height:1.3!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .fallbackCard .safeBadge{font-size:10.5px!important;padding:2px 7px!important}
+ #builder #bMeta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #builder #bGuide{display:none!important}
+ .sheetCard{max-height:calc(100dvh - 24px)!important}
+}
+@media(max-width:820px){
+ #coach{transform:none!important}
+ .fallbackCard{overflow:hidden!important;align-items:start!important}
+ .fallbackCard small{max-height:34px!important}
+ #galleryFallback{gap:8px!important}
+}
