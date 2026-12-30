@@ -1,8 +1,8 @@
 # Last Call Pantry evidence without a real partner
 Prepared Dec 30, 2026. Status: ready to run. No results are claimed yet.
 
-## Best choice
-Run the 5-person user test first, then the timed shop simulation in the product, then mentor validation. Use the survey only if time remains. A small observed test is stronger evidence than a larger opinion survey because judges can see whether a senior, parent, student, newcomer, and shop-style user can finish the real task.
+## Chosen route, Dec 30 2026
+Johnson chose not to run the 5-person user test or mentor validation. Chosen evidence route: timed shop simulation trials in the product plus the anonymous survey ready to share. No user, mentor, or partner results are claimed. The user test script and mentor questions below stay as unused backup only.
 
 ## 1. Five-person user test script
 Recruit five people if possible: one senior or older adult, one parent, one student, one newcomer or multilingual user, and one person who manages a health restriction. Do not record names, exact addresses, medical details, or faces without permission. Use labels P1 to P5.
@@ -40,8 +40,7 @@ Success gates set before testing: at least 4 of 5 find a safe meal without help,
 Summary to fill after: __/5 found safe meal, median __ seconds, __/5 explained why safe, top fix made: __. Do not publish a quote without permission.
 
 ## 2. Timed shop simulation
-Product flow: How is this free, then Try it: the 30-second shop post.
-Run three trials and record the timer shown by the product. Trial A: known ingredients, staff allergen check on, sealed on, pickup before closing. Expected POST READY. Trial B: one ingredient unknown. Expected BLOCKED. Trial C: passed expiry. Expected BLOCKED.
+Product flow: How is this free, then Timed safety trials. Tap Trial A, B, or C, then add the tray photo and tick the allergen check. The product records seconds and verdict on that device and shows the count in the Pilot sheet. Trial A: known and sealed, expected POST READY. Trial B: one ingredient unknown, expected BLOCKED. Trial C: passed expiry, expected BLOCKED. Extra blocks already live: no photo, unsealed or unsafe temperature, zero portions, allergen check missing.
 Record: trial, seconds, verdict, portions, what slowed the post. Target median under 60 seconds, with 30 seconds as the design goal. This is a simulation, not a merchant result.
 
 | Trial | Seconds | Verdict | Slowest step | Fix |
@@ -84,4 +83,4 @@ Survey gates: report n, who answered in broad groups only, and percentages with 
 - Measured avoided: for each claimed box, avoided sugar equals blocked or original choice sugar minus chosen meal sugar. Avoided sodium equals original sodium minus chosen sodium. Report only counted pilot boxes, with the comparison named. Do not turn one meal into a disease outcome.
 
 ## Honest score use
-Before any test is run, this pack is preparation, not proof. After five observed users, three timed shop trials, and one mentor reply, Evidence and feasibility can credibly move toward 22 to 23 of 25. Without those completed records, keep the lower score.
+Before trials are recorded and survey answers exist, this pack is preparation, not proof. Three recorded safety trials with matching verdicts plus counted survey answers can credibly move Evidence and feasibility toward 22 of 25. Without a real partner or pilot, 23 plus stays out of reach honestly.
