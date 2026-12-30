@@ -864,3 +864,11 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
 /* mentor2: what's inside sheet */
 #sInside{margin:12px 0;padding:12px 14px;border:2px solid #16713d;border-radius:14px;background:#e7f5ea;color:#17351f;font:600 14px/1.5 system-ui}
 #sCustomize{width:100%;background:#fff6e3;color:#241407;border:2px solid #16713d;border-radius:999px;padding:12px;font:800 14px system-ui;cursor:pointer;margin-top:4px}
+
+/* Mentor polish Dec30: bottom pill text never clipped */
+#impactBar{width:min(700px,94vw)!important}
+#impactBar #freeTonight{overflow:hidden}
+#impactBar #freeTonight b{font-size:13px!important}
+#cancelClaim{margin-top:10px;min-height:44px;padding:9px 16px;border-radius:999px;border:2px solid #16713d;background:#fff;color:#14532d;font:800 14px system-ui;cursor:pointer}
+.mentorTop{margin-top:10px}
+@media(max-width:820px){#impactBar #freeTonight b{font-size:11.5px!important}#impactBar #freeTonight span{font-size:10px!important}}
