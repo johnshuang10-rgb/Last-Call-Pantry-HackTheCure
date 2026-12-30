@@ -622,7 +622,7 @@ $('goalSod').oninput=e=>setGoal({label:'Custom',sugar:goal.sugar,sod:+e.target.v
 syncGoalUI(0,0);
 function setGuide(html){$('bGuide').innerHTML=html;}
 function setStep(n){[1,2,3].forEach(i=>{const el=$('step'+i);el.classList.toggle('on',i===n);el.classList.toggle('done',i<n);});}
-const PIECE_H=38,MAXP=12;const RISE={'bun-bottom':80,'beef-patty':84,'burger-cheese':50,'burger-lettuce':80,'burger-tomato':58,'burger-onion':72,'burger-pickles':58,'burger-sauce':62};const PW={'bun-bottom':292,'beef-patty':296,'burger-cheese':310,'burger-lettuce':302,'burger-tomato':278,'burger-onion':272,'burger-pickles':268,'burger-sauce':304};
+const PIECE_H=30,MAXP=12;const RISE={'bun-bottom':54,'beef-patty':50,'burger-cheese':24,'burger-lettuce':36,'burger-tomato':32,'burger-onion':28,'burger-pickles':26,'burger-sauce':28};const PW={'bun-bottom':292,'beef-patty':296,'burger-cheese':310,'burger-lettuce':302,'burger-tomato':278,'burger-onion':272,'burger-pickles':268,'burger-sauce':304};
 function recipe(){return (RECIPES[cur.name]||[]).map(id=>ING[id]);}
 const BOWL_DISHES=new Set(['Fruit Bowl','Red Split Lentil Dahl Bowl','Mediterranean-Spiced Chicken Bowl','Parfait Rise & Shine Dairy','Garden Salad (Mixed Green Salad)']);
 const formOf=it=>it?(it.form||(BOWL_DISHES.has(it.name)?'bowl':it.name==='Smashed Chickpea Salad Wrap'?'roll':it.name==='Spinach, Feta and Cage Free Egg White Wrap'?'flat':'box')):'box';
@@ -939,7 +939,7 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
  const rw=$('bRulerW');if(rw){const hw=Math.max(210,Math.min(dishW,phoneR?240:470));rw.style.width=hw+'px';rw.style.left=(dishCx-hw/2-(phoneR?12:0))+'px';rw.style.right='auto';rw.style.translate='none';$('bCmW').textContent=widthCm.toFixed(1)+' cm wide / '+(widthCm/2.54).toFixed(1)+' in';}
  const vr=$('bRuler');if(vr){const vh=Math.max(phoneR?170:220,Math.min(phoneR?205:292,side?bowlW*.68:stackH+(cur&&cur.demo?170*shrink:130)));const vw2=vh*.118;vr.style.display='';vr.style.height=vh+'px';vr.style.width=vw2+'px';let vx=dishCx+dishW/2+(phoneR?10:16);const billR=$('bBill').getBoundingClientRect();const maxX=(phoneR?innerWidth-8:Math.min(innerWidth-8,billR.left-18))-vw2;vr.style.left=Math.min(vx,maxX)+'px';vr.style.right='auto';}
  $('bTotal').textContent=cur&&cur.demo?money(orderTotal(live)):'FREE';
- const lid=$('bLid');lid.style.width=((cur&&cur.demo?302:250)*shrink)+'px';lid.style.transition='bottom .55s cubic-bezier(.5,0,.8,.6),width .5s';lid.style.bottom=((cur&&cur.demo)?((innerWidth<=820?78:118)+(crowned?stackH+8*shrink:stackH+76)):(crowned?96+stackH:150+stackH))+'px';
+ const lid=$('bLid');lid.style.width=((cur&&cur.demo?302:250)*shrink)+'px';lid.style.transition='bottom .55s cubic-bezier(.5,0,.8,.6),width .5s';lid.style.bottom=((cur&&cur.demo)?((innerWidth<=820?62:92)+(crowned?stackH-16*shrink:stackH+40)):(crowned?92+stackH-16*shrink:150+stackH))+'px';
  const blockedIn=live.some(x=>!safeIng(x.it));const overSod=sod>goal.sod,overSugar=sugar>goal.sugar,over=overSod||overSugar,near=!over&&(sugar>=goal.sugar*.8||sod>=goal.sod*.8);
  const lim=$('bLimit');lim.style.display=(over||near)?'block':'none';lim.style.background=over?'#c9341d':'#b96a00';
  if(over||near)lim.textContent=goalText(sugar,sod);
