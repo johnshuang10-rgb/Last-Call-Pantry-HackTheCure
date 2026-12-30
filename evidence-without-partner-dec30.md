@@ -2,7 +2,7 @@
 Prepared Dec 30, 2026. Status: ready to run. No results are claimed yet.
 
 ## Chosen route, Dec 30 2026
-Johnson chose not to run the 5-person user test or mentor validation. Chosen evidence route: timed shop simulation trials in the product plus the anonymous survey ready to share. No user, mentor, or partner results are claimed. The user test script and mentor questions below stay as unused backup only.
+Johnson chose not to run the 5-person user test. Mentor feedback was received Dec 30 in Discord and applied to product and packet, supply timing, incentive, abuse, receipt discount, claim-first focus. Feedback is not an endorsement. Chosen evidence route: timed shop simulation trials in the product plus the anonymous survey ready to share. No user, mentor, or partner results are claimed. The user test script and mentor questions below stay as unused backup only.
 
 ## 1. Five-person user test script
 Recruit five people if possible: one senior or older adult, one parent, one student, one newcomer or multilingual user, and one person who manages a health restriction. Do not record names, exact addresses, medical details, or faces without permission. Use labels P1 to P5.

@@ -855,3 +855,12 @@ body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after
 
 #bLines button{min-width:44px!important;width:44px!important;height:44px!important}
 @media(min-width:821px){body.easy-view #whoBar{top:176px!important}}
+
+/* mentor1: discount receipt + claim-first hunger buttons */
+#bLines .discountLine{color:#145c31;font-weight:800}
+.hungerBtns{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:820px){.hungerBtns{grid-template-columns:1fr 1fr 1fr}.hungerBtns button{padding:10px 6px;font-size:14px}}
+
+/* mentor2: what's inside sheet */
+#sInside{margin:12px 0;padding:12px 14px;border:2px solid #16713d;border-radius:14px;background:#e7f5ea;color:#17351f;font:600 14px/1.5 system-ui}
+#sCustomize{width:100%;background:#fff6e3;color:#241407;border:2px solid #16713d;border-radius:999px;padding:12px;font:800 14px system-ui;cursor:pointer;margin-top:4px}

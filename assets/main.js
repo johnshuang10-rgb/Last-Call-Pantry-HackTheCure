@@ -10,7 +10,14 @@ let whoKey=localStorage.getItem('lcp-who');if(!WHO[whoKey])whoKey='family';
 const gapRank=g=>{const i=WHO[whoKey].gaps.indexOf(g);return i<0?9:i;};
 const sortedGaps=list=>[...new Set(list||[])].sort((a,b)=>gapRank(a)-gapRank(b));
 const gapText=list=>sortedGaps(list).slice(0,3).join(' + ');
-let active=new Set(JSON.parse(localStorage.getItem('lcp-filters-v2')||'[]').filter(id=>FILTERS.some(f=>f[0]===id))), claimed=0;
+let active=new Set(JSON.parse(localStorage.getItem('lcp-filters-v2')||'[]').filter(id=>FILTERS.some(f=>f[0]===id)));
+const CLAIM_LIMIT=2;
+const claimDay=()=>new Date().toISOString().slice(0,10);
+const claimState=()=>{try{const st=JSON.parse(localStorage.getItem('lcp-claims')||'{}');return st.day===claimDay()?st:{day:claimDay(),n:0,strikes:st.strikes||0};}catch(e){return{day:claimDay(),n:0,strikes:0};}};
+let claimed=claimState().n;
+const claimAllowed=()=>claimState().n<CLAIM_LIMIT;
+const recordClaim=()=>{const st=claimState();st.n++;try{localStorage.setItem('lcp-claims',JSON.stringify(st));}catch(e){}claimed=st.n;const b=document.getElementById('bagN');if(b)b.textContent=claimed;};
+const claimLimitMsg=()=>'Daily limit reached: '+CLAIM_LIMIT+' boxes per person per day, so one person cannot claim everything. Cancel a claim before pickup to release it, no strike. No-show = 1 strike, 2 strikes pauses claims 7 days in a pilot.';
 const safe=it=>[...active].every(t=>it.tags.includes(t));
 const missing=it=>FILTERS.filter(([id])=>active.has(id)&&!it.tags.includes(id)).map(([,l])=>l);
 const equivOf=it=>EQUIV[it.name]||(ITEMS.find(x=>x.available!==false&&safe(x))||ITEMS[0]).name;
@@ -243,7 +250,7 @@ if(new URLSearchParams(location.search).get('goal')==='1'){setTimeout(()=>{$id('
 const walkMin=it=>Math.max(1,Math.round((it.km||0)*12));
 const travelText=it=>(it.km||0)>3?Math.max(5,Math.round(it.km*4))+' min transit/drive':walkMin(it)+' min walk';
 const drawQr=(cv,text)=>{try{const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),c=cv.getContext('2d');cv.width=n+8;cv.height=n+8;c.fillStyle='#fff';c.fillRect(0,0,n+8,n+8);c.fillStyle='#111';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))c.fillRect(x+4,y+4,1,1);}catch(e){}};
-const priceStrip=it=>'<span class="priceStrip"><s>$'+(it.regularPrice||11.99).toFixed(2)+'</s> <b>$0 tonight</b> · save $'+(it.regularPrice||11.99).toFixed(2)+' sample'+(it.priceNote?'<br><small>'+it.priceNote+'</small>':'')+'</span>';
+const priceStrip=it=>{const pr=(it.regularPrice||11.99).toFixed(2);return '<span class="priceStrip">Menu $'+pr+' · Discount -$'+pr+' · <b>You pay $0.00 tonight</b> sample'+(it.priceNote?'<br><small>'+it.priceNote+'</small>':'')+'</span>';};
 const portionsText=it=>(it.portionsLeft||5)+' portions left';
 const postedAt=it=>{if(!it._postedAt){let h=0;for(const c of it.name)h=(h*31+c.charCodeAt(0))%997;it._postedAt=Date.now()-(9+h%30)*60000;}return it._postedAt;};
 const expiryAt=it=>{const m=/pickup by (\d+):(\d+)\s*(AM|PM)/i.exec(it.dist||'');const d=new Date();
@@ -251,7 +258,7 @@ const expiryAt=it=>{const m=/pickup by (\d+):(\d+)\s*(AM|PM)/i.exec(it.dist||'')
  const n=/pickup in (\d+) min/i.exec(it.dist||'');return Date.now()+((n?+n[1]:95)*60000);};
 const fmtTime=ts=>new Date(ts).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
 const countdownText=it=>{const ms=expiryAt(it)-Date.now();if(ms<=0)return 'expired, blocked';const m=Math.floor(ms/60000);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m left to pickup':m+' min left to pickup';};
-const proofStrip=it=>'<span class="proofStrip">✓ Shop-confirmed sample · posted '+fmtTime(postedAt(it))+' · tray + label photo ✓<br>⏳ <span class="expiryCountdown" data-dish="'+it.name+'">'+countdownText(it)+'</span> · '+(it.portionsLeft??5)+' portions left · claim reserves yours</span>';
+const proofStrip=it=>'<span class="proofStrip">✓ Staff-confirmed sample (estimate first, claims opened after confirm) · posted '+fmtTime(postedAt(it))+' · tray + label photo ✓<br>⏳ <span class="expiryCountdown" data-dish="'+it.name+'">'+countdownText(it)+'</span> · '+(it.portionsLeft??5)+' portions left · claim reserves yours</span>';
 setInterval(()=>{document.querySelectorAll('.expiryCountdown').forEach(el=>{const it=ITEMS.find(x=>x.name===el.dataset.dish);if(it)el.textContent=countdownText(it);});},30000);
 const openHowFree=()=>{$id('howFree').classList.add('open');guide('How is this free? Closing surplus would be wasted. Shop posts photo and time, you claim, portion reserved, QR PIN pickup, no card. Sample demo drops.');};
 $id('howFreeBtn').onclick=openHowFree;
@@ -269,11 +276,12 @@ function renderHunger(){
  const safeNear=ITEMS.filter(it=>it.available!==false&&safe(it)&&(it.portionsLeft??5)>0).sort((a,b)=>a.km-b.km);
  const blockedNear=ITEMS.filter(it=>it.available!==false&&!safe(it)).sort((a,b)=>a.km-b.km);
  $id('freeTonightSub').textContent=safeNear.length?safeNear.length+' safe · '+walkMin(safeNear[0])+' min':'No safe match · request drop';
- $id('hungerList').innerHTML=safeNear.map(it=>'<article class="hungerRow"><img src="'+it.img+'" alt=""><div><b>'+it.name+'</b><span>'+it.shop+' · '+it.km+' km · '+travelText(it)+' · '+pickupText(it)+'</span>'+priceStrip(it)+proofStrip(it)+'<span class="gapBadge">'+portionsText(it)+' · '+t('helps')+' '+gapText(it.gaps)+'</span></div><div class="hungerBtns"><button type="button" data-hunger-open="'+it.name+'">Claim</button><button type="button" class="whyBtn" data-hunger-why="'+it.name+'">Why safe?</button></div></article>').join('');
+ $id('hungerList').innerHTML=safeNear.map(it=>'<article class="hungerRow"><img src="'+it.img+'" alt=""><div><b>'+it.name+'</b><span>'+it.shop+' · '+it.km+' km · '+travelText(it)+' · '+pickupText(it)+'</span>'+priceStrip(it)+proofStrip(it)+'<span class="gapBadge">'+portionsText(it)+' · '+t('helps')+' '+gapText(it.gaps)+'</span></div><div class="hungerBtns"><button type="button" data-hunger-claim="'+it.name+'">Claim $0</button><button type="button" class="whyBtn" data-hunger-inside="'+it.name+'">What is inside?</button><button type="button" class="whyBtn" data-hunger-why="'+it.name+'">Why safe?</button></div></article>').join('');
  $id('hungerEmpty').innerHTML=(safeNear.length?'':'<p class="hungerNo"><b>No safe food near you in this sample.</b><br>We will not force unsafe food.</p>')
   +'<button type="button" id="hungerRequest" class="requestDropBig">Request a drop here</button>'
   +(blockedNear.length?'<p class="startFine">'+blockedNear.length+' nearby dish'+(blockedNear.length>1?'es are':' is')+' blocked by your needs. Tap Why safe on a safe dish, or change needs.</p>':'');
- document.querySelectorAll('[data-hunger-open]').forEach(b=>b.onclick=()=>{const it=ITEMS.find(x=>x.name===b.dataset.hungerOpen);$id('hungerView').classList.remove('open');openSheet(it);});
+ document.querySelectorAll('[data-hunger-inside]').forEach(b=>b.onclick=()=>{const it=ITEMS.find(x=>x.name===b.dataset.hungerInside);$id('hungerView').classList.remove('open');openClaim(it);});
+ document.querySelectorAll('[data-hunger-claim]').forEach(b=>b.onclick=()=>{const it=ITEMS.find(x=>x.name===b.dataset.hungerClaim);$id('hungerView').classList.remove('open');openClaim(it);});
  document.querySelectorAll('[data-hunger-why]').forEach(b=>b.onclick=()=>openProof(ITEMS.find(x=>x.name===b.dataset.hungerWhy)));
  const rq=$id('hungerRequest');if(rq)rq.onclick=()=>{rq.textContent='✓ Drop requested · sample';rq.disabled=true;guide('Drop requested. Sample only.');};
 }
@@ -560,7 +568,19 @@ function tick(){requestAnimationFrame(tick);const dt=Math.min(.05,clock.getDelta
 // sheet, claim, list
 Object.assign(RECIPES,{'Chickpea wrap':RECIPES['Smashed Chickpea Salad Wrap'],'Lentil salad bowl':RECIPES['Red Split Lentil Dahl Bowl'],'Mediterranean quinoa bowl':RECIPES['Mediterranean-Spiced Chicken Bowl'],'Spinach flatbread':RECIPES['Spinach, Feta and Cage Free Egg White Wrap'],'Berry yogurt parfait':RECIPES['Parfait Rise & Shine Dairy'],'Fruit bowl':RECIPES['Fruit Bowl'],'Garden veggie bowl':RECIPES['Garden Salad (Mixed Green Salad)']});
 const $=id=>document.getElementById(id);let cur=null;
-function openSheet(it){openBuilder(it);return;cur=it;$('sheet').classList.add('open');$('sImg').src=it.img;$('sShop').textContent=it.shop+' · example tray photo';
+function openClaim(it){cur=it;$('sheet').classList.add('open');$('sImg').src=it.img;$('sShop').textContent=it.shop+' · staff-confirmed sample drop';
+ $('sName').textContent=it.name;const s=safe(it);$('sTag').textContent=s?'SAFE FOR YOU':'BLOCKED FOR YOU';$('sTag').className='tag '+(s?'safe':'blocked');
+ $('sWhy').textContent=s?'Safe match, already made. Claim it as-is, no building needed. Customize only to remove or swap an ingredient. Limit '+CLAIM_LIMIT+' boxes per person per day.':'Does not pass your needs. It cannot be claimed, with the reason shown.';
+ $('sSugar').textContent=it.sugar+'g';$('mSugar').style.width=Math.min(100,it.sugar/40*100)+'%';
+ $('cubes').textContent='That is about '+(it.sugar/4).toFixed(1)+' sugar cubes.';
+ $('sSod').textContent=it.sod+'mg';$('mSod').style.width=Math.min(100,it.sod/1000*100)+'%';
+ $('spoons').textContent='That is about '+(it.sod/2300*100).toFixed(0)+'% of a full day sodium limit.';
+ $('sMeta').innerHTML=it.km+' km · '+travelText(it)+' · '+pickupText(it)+'<br>'+priceStrip(it)+'<br>'+proofStrip(it);
+ {const ids=RECIPES[it.name]||[],names=ids.map(id=>ING[id]?ING[id].name:id),needs=FILTERS.filter(([id])=>active.has(id)).map(([,l])=>l);
+  $('sInside').innerHTML='<b>What is inside this box</b><br>'+(names.length?names.join(' · '):'Ingredients on the shop label photo')+'<br><b>Why safe:</b> '+(s?('passes '+(needs.join(', ')||'no needs picked yet')+', unknown ingredients are blocked, not guessed'):'blocked for '+(missing(it).join(', ')||'your needs'))+' · '+it.sugar+'g sugar · '+it.sod+'mg sodium. Not a medical guarantee, check the label.';}
+ $('claim').disabled=!s||!claimAllowed();$('claim').textContent=!s?'Blocked, cannot claim':claimAllowed()?'Claim this box · you pay $0.00':'Daily limit reached ('+CLAIM_LIMIT+'/day)';$('pass').style.display='none';
+ guide(s?'Safe match. Tap Claim to reserve it as-is for $0. Customize is optional.':'Blocked. This dish does not pass your needs.');}
+function openSheet(it){openClaim(it);return;cur=it;$('sheet').classList.add('open');$('sImg').src=it.img;$('sShop').textContent=it.shop+' · example tray photo';
  $('sName').textContent=it.name;const s=safe(it);$('sTag').textContent=s?'SAFE FOR YOU':'BLOCKED FOR YOU';$('sTag').className='tag '+(s?'safe':'blocked');
  $('sWhy').textContent=s?'Passes every need you picked. Contents are known before you claim, not a mystery bag.':'Does not pass your needs. It stays out of your bag, with the reason shown.';
  $('sSugar').textContent=it.sugar+'g';$('mSugar').style.width=Math.min(100,it.sugar/40*100)+'%';
@@ -570,9 +590,10 @@ function openSheet(it){openBuilder(it);return;cur=it;$('sheet').classList.add('o
  $('sMeta').innerHTML=it.km+' km · '+travelText(it)+' · '+pickupText(it)+'<br>'+priceStrip(it)+'<br>'+proofStrip(it);$('claim').disabled=!s;$('claim').textContent=s?'Claim this box':'Blocked, cannot claim';$('pass').style.display='none';}
 function closeSheet(){$('sheet').classList.remove('open');}
 $('close').onclick=closeSheet;
-$('claim').onclick=()=>{if(cur.portionsLeft>0)cur.portionsLeft--;claimed++;try{renderHunger();renderList();}catch(e){}$('bagN').textContent=claimed;$('pass').style.display='block';
+$('claim').onclick=()=>{if(!claimAllowed()){guide(claimLimitMsg());$('claim').disabled=true;$('claim').textContent='Daily limit reached ('+CLAIM_LIMIT+'/day)';return;}if(cur.portionsLeft>0)cur.portionsLeft--;recordClaim();try{renderHunger();renderList();}catch(e){}$('pass').style.display='block';$('claim').disabled=true;$('claim').textContent='Claimed · you pay $0.00 · '+claimed+' of '+CLAIM_LIMIT+' today';
  let seed=cur.name.length*997+claimed*131;const pinN=1000+(seed%9000);drawQr($('qr'),'LASTCALLPANTRY|'+cur.name+'|PIN '+pinN+'|'+cur.dist);
- $('pin').textContent='Pickup PIN '+pinN+' · '+cur.dist;};
+ $('pin').textContent='Pickup PIN '+pinN+' · '+cur.dist+' · one-time pass, expires at pickup';guide('Claimed for $0.00. Show QR and PIN at pickup. Cancel before pickup to release it with no strike.');};
+$('sCustomize').onclick=()=>{if(!cur)return;$('sheet').classList.remove('open');openBuilder(cur);guide('Optional remove or swap. Safety locked: unsafe ingredients cannot be added, Finish stays locked while a blocked ingredient is inside.');};
 
 // ---- box builder: per dish ingredients, literal layer stack ----
 const safeIng=g=>!g.bad.some(t=>active.has(t));
@@ -643,11 +664,11 @@ function focusCard(img,step,title,txt,main,alt,altLabel){
 function openBuilder(it){cur=it;crowned=false;pieces=[];lastOrder=null;building=false;builtCount=0;revealIdx=0;demoPaid=false;
  const isBurger=it.name==='Boardwalk Classic Burger'||it.name==='Cheeseburger',bowl=formOf(it)==='bowl',roll=formOf(it)==='roll',flat=formOf(it)==='flat',mix=false;
  $('builder').classList.remove('crowned','simple','fruit-bowl','lentil-bowl','rice-bowl','chilli-bowl');$('builder').classList.toggle('burger',isBurger);$('builder').classList.toggle('bowl',bowl);$('builder').classList.toggle('parfait',/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name));$('builder').classList.toggle('roll',roll);$('builder').classList.toggle('flat',flat);$('builder').classList.toggle('mix',mix);$('builder').classList.remove('no-flat');if(bowl)$('builder').classList.add(it.name==='Fruit Bowl'?'fruit-bowl':it.name==='Red Split Lentil Dahl Bowl'?'lentil-bowl':'chilli-bowl');$('builder').classList.add('open');
- $('bMode').textContent=isBurger?'BUILD YOUR BURGER':/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'BUILD YOUR PARFAIT':bowl?'BUILD YOUR BOWL':roll?'BUILD YOUR WRAP':flat?'BUILD FLATBREAD':mix?'MIXING BOWL':'BUILD YOUR BOX';document.body.classList.add('builder-open');document.body.classList.remove('list-open');$('builder').scrollTop=0;
+ $('bMode').textContent='REMOVE OR SWAP · SAFETY LOCKED';document.body.classList.add('builder-open');document.body.classList.remove('list-open');$('builder').scrollTop=0;
  $('bShop').textContent=it.shop+(it.storeAddress?' · '+it.storeAddress:'')+' · '+it.dist;
  $('bMeta').innerHTML=(it.menuDesc&&regionKey==='markham'?'Sample demo, not a partnership · ':isBurger?'Demo order · ':'Free pickup · ')+(it.menuDesc?it.menuDesc+'<br>':'')+it.km+' km · '+travelText(it)+' · '+pickupText(it)+'<br>'+priceStrip(it)+'<br>'+proofStrip(it);
  const words=it.name.split(' ');$('bDish').innerHTML=(words.length>1?words.slice(0,-1).join(' ')+' ':'')+'<em>'+words[words.length-1]+'</em>';
- $('bSub').textContent='';
+ $('bSub').textContent='Surplus is already made. Remove or swap only. Safety locked: unsafe cannot be added.';
  $('bLast').innerHTML=/parfait|yogurt cup|muesli cup|lassi cup/i.test(it.name)?'<b>Layers, birds-eye.</b><br>Yogurt on the bottom, granola and fruit stacked on top. Drag or tap. Tap a layer to remove it.':/fruit/i.test(it.name)&&bowl?'<b>Mixed up in the bowl.</b><br>Drag fruit in, or tap it. Pieces tumble together in the middle. Tap a piece to remove it.':bowl?'<b>Side by side in one long bowl.</b><br>Drag an ingredient into the bowl, or tap it. Tap an ingredient to remove it.':roll?'<b>Flat round tortilla first.</b><br>Filling goes down the centre, matching the menu ingredients.':flat?'<b>Whole-wheat wrap first.</b><br>Spinach, feta, egg white and tomato stack in the middle.':mix?'<b>Fold it in the mixing bowl.</b><br>Tap tray to add batter or blueberries. Tap an ingredient to remove it.':'<b>Drag ingredients onto the burger, or tap.</b><br>Tap stack to remove.';
  $('bBillTitle').innerHTML=regionKey==='markham'&&it.shop?escHtml(it.shop.split(' · ')[0]):'Last Call <em>Pantry</em>';
  const start=mix?['flour','eggwhite','blueberries']:isBurger?['bun-bottom','beef-patty','burger-cheese']:recipe().map(g=>safeIng(g)?g.id:g.swap);
@@ -925,7 +946,8 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
  const cm=roll||flat?'25.0':side?(live.length?(17+live.length*1.55).toFixed(1):'0.0'):(live.length*1.9).toFixed(1);
  const groups=[];live.forEach(x=>{const g=groups.find(y=>y.it===x.it);if(g)g.qty++;else groups.push({it:x.it,qty:1,locked:x.locked});});
  $('bLines').innerHTML=groups.map(g=>{const ok=safeIng(g.it);return `<li class="${ok?'':'blockedLine'}"><span>${g.it.name}${g.qty>1?' <em>×'+g.qty+'</em>':''}${ok?'':' · BLOCKED'}</span>${g.locked&&ok?'<span></span>':`<button data-id="${g.it.id}" aria-label="Take off one ${g.it.name}">−</button>`}<b>${g.it.price?money(g.it.price*g.qty):'FREE'}</b></li>`;}).join('')||`<li><span>${bowl?'Empty bowl. Pick an ingredient below.':roll?'Flat tortilla ready. Pick a filling below.':flat?'Just the flatbread. Pick a topping below.':mix?'Empty mixing bowl. Pick batter or blueberries below.':'Empty box. Pick a layer below.'}</span></li>`;
- if(cur&&cur.demo&&regionKey==='markham'){const rem=orderTotal(live)-live.reduce((a,x)=>a+(x.it.price||0),0);if(rem>0.005)$('bLines').innerHTML+='<li><span>Rest of menu item included in Uber price</span><span></span><b>'+money(rem)+'</b></li>';}
+ if(cur&&cur.demo&&regionKey==='markham'){const rem=orderTotal(live)-live.reduce((a,x)=>a+(x.it.price||0),0);if(rem>0.005)$('bLines').innerHTML+='<li><span>Rest of menu item included in menu price</span><span></span><b>'+money(rem)+'</b></li>';}
+ {const menuTotal=orderTotal(live);if(menuTotal>0)$('bLines').innerHTML+='<li class="discountLine"><span>Closing surplus discount</span><span></span><b>-'+money(menuTotal)+'</b></li><li class="discountLine"><span>You pay tonight</span><span></span><b>$0.00</b></li>';}
  document.querySelectorAll('#bLines button').forEach(b=>b.onclick=()=>{const hit=[...pieces].reverse().find(x=>x.it.id===b.dataset.id&&!x.leaving&&!(x.locked&&safeIng(x.it)));if(hit)removePiece(hit.key);});
  $('bSugar').textContent=sugar+'g';$('bCubes').innerHTML=('<img class="sugarCube" src="assets/sugar-cube.webp" alt="">'.repeat(Math.max(0,Math.min(10,Math.round(sugar/4)))))+' '+(sugar/4).toFixed(1)+' cubes';
  $('bSod').textContent=sod+'mg';$('bDay').textContent=Math.round(sod/2300*100)+'%';
@@ -938,7 +960,7 @@ function renderBox(){const live=pieces.filter(x=>!x.leaving),bowl=isBowl(),roll=
  const phoneR=innerWidth<=820,dishW=side?bowlW:(cur&&cur.demo?320:300)*shrink,dishCx=innerWidth/2+(side?bowlShift:0);
  const rw=$('bRulerW');if(rw){const hw=Math.max(210,Math.min(dishW,phoneR?240:470));rw.style.width=hw+'px';rw.style.left=(dishCx-hw/2-(phoneR?12:0))+'px';rw.style.right='auto';rw.style.translate='none';$('bCmW').textContent=widthCm.toFixed(1)+' cm wide / '+(widthCm/2.54).toFixed(1)+' in';}
  const vr=$('bRuler');if(vr){const vh=Math.max(phoneR?170:220,Math.min(phoneR?205:292,side?bowlW*.68:stackH+(cur&&cur.demo?170*shrink:130)));const vw2=vh*.118;vr.style.display='';vr.style.height=vh+'px';vr.style.width=vw2+'px';let vx=dishCx+dishW/2+(phoneR?10:16);const billR=$('bBill').getBoundingClientRect();const maxX=(phoneR?innerWidth-8:Math.min(innerWidth-8,billR.left-18))-vw2;vr.style.left=Math.min(vx,maxX)+'px';vr.style.right='auto';}
- $('bTotal').textContent=cur&&cur.demo?money(orderTotal(live)):'FREE';
+ $('bTotal').textContent='$0.00';
  const lid=$('bLid');lid.style.width=((cur&&cur.demo?302:250)*shrink)+'px';lid.style.transition='bottom .55s cubic-bezier(.5,0,.8,.6),width .5s';lid.style.bottom=((cur&&cur.demo)?((innerWidth<=820?62:92)+(crowned?stackH-16*shrink:stackH+40)):(crowned?92+stackH-16*shrink:150+stackH))+'px';
  const blockedIn=live.some(x=>!safeIng(x.it));const overSod=sod>goal.sod,overSugar=sugar>goal.sugar,over=overSod||overSugar,near=!over&&(sugar>=goal.sugar*.8||sod>=goal.sod*.8);
  const lim=$('bLimit');lim.style.display=(over||near)?'block':'none';lim.style.background=over?'#c9341d':'#b96a00';
@@ -951,16 +973,16 @@ $('bReset').onclick=()=>{crowned=false;building=false;lastOrder=null;$('builder'
  $('bLast').innerHTML=isBowl()?'<b>Start over</b><br>Tap the tray to refill the bowl, section by section.':isRoll()?'<b>Start over</b><br>Tap the tray to refill the flat roll.':isFlat()?'<b>Start over</b><br>Tap the tray to put the toppings back on.':isMix()?'<b>Start over</b><br>Tap the tray to refill the mixing bowl.':'<b>Start over</b><br>Tap a layer below to drop it on.';
  pieces.forEach(x=>{if(!x.locked)x.leaving=true;});renderBox();sfx('reset');guide(isBowl()?'Starting over. Tap the tray to refill the bowl.':isRoll()?'Starting over. Tap the tray to refill the roll.':isFlat()?'Starting over. Tap the tray to put the toppings back on.':isMix()?'Starting over. Tap the tray to refill the mixing bowl.':'Starting over. Tap the tray to build it your way.');
  setTimeout(()=>{pieces=pieces.filter(x=>x.locked);renderTray();renderBox();},340);};
-$('crown').onclick=()=>{const live=pieces.filter(x=>!x.leaving);const sg=live.reduce((a,x)=>a+x.it.sugar,0),sd2=live.reduce((a,x)=>a+x.it.sod,0);if(live.length<=((cur.demo||isFlat())?1:0)||crowned||sd2>goal.sod||sg>goal.sugar||live.some(x=>!safeIng(x.it)))return;crowned=true;if(cur.portionsLeft>0)cur.portionsLeft--;try{renderHunger();renderList();}catch(e){}const bm=$('bMeta');if(bm)bm.innerHTML=(cur.demo&&regionKey==='markham'?'Sample demo, not a partnership · ':cur.demo?'Demo order · ':'Free pickup · ')+cur.km+' km · '+travelText(cur)+' · '+pickupText(cur)+'<br>'+priceStrip(cur)+'<br>'+proofStrip(cur);
- $('builder').classList.add('crowned');renderTray();renderBox();claimed++;$('bagN').textContent=claimed;sfx('crown');setTimeout(()=>guide(cur.demo?'Finished. Your demo order ticket is ready. You can pay the demo total.':'Finished. Your pickup pass is ready.'),900);
+$('crown').onclick=()=>{const live=pieces.filter(x=>!x.leaving);const sg=live.reduce((a,x)=>a+x.it.sugar,0),sd2=live.reduce((a,x)=>a+x.it.sod,0);if(live.length<=((cur.demo||isFlat())?1:0)||crowned||sd2>goal.sod||sg>goal.sugar||live.some(x=>!safeIng(x.it)))return;if(!claimAllowed()){guide(claimLimitMsg());$('bLast').innerHTML='<b>Daily limit reached</b><br>'+claimLimitMsg();return;}crowned=true;if(cur.portionsLeft>0)cur.portionsLeft--;try{renderHunger();renderList();}catch(e){}const bm=$('bMeta');if(bm)bm.innerHTML=(cur.demo&&regionKey==='markham'?'Sample demo, not a partnership · ':cur.demo?'Demo order · ':'Free pickup · ')+cur.km+' km · '+travelText(cur)+' · '+pickupText(cur)+'<br>'+priceStrip(cur)+'<br>'+proofStrip(cur);
+ $('builder').classList.add('crowned');renderTray();renderBox();recordClaim();sfx('crown');setTimeout(()=>guide('Finished. Claimed for $0.00, '+claimed+' of '+CLAIM_LIMIT+' today. Your pickup pass is ready.'),900);
  setTimeout(()=>{let sd=live.reduce((a,x)=>a+x.it.name.length*97,claimed*131);const pin=1000+(sd%9000);drawQr($('bQr'),'LASTCALLPANTRY|'+cur.name+'|PIN '+pin+'|'+cur.dist);const sugar=live.reduce((a,x)=>a+x.it.sugar,0),sod=live.reduce((a,x)=>a+x.it.sod,0);
   $('bPin').textContent='Pickup PIN '+pin+' · '+cur.dist;
   lastOrder={dish:cur,items:live.map(x=>x.it),pin,sugar,sod,total:orderTotal(live),paid:false};
   $('bCardTxt').textContent=cur.name+' rebuilt your way: '+live.length+(isBowl()?' ingredients side by side, ':isRoll()?' fillings down the centre of the flat tortilla, ':isFlat()?' toppings across the flatbread, ':isMix()?' folded in the mixing bowl, ':' layers, ')+sugar+'g sugar, '+sod+'mg sodium. Portion reserved in this sample, '+(cur.portionsLeft??0)+' portions left. Show QR/PIN before expiry. Demo pass only, no real order has been sent to '+cur.shop+' yet.';
   const tk=$('bTicket'),pay=$('bPay'),note=$('bPayNote');
   if(cur.demo){tk.style.display='block';pay.style.display='block';note.style.display='block';
-   tk.innerHTML='<b>DEMO ORDER TICKET</b><br>'+live.map(x=>x.it.name+'<span style="float:right">'+money(x.it.price||0)+'</span>').join('<br>')+'<br><b>Total<span style="float:right">'+money(lastOrder.total)+'</span></b><br>Status: <b id="payStatus">not paid yet</b>';
-   pay.disabled=false;pay.textContent='Pay demo total '+money(lastOrder.total);
+   tk.innerHTML='<b>PICKUP TICKET · SAMPLE</b><br>'+live.map(x=>x.it.name+'<span style="float:right">'+money(x.it.price||0)+'</span>').join('<br>')+'<br>Menu total<span style="float:right">'+money(lastOrder.total)+'</span><br>Closing surplus discount<span style="float:right">-'+money(lastOrder.total)+'</span><br><b>You pay tonight<span style="float:right">$0.00</span></b><br>Status: <b id="payStatus">claimed, show QR/PIN at pickup</b>';
+   pay.disabled=false;pay.textContent='Confirm $0.00 pickup';
   }else{tk.style.display='none';pay.style.display='none';note.style.display='none';}
   const baseIds=(RECIPES[cur.name]||[]),liveIds=live.map(x=>x.it.id),removed=[...new Set(baseIds.filter(id=>!liveIds.includes(id)))].map(id=>ING[id]?.name||id),added=[...new Set(liveIds.filter(id=>!baseIds.includes(id)))].map(id=>ING[id]?.name||id);
   const grams=$('bWeight')?$('bWeight').textContent:'',portion=$('bPortion')?$('bPortion').textContent:'';
@@ -972,7 +994,7 @@ $('crown').onclick=()=>{const live=pieces.filter(x=>!x.leaving);const sg=live.re
   $('buyUber').textContent=uber.buttonLabel;
   $('uberNote').textContent=uber.note;
   setCourier(true);$('bVeil').classList.add('open');},1150);};
-$('bPay').onclick=()=>{if(!lastOrder||demoPaid)return;demoPaid=true;lastOrder.paid=true;sfx('pay');guide('Demo paid. No real money moved. Show the PIN at the counter.');
+$('bPay').onclick=()=>{if(!lastOrder||demoPaid)return;demoPaid=true;lastOrder.paid=true;sfx('pay');guide('Confirmed. You pay $0.00. No card, no money moved. Show QR and PIN at pickup.');
  $('bPay').disabled=true;$('bPay').textContent='Demo paid '+money(lastOrder.total);
  const st=$('payStatus');if(st)st.textContent='demo paid, show PIN at counter';
  $('bPayNote').textContent='Demo paid. No card was used, no money moved, and no real shop received anything. The shop ticket now shows demo paid.';};
@@ -1268,7 +1290,8 @@ $id('startSheet').classList.add('open');
 // coach starts after profile Start
 $('listBtn').onclick=()=>{const opening=!$('list').classList.contains('open');$('list').classList.toggle('open');document.body.classList.toggle('list-open',opening);sfx('click');guide(opening?'All dishes. Safe dishes are first. Tap one to open it.':'Back in the hall.');};
 $('listBack').onclick=()=>{$('list').classList.remove('open');document.body.classList.remove('list-open');sfx('click');guide(matchMedia('(pointer:coarse)').matches?'Back in the hall. Swipe to walk.':'Back in the hall. Hold W to walk.');};
-$('bagBtn').onclick=()=>alert(claimed?claimed+' box claimed. Show the pickup pass at the shop.':'Nothing claimed yet. Walk the hall and tap a safe box.');
+$('bagBtn').onclick=()=>alert(claimed?claimed+' of '+CLAIM_LIMIT+' boxes claimed today. Show the one-time QR/PIN pass at pickup. Cancel before pickup to release a portion with no strike.':'Nothing claimed yet. Tap Free food tonight, then Claim on a safe match. Limit '+CLAIM_LIMIT+' per person per day.');
 
 // deep link: ?region=tokyo&open=0 opens that dish builder (lcp-open)
+try{document.getElementById('bagN').textContent=claimed;}catch(e){}
 (()=>{const q=new URLSearchParams(location.search);if(q.has('open'))setTimeout(()=>{document.getElementById('startSheet')?.classList.remove('open');document.getElementById('coach')?.classList.remove('open');const it=ITEMS[+q.get('open')]||ITEMS[0];if(it){openSheet(it);if(q.get('full')==='1')setTimeout(()=>{['burger-lettuce','burger-tomato','burger-sauce'].forEach(id=>document.querySelector('.tile[data-id="'+id+'"]')?.click());if(q.get('finish')==='1')setTimeout(()=>document.getElementById('crown')?.click(),700);},500);}},600);})();
