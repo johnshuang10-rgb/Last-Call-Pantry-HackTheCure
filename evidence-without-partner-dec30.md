@@ -88,3 +88,10 @@ Survey gates: report n, who answered in broad groups only, and percentages with 
 
 ## Honest score use
 Trials are now recorded twice with matching safety verdicts, and the retest median passed the speed gate in simulation. That supports Evidence and feasibility at 24 of 25 in the current 80/90 estimate. Without a real partner, pilot results, or a shop reply quote, the last evidence point stays out of reach honestly. Survey answers are still pending.
+
+## AI team harsh critique Dec 30 evening
+- Claude: credit balance too low, no critique obtained, no spend.
+- Codex/OpenAI: API key expired, no critique obtained.
+- Gemini (flash-latest): harsh critique obtained. Valid points applied: condition guardrails not nutrient prescription, kitchen handling tag sealed vs open assembly with severe allergy blocked on open, pickup reality travel/expiry check, one golden flow focus.
+- Rejected: Ontario tax credit estimator. Tax treatment is the shop accountant call, never promised or calculated in product.
+- Score stays honest 80/90 range 79-81 until shop reply or real pilot. AI critique is not user evidence.
