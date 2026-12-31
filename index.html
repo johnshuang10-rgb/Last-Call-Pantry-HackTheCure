@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171008">
 <title>Last Call Pantry</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/app.css?v=map3d2"><link rel="stylesheet" href="assets/app2.css?v=boardwalkclassic2"><link rel="stylesheet" href="assets/goal.css?v=goal-lang2"><link rel="stylesheet" href="assets/impact.css?v=ageslider1"></head><body>
+<link rel="stylesheet" href="assets/app.css?v=map3d2"><link rel="stylesheet" href="assets/app2.css?v=boardwalkclassic2"><link rel="stylesheet" href="assets/goal.css?v=goal-lang2"><link rel="stylesheet" href="assets/impact.css?v=finalaudit2"></head><body>
 <div id="gl"></div><div id="galleryFallback" hidden aria-label="Dish cards"></div><div id="vig"></div><div id="grain"></div>
 <header class="ui"><h1>Last Call Pantry <small>FREE FOOD, CHECKED</small></h1>
 <div><button id="listBtn">List</button> <button id="bagBtn">Claimed <span id="bagN">0</span></button></div></header>
@@ -196,7 +196,7 @@
 <div id="bTicket" style="display:none;text-align:left;border-top:1px dashed #24140766;border-bottom:1px dashed #24140766;padding:10px 2px;margin:12px 0;font:12px/1.7 monospace"></div>
 <button id="bPay" style="display:none;width:100%;background:#16713d;color:#fff;border:0;padding:15px;border-radius:999px;font-weight:700;margin-bottom:10px">Pay demo total</button>
 <p id="bPayNote" style="display:none;font:11px/1.5 system-ui;opacity:.72;margin:0 0 10px">Demo pay step only. No card is asked for, no money moves, and no real burger chain receives this order.</p>
-<div id="bActions"><button id="bAgain" style="flex:1;background:#16713d;color:#fff;border:0;padding:14px;border-radius:999px">Build another</button>
+<div id="bActionsCard"><button id="bAgain" style="flex:1;background:#16713d;color:#fff;border:0;padding:14px;border-radius:999px">Build another</button>
 <button id="bCloseCard">Back</button></div></div></div>
 <script>(function(){var t0=null,timer=document.getElementById('shopTimer'),portions=12,photo=false;
 function tick(){if(t0===null){t0=Date.now();setInterval(function(){if(timer&&!trial)timer.textContent='Shop post time so far: '+Math.round((Date.now()-t0)/1000)+'s. Gate is under 60s.';},500);}}
@@ -354,5 +354,5 @@ var demo=document.getElementById('shopDemo');
 if(demo&&!document.getElementById('estimateState')){var box=document.createElement('div');box.className='estimateState';box.innerHTML='<b>Timing state machine. Try the order.</b><div class="estimateBtns"><button type="button" id="estBtn">1. Post early estimate</button><button type="button" id="confBtn" disabled>2. Confirm near closing</button></div><p id="estimateStatus" aria-live="polite">No estimate yet. Shop is still selling at full price.</p>';var h=demo.querySelector('h3');h.after(box);
 document.getElementById('estBtn').addEventListener('click',function(){document.getElementById('confBtn').disabled=false;document.getElementById('estimateStatus').textContent='Estimate posted. Claims are CLOSED. Shop can still sell every item at full price. Nobody travels for food that may not exist.';});
 document.getElementById('confBtn').addEventListener('click',function(){document.getElementById('estimateStatus').textContent='Staff confirmed the real count with tray and label photo. Claims OPEN only now. If it had sold out, the estimate would disappear with no penalty.';});}
-})();</script><script src="assets/qrcode.min.js?v=finalaudit1"></script><script type="module" src="assets/boot.js?v=ageslider1"></script></body></html>
+})();</script><script src="assets/qrcode.min.js?v=finalaudit1"></script><script type="module" src="assets/boot.js?v=finalaudit2"></script></body></html>
  

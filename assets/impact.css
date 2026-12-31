@@ -258,7 +258,7 @@ header.ui>div{display:flex;gap:10px;align-items:center}
 #whoActions{gap:9px}
 #audioBar{gap:6px;padding:4px}
 .builderActions{gap:11px}
-#bActions{gap:11px}
+#bActions,#bActionsCard{gap:11px}
 #bTrayIn{gap:7px;padding:10px}
 .tile{padding:10px 5px}
 .goalPresets{gap:8px}
