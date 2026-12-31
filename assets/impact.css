@@ -916,3 +916,9 @@ body.easy-view #skipFree,body.easy-view .startAccess button{min-height:60px;font
 /* trials-fast1: recorded baseline + 3-tap shop confirm */
 .fastShop{display:grid;gap:12px}.fastShop>p{margin:0}.trialBaseline{padding:13px 15px;border:2px solid #c9341d;border-radius:14px;background:#fff1e8;display:grid;gap:5px}.trialBaseline b{font:900 16px system-ui}.trialBaseline span{font:650 14px/1.45 system-ui}.fastShop .shopTrials{margin:0}.fastShop .trialBtns button{min-height:58px}.fastShop #shopPhoto{height:96px;object-fit:cover}.fastShop #shopPhotoBtn{width:100%;min-height:58px;border:0;border-radius:14px;background:#16713d;color:#fff;font:900 16px system-ui;cursor:pointer}.fastShop .bigCheck{min-height:58px;align-items:center;padding:12px;border:2px solid #16713d;border-radius:14px;background:#eef7ee;font-size:15px}.fastShop .bigCheck input{width:28px;height:28px}.shopExceptions{margin-top:10px;padding:10px;border:1.5px dashed rgba(36,20,7,.45);border-radius:12px;background:#fff}.shopExceptions summary{min-height:44px;display:flex;align-items:center;font:850 14px system-ui;cursor:pointer}.fastShop #trialReset{min-height:48px;border:2px solid #241407;border-radius:12px;background:#fff;font:800 14px system-ui;cursor:pointer}.fastShop .shopStep button{min-width:52px;min-height:52px}
 @media(max-width:700px){.fastShop{padding:13px}.fastShop .shopGrid{gap:10px}.fastShop #shopPhoto{height:76px}.fastShop .trialBtns{grid-template-columns:1fr 1fr 1fr}.fastShop .trialBtns button{padding:8px 4px;font-size:13px}}
+
+/* startspace1: clear gaps between start actions */
+#skipFree{margin-bottom:14px}
+#ageControls>#startBtn{margin-top:0!important;margin-bottom:14px}
+.startAccess{gap:14px;margin-top:0}
+@media(max-width:700px){#skipFree{margin-bottom:12px}#ageControls>#startBtn{margin-bottom:12px}.startAccess{gap:12px}.startAccess button{min-width:0}}
