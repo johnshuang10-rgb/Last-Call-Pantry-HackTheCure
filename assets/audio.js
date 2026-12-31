@@ -223,6 +223,8 @@ const AudioGuide=(()=>{
   }
  }
  function showCaption(text){
+  text=String(text??'').replace(/\baNaN\b/g,'').replace(/\bNaN\b/g,'').replace(/\bundefined\b/g,'').replace(/\s{2,}/g,' ').trim();
+  if(!text){caption.classList.remove('show');return;}
   caption.textContent=text;caption.classList.add('show');
   clearTimeout(captionTimer);captionTimer=setTimeout(()=>caption.classList.remove('show'),4200);
  }

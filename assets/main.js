@@ -2,7 +2,7 @@ const THREE=await (async()=>{const parts=await Promise.all(Array.from({length:24
 const bin=atob(parts.join(''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
 return import(URL.createObjectURL(new Blob([bytes],{type:'text/javascript'})));})();
 import {ITEMS,FILTERS,MORE_FILTERS,FILTER_ICONS,WHO,LKEYS,LANGS,REGIONS,EQUIV,PX,ING,ING_GAPS,RECIPES,MENUS} from '__ORIGIN__/assets/data.js?v=rubric1';
-import {initAudio} from '__ORIGIN__/assets/audio.js?v=finalaudit1';
+import {initAudio} from '__ORIGIN__/assets/audio.js?v=anan1';
 import {EXTRA_LANGS,EXTRA_PX,EXTRA_NAMES,PHRASES} from '__ORIGIN__/assets/i18n.js?v=finalaudit1';
 Object.assign(LANGS,EXTRA_LANGS);Object.assign(PX,EXTRA_PX);
 
@@ -13,7 +13,7 @@ const gapText=list=>sortedGaps(list).slice(0,3).join(' + ');
 let active=new Set(JSON.parse(localStorage.getItem('lcp-filters-v2')||'[]').filter(id=>FILTERS.some(f=>f[0]===id)));
 const CLAIM_LIMIT=2;
 const claimDay=()=>new Date().toISOString().slice(0,10);
-const claimState=()=>{try{const st=JSON.parse(localStorage.getItem('lcp-claims')||'{}');return st.day===claimDay()?st:{day:claimDay(),n:0,strikes:st.strikes||0};}catch(e){return{day:claimDay(),n:0,strikes:0};}};
+const claimState=()=>{try{const st=JSON.parse(localStorage.getItem('lcp-claims')||'{}');const n=Number.isFinite(+st.n)?Math.max(0,Math.floor(+st.n)):0;const strikes=Number.isFinite(+st.strikes)?Math.max(0,Math.floor(+st.strikes)):0;return st.day===claimDay()?{day:st.day,n,strikes}:{day:claimDay(),n:0,strikes};}catch(e){return{day:claimDay(),n:0,strikes:0};}};
 let claimed=claimState().n;
 const claimAllowed=()=>claimState().n<CLAIM_LIMIT;
 const recordClaim=()=>{const st=claimState();st.n++;try{localStorage.setItem('lcp-claims',JSON.stringify(st));}catch(e){}claimed=st.n;const b=document.getElementById('bagN');if(b)b.textContent=claimed;};
@@ -125,9 +125,9 @@ $id('restartGuide').onclick=()=>{$id('helpView').classList.remove('open');showCo
 // Help assistant, deterministic FAQ only
 function renderHelpChips(){
  $id('helpChips').innerHTML=[1,2,3,4,5,6].map(i=>'<button type="button" data-q="'+i+'">'+t('q'+i)+'</button>').join('');
- document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>answerHelp(+b.dataset.q));
+ document.querySelectorAll('#helpChips [data-q]').forEach(b=>b.onclick=()=>answerHelp(+b.dataset.q));
 }
-function answerHelp(i){$id('helpAnswer').textContent=t('a'+i);guide(t('a'+i));}
+function answerHelp(i){if(!Number.isInteger(i)||i<1||i>6)return;$id('helpAnswer').textContent=t('a'+i);guide(t('a'+i));}
 if(new URLSearchParams(location.search).get('help')==='1')setTimeout(()=>{document.getElementById('startSheet')?.classList.remove('open');document.getElementById('coach')?.classList.remove('open');renderHelpChips();syncHelpSenior();$id('helpView').classList.add('open');},700);
 $id('helpBtn').onclick=()=>{renderHelpChips();syncHelpSenior();$id('helpView').classList.add('open');guide('Help. Tap a picture and it opens the thing for you.');};
 function syncHelpSenior(){const b=document.querySelector('[data-help-action="senior"]');if(b){const on=document.body.classList.contains('senior');b.classList.toggle('on',on);b.querySelector('small').textContent=on?'On now · tap to turn off':'Bigger buttons, no sliders';}}

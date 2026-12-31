@@ -930,3 +930,19 @@ body.easy-view #skipFree,body.easy-view .startAccess button{min-height:60px;font
 .hungerBtns button{min-width:0;white-space:normal;overflow-wrap:break-word}
 @media(max-width:820px){.hungerRow{grid-template-columns:64px minmax(0,1fr)}.hungerBtns{grid-column:1/-1;width:auto;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:430px){.hungerBtns{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.hungerBtns button{padding:10px 4px;font-size:13px}}
+
+/* contrast1: minus/plus and age controls dark and visible, never white on light */
+.shopStep button,#shopMinus,#shopPlus{color:#241407!important;background:#fff6e3!important;border:2.5px solid #241407!important;font-weight:900!important}
+.shopStep b,#shopPortions{color:#241407!important}
+#globeZoomIn,#globeZoomOut,#mapZoomIn,#mapZoomOut{color:#241407!important}
+#ageSliderWrap,#ageSliderWrap small,#ageOut{color:#241407!important}
+#ageRange{accent-color:#0d5c2e!important}
+#ageRange::-webkit-slider-runnable-track{background:#8a6a45;height:8px;border-radius:99px}
+#ageRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#0d5c2e;border:3px solid #241407}
+#ageRange::-moz-range-track{background:#8a6a45;height:8px;border-radius:99px}
+#ageRange::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#0d5c2e;border:3px solid #241407}
+
+/* photopreview1: real local tray label photo preview */
+#shopSampleBtn{width:100%;min-height:48px;margin-top:8px;border:2px solid #241407;border-radius:14px;background:#fff6e3;color:#241407;font:800 14px system-ui;cursor:pointer}
+#shopPhotoNote{display:block;margin-top:8px;font:650 12.5px/1.45 system-ui;color:#241407}
+#shopPhoto.on{outline:3px solid #16713d;outline-offset:2px}
