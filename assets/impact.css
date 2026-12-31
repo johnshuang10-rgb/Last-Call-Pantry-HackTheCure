@@ -960,3 +960,9 @@ body.easy-view #skipFree,body.easy-view .startAccess button{min-height:60px;font
 #ageRange::-moz-range-thumb{width:24px;height:24px;border:4px solid #241407;border-radius:50%;background:#f5b82e;box-shadow:0 2px 7px rgba(36,20,7,.38)}
 #ageRange:focus-visible::-moz-range-thumb{box-shadow:0 0 0 5px #fff6e3,0 0 0 9px #16713d,0 2px 7px rgba(36,20,7,.38)}
 @media(max-width:700px){#ageSliderWrap{gap:10px!important;margin:14px 2px 8px!important}#ageRange{height:48px}}
+
+/* backhall1: Back to hall was covered by the shop line, clicks never reached it */
+#sheet .info{position:relative}
+#close{position:relative;z-index:6;float:right;margin:0 0 14px 16px;min-height:48px;padding:10px 18px;cursor:pointer;pointer-events:auto}
+#sShop{position:relative;z-index:1}
+#bBack{position:relative;z-index:6;cursor:pointer;pointer-events:auto}
