@@ -2,7 +2,7 @@
 Prepared Dec 30, 2026. Status: ready to run. No results are claimed yet.
 
 ## Chosen route, Dec 30 2026
-Johnson chose not to run the 5-person user test. Mentor feedback was received Dec 30 in Discord and applied to product and packet, supply timing, incentive, abuse, receipt discount, claim-first focus. Feedback is not an endorsement. Chosen evidence route: timed shop simulation trials in the product plus the anonymous survey ready to share. No user, mentor, or partner results are claimed. The user test script and mentor questions below stay as unused backup only.
+Johnson chose not to run the 5-person user test. Mentor feedback was received Dec 30 in Discord and applied to product and packet, supply timing, incentive, abuse, receipt discount, claim-first focus. Feedback is not an endorsement. Chosen evidence route: timed shop simulation trials in the product plus the anonymous survey ready to share. Johnson recorded the three simulation trials Dec 30, 2026. Safety verdicts were correct, speed failed the gate, and the faster redesign below still needs a retest. No user, mentor, or partner results are claimed. The user test script and mentor questions below stay as unused backup only.
 
 ## 1. Five-person user test script
 Recruit five people if possible: one senior or older adult, one parent, one student, one newcomer or multilingual user, and one person who manages a health restriction. Do not record names, exact addresses, medical details, or faces without permission. Use labels P1 to P5.
@@ -45,9 +45,13 @@ Record: trial, seconds, verdict, portions, what slowed the post. Target median u
 
 | Trial | Seconds | Verdict | Slowest step | Fix |
 |---|---:|---|---|---|
-| A known and sealed |  |  |  |  |
-| B unknown ingredient |  |  |  |  |
-| C passed expiry |  |  |  |  |
+| A known and sealed | 120 | POST READY | Whole flow too slow | 3-tap fast confirm |
+| B unknown ingredient | 105 | BLOCKED | Whole flow too slow | Exceptions only when wrong |
+| C passed expiry | 80 | BLOCKED | Whole flow too slow | Defaults pre-filled |
+
+Recorded by Johnson Dec 30, 2026: A 2:00, B 1:45, C 1:20. Median 1:45. All three safety verdicts matched, but every trial was over the 60 second gate. That triggers the kill switch rule: redesign before scaling, do not claim the shop post is fast yet.
+
+Redesign shipped after the baseline: trial buttons first, portions and pickup pre-filled from the estimate, ingredients and sealed state pre-filled from the menu, exceptions collapsed, then only photo plus label check in the normal path. No smooth scroll delay, focus moves to the next tap, large targets. Retest is pending, so no improved time is claimed. This is a student simulation, not a merchant result and not a partner pilot.
 
 ## 3. Mentor validation questions
 Paste in HackTheCure mentor channel. Ask for a reply Johnson can quote with permission.
