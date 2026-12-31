@@ -1080,7 +1080,7 @@ function syncProfile(){
  localStorage.setItem('lcp-age',ageYears);localStorage.setItem('lcp-sex',sexKey);localStorage.setItem('lcp-who',whoKey);
  document.querySelectorAll('[data-age]').forEach(b=>{const a=+b.dataset.age;const on=ageYears>=65?a===72:ageYears>=19?a===35:ageYears>=13?a===16:a===8;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
  document.querySelectorAll('[data-sex]').forEach(b=>{const on=b.dataset.sex===sexKey;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
- const r=$id('ageRange');if(r)r.value=ageYears;const o=$id('ageOut');if(o)o.textContent=ageYears;
+ const r=$id('ageRange');if(r){r.value=ageYears;r.style.setProperty('--agep',((ageYears-4)/86*100)+'%');}const o=$id('ageOut');if(o)o.textContent=ageYears;
  const c=$id('calNote');if(c)c.textContent='About '+calAim().toLocaleString()+' kcal a day aim for age '+ageYears+(sexKey==='na'?'':', '+sexKey)+'. '+WHO[whoKey].note;
  window.__lcpAge=ageYears;syncWho();scrubAgeVideo();
 }
