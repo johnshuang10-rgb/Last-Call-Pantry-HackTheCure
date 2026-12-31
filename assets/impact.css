@@ -922,3 +922,11 @@ body.easy-view #skipFree,body.easy-view .startAccess button{min-height:60px;font
 #ageControls>#startBtn{margin-top:0!important;margin-bottom:14px}
 .startAccess{gap:14px;margin-top:0}
 @media(max-width:700px){#skipFree{margin-bottom:12px}#ageControls>#startBtn{margin-bottom:12px}.startAccess{gap:12px}.startAccess button{min-width:0}}
+
+/* hungercollapse1: text column can never collapse to vertical letters */
+.hungerRow{grid-template-columns:92px minmax(220px,1fr) 176px}
+.hungerRow>div{min-width:0}
+.hungerBtns{grid-template-columns:minmax(0,1fr);width:176px;min-width:0}
+.hungerBtns button{min-width:0;white-space:normal;overflow-wrap:break-word}
+@media(max-width:820px){.hungerRow{grid-template-columns:64px minmax(0,1fr)}.hungerBtns{grid-column:1/-1;width:auto;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:430px){.hungerBtns{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.hungerBtns button{padding:10px 4px;font-size:13px}}
